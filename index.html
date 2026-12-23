@@ -63,10 +63,32 @@ dialog::backdrop{background:rgba(4,12,24,.7)}.tabs{display:flex;gap:6px;flex-wra
 pre{white-space:pre-wrap;background:var(--card);padding:16px;border-radius:12px;direction:ltr;text-align:left}
 footer{text-align:center;color:var(--muted);padding:40px 0 52px;border-top:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.banner{display:none;text-align:center;font-weight:800;padding:10px;background:var(--gold);color:#231a02}.banner.on{display:block}
+.catbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin:14px auto;max-width:900px;color:var(--muted);font-size:14.5px}
+.skel{height:180px;border-radius:24px;background:linear-gradient(100deg,var(--card) 40%,var(--line) 50%,var(--card) 60%);background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.shot{border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;background:var(--card)}.shot .big{font-size:46px}.shot img{width:64px}
+.pending{border:1.5px dashed var(--gold);border-radius:16px;padding:14px 18px;color:var(--muted)}
+.centres{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.btn{flex:1;text-align:center}.nav{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Ultra-modern redesign layer */
+:root{--radius:28px}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(800px 500px at 10% 0%,rgba(245,197,66,.22),transparent 55%),var(--bg)}
+header{backdrop-filter:blur(18px) saturate(1.4)}
+.hero{text-align:center;padding:64px 20px 30px}
+.hero h1{font-size:clamp(42px,8vw,84px);letter-spacing:-.02em;line-height:1.05}
+.hero h1 em{background:linear-gradient(90deg,#38bdf8,#f5c542,#34d399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{border-radius:var(--radius);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.btn,a.btn{border-radius:999px;font-weight:900}
+input,select{border-radius:999px!important;padding:14px 20px!important}
+.stat{border-radius:24px;cursor:pointer;transition:transform .2s}.stat:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header><div class="wrap nav">
+<div class="banner" id="offlineBar" role="status"></div><header><div class="wrap nav">
 <div class="brand" dir="ltr"><img src="assets/logo.svg" alt="">Egy Cloud</div>
 <nav>
 <a class="pill" href="#programs" data-i="navPrograms">البرامج</a>
@@ -82,7 +104,7 @@ footer{text-align:center;color:var(--muted);padding:40px 0 52px;border-top:1px s
 <h1 data-i="h1">كل برامجنا، <em>في مكان واحد</em></h1>
 <p data-i="heroP">افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه.</p>
 <div class="owner"><span data-i="ownerLabel">المالك والمؤسس وصاحب كل البرامج</span><b dir="ltr">Amir Ali</b></div>
-<div class="stats" id="stats"></div>
+<div class="stats" id="stats"></div><div class="catbar" id="catBar" aria-live="polite"></div>
 <div class="tools" role="search"><input id="q" type="search" aria-label="search">
 <button class="chip" data-filter="all" aria-pressed="true" data-i="fAll">الكل</button>
 <button class="chip" data-filter="live" aria-pressed="false" data-i="fLive">حي دلوقتي</button>
@@ -94,6 +116,7 @@ footer{text-align:center;color:var(--muted);padding:40px 0 52px;border-top:1px s
 <section id="programs"><h2 data-i="programsH">البرامج</h2><p class="sub" data-i="programsSub">كل برنامج في بطاقة واحدة: تعريفه، حالته، نسبة إنجازه من مهامه الفعلية، موقعه، أحدث تحميل، مستودعه، وسجل إصداراته.</p>
 <div class="grid" id="grid"></div><p class="empty" id="empty"></p></section>
 
+<section id="appView" hidden></section>
 <section id="repos"><h2 data-i="reposH">المستودعات</h2><p class="sub" data-i="reposSub">المستودع المركزي الرسمي: Svuru/egycloud-platform — وكل برنامج مستودعه الخاص على GitHub.</p><div class="panel" id="repoList"></div></section>
 
 <section id="admin"><h2 data-i="adminH">لوحة تحكم المالك</h2><p class="sub" data-i="adminSub">إدارة محلية على هذا الجهاز فقط (لا خادم ولا أسرار في الصفحة العامة): إضافة/تعديل مشروع، عام/خاص، نسخ احتياطي وتصدير/استيراد JSON. النشر الفعلي يتم عبر GitHub بموافقة المالك.</p>
@@ -105,7 +128,7 @@ footer{text-align:center;color:var(--muted);padding:40px 0 52px;border-top:1px s
 <button class="btn ghost" id="aExport" data-i="aExport">تصدير نسخة احتياطية JSON</button>
 <label class="btn ghost" style="cursor:pointer"><span data-i="aImport">استيراد JSON</span><input id="aImport" type="file" accept="application/json" hidden></label>
 <button class="btn ghost" id="aReset" data-i="aReset">مسح البيانات المحلية</button></div>
-<p class="sub" id="aMsg" aria-live="polite"></p></div></section>
+<p class="sub" id="aMsg" aria-live="polite"></p><div class="centres" id="centres"></div><div id="centreBody"></div></div></section>
 
 <section id="about"><div class="about"><h2 data-i="aboutH">عن Egy Cloud</h2><p class="sub" style="margin:0"><b>Egy Cloud</b> — <span data-i="aboutP">منصة صاحبها ومؤسسها</span> <b dir="ltr">Amir Ali</b><span data-i="aboutP2">، وكل البرامج المعروضة هنا برامجه. هوية مصرية: سحابة بداخلها هرم، ونيل يجري تحتها.</span> <a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div></section>
 </main>
@@ -117,13 +140,13 @@ const BASE=[
 {id:"msryyn",name:"مصريين في السويد",icon:"🇪🇬",status:"live",version:"v44",updated:"2026-12-23",repoName:"Svuru/msryyn-fy-lswyd",desc:"مجتمع المصريين في السويد: ملفات، أخبار ومناسبات، عائلات، شات ومجموعات، وارتباط وزواج بخصوصية.",audience:"للمصريين في السويد وعائلاتهم",feats:["دخول بجوجل","خصوصية باختيار العضو","شات ومجموعات فورية","36 ثيم محافظة"],site:"https://svuru.github.io/msryyn-fy-lswyd/",repo:"https://github.com/Svuru/msryyn-fy-lswyd",apk:"https://nightly.link/Svuru/msryyn-fy-lswyd/workflows/build-apk/main/msryyn-debug-apk.zip",history:range(5,44),tasks:[9,12],vis:"public",source:"GitHub"},
 {id:"fitness",name:"برنامج اللياقة والرياضة",icon:"🏋️",status:"live",version:"v21",updated:"2026-12-23",repoName:"Svuru/fitness-sport",desc:"مدرب شخصي بالعربي: تقييم، برنامج عضلات+مدة، مكتبة أطلس النشط 873 تمرين بفيديو حقيقي.",audience:"لأي حد عايز يتمرن صح بالعربي",feats:["فيديوهات حقيقية","برنامج عضلات + مدة","كرة قدم من مارس وسباحة","دخول بجوجل"],site:"https://svuru.github.io/fitness-sport/",repo:"https://github.com/Svuru/fitness-sport",apk:"https://nightly.link/Svuru/fitness-sport/workflows/build-apk/main/fitness-debug-apk.zip",history:range(1,21),tasks:[8,10],vis:"public",source:"GitHub"},
 {id:"khutwa",name:"خطوة — khutwa-freelance",icon:"👣",status:"live",version:"تجريبي",updated:"قيد التطوير",repoName:"Svuru/khutwa-freelance",desc:"واجهة عربية لعرض خدمات الفريلانسرز واستقبال طلبات العملاء عبر واتساب.",audience:"للفريلانسرز العرب وعملائهم",feats:["عرض خدمات","طلب عبر واتساب","عربي RTL"],site:"https://svuru.github.io/khutwa-freelance/",repo:"https://github.com/Svuru/khutwa-freelance",apk:"",history:["تجريبي"],tasks:[4,8],vis:"public",source:"GitHub"},
-{id:"bobo",name:"منصة بوبو للأطفال",icon:"🦉",status:"live",version:"v10",updated:"2026-12-23",repoName:"Svuru/bobo-kids",desc:"منصة أطفال إسلامية بأربع لغات، 158 فيديو، اعتماد أهل، قصص أنبياء، عمر دقيق، ألعاب سحب ومهارات، تقارير أسبوعية.",audience:"للأطفال 1–10 وأهاليهم",feats:["عربي/Svenska/English/Bosanski","أعمار 1–3/4–6/7–10","158 فيديو","قصص أنبياء","عمر دقيق","ألعاب مهارات"],site:"https://svuru.github.io/bobo-kids/",repo:"https://github.com/Svuru/bobo-kids",apk:"https://nightly.link/Svuru/bobo-kids/workflows/build-apk/main/bobo-debug-apk.zip",history:range(1,9),tasks:[8,10],vis:"public",source:"GitHub"},
+{id:"bobo",name:"منصة بوبو للأطفال",icon:"🦉",status:"live",version:"v10",updated:"2026-12-23",repoName:"Svuru/bobo-kids",desc:"منصة أطفال إسلامية بأربع لغات، 158 فيديو، اعتماد أهل وPIN، إدارة محتوى للأهل.",audience:"للأطفال 1–10 وأهاليهم",feats:["عربي/Svenska/English/Bosanski","أعمار 1–3/4–6/7–10","158 فيديو","إدارة أهل"],site:"https://svuru.github.io/bobo-kids/",repo:"https://github.com/Svuru/bobo-kids",apk:"https://nightly.link/Svuru/bobo-kids/workflows/build-apk/main/bobo-debug-apk.zip",history:range(1,10),tasks:[7,10],vis:"public",source:"GitHub"},
 {id:"showcase",name:"موقع منتجات البرامج",icon:"🧩",status:"soon",version:"قيد التطوير",updated:"قيد التطوير",repoName:"لسه ما اتنشرش",desc:"واجهة عرض منتجات البرامج وخدماتها.",audience:"لزوار Egy Cloud",feats:["عرض المنتجات"],site:"",repo:"",apk:"",history:["قيد التطوير"],tasks:[2,6],vis:"public",source:"Muse"}
 ];
 const I={
-ar:{dir:"rtl",navPrograms:"البرامج",navRepos:"المستودعات",navAdmin:"لوحة المالك",navAbout:"عن المنصة",eyebrow:"منصة برامج Egy Cloud الموحدة",h1:'كل برامجنا، <em>في مكان واحد</em>',heroP:"افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه.",ownerLabel:"المالك والمؤسس وصاحب كل البرامج",fAll:"الكل",fLive:"حي دلوقتي",fApk:"له APK",fFav:"المفضلة ⭐",fSoon:"قريباً",programsH:"البرامج",programsSub:"كل برنامج في بطاقة واحدة: تعريفه، حالته، نسبة إنجازه من مهامه الفعلية، موقعه، أحدث تحميل، مستودعه، وسجل إصداراته.",reposH:"المستودعات",reposSub:"المستودع المركزي الرسمي: Svuru/egycloud-platform — وكل برنامج مستودعه الخاص على GitHub.",adminH:"لوحة تحكم المالك",adminSub:"إدارة محلية على هذا الجهاز فقط (لا خادم ولا أسرار في الصفحة العامة): إضافة/تعديل مشروع، عام/خاص، نسخ احتياطي وتصدير/استيراد JSON. النشر الفعلي يتم عبر GitHub بموافقة المالك.",aName:"اسم المشروع",aDesc:"الوصف",aVis:"الظهور",aAdd:"إضافة مشروع محلي",aExport:"تصدير نسخة احتياطية JSON",aImport:"استيراد JSON",aReset:"مسح البيانات المحلية",aboutH:"عن Egy Cloud",aboutP:"منصة صاحبها ومؤسسها",aboutP2:"، وكل البرامج المعروضة هنا برامجه. هوية مصرية: سحابة بداخلها هرم، ونيل يجري تحتها.",q:"ابحث عن برنامج…",empty:"مفيش برنامج مطابق لبحثك.",live:"حي دلوقتي",soon:"قريباً",latest:"أحدث إصدار",download:"⬇ تحميل APK/ZIP",siteBtn:"موقع البرنامج ↗",details:"التفاصيل",history:"سجل الإصدارات",owner:"المالك",repo:"المستودع",updated:"آخر تحديث",progress:"الإنجاز",tasks:"مهمة",forWho:"لمن؟",stats:["برامج","مواقع حية","تطبيق أندرويد","قريباً"],show:"اعرض ↓",tabs:["نظرة عامة","المستودع","الإصدارات","الملفات","التوثيق"]},
-en:{dir:"ltr",navPrograms:"Programs",navRepos:"Repositories",navAdmin:"Owner panel",navAbout:"About",eyebrow:"Egy Cloud unified platform",h1:'All our programs, <em>in one place</em>',heroP:"Open any program on its own site, always download the latest release here, and see its history and repository.",ownerLabel:"Owner, founder, and owner of all programs",fAll:"All",fLive:"Live now",fApk:"Has APK",fFav:"Favourites ⭐",fSoon:"Soon",programsH:"Programs",programsSub:"One card per program: definition, status, task-based progress, site, latest download, repository, release history.",reposH:"Repositories",reposSub:"Official central repository: Svuru/egycloud-platform — each program has its own GitHub repository.",adminH:"Owner control panel",adminSub:"Local management on this device only (no server, no secrets in the public page): add/edit projects, public/private, JSON backup export/import. Real publishing goes through GitHub with the owner's approval.",aName:"Project name",aDesc:"Description",aVis:"Visibility",aAdd:"Add local project",aExport:"Export JSON backup",aImport:"Import JSON",aReset:"Clear local data",aboutH:"About Egy Cloud",aboutP:"a platform owned and founded by",aboutP2:", and every program shown here is his. Egyptian identity: a cloud holding a pyramid, with the Nile flowing beneath.",q:"Search programs…",empty:"No program matches your search.",live:"Live now",soon:"Soon",latest:"Latest release",download:"⬇ Download APK/ZIP",siteBtn:"Program site ↗",details:"Details",history:"Release history",owner:"Owner",repo:"Repository",updated:"Last update",progress:"Progress",tasks:"tasks",forWho:"For whom?",stats:["Programs","Live sites","Android apps","Soon"],show:"Show ↓",tabs:["Overview","Repository","Releases","Files","Docs"]},
-sv:{dir:"ltr",navPrograms:"Program",navRepos:"Repon",navAdmin:"Ägarpanel",navAbout:"Om",eyebrow:"Egy Clouds enhetliga plattform",h1:'Alla våra program, <em>på ett ställe</em>',heroP:"Öppna varje program på dess egen webbplats, ladda alltid ner senaste versionen här och se historik och repo.",ownerLabel:"Ägare, grundare och ägare till alla program",fAll:"Alla",fLive:"Live nu",fApk:"Har APK",fFav:"Favoriter ⭐",fSoon:"Snart",programsH:"Program",programsSub:"Ett kort per program: beskrivning, status, uppgiftsbaserad progress, webbplats, senaste nedladdning, repo och versionshistorik.",reposH:"Repon",reposSub:"Officiellt centralt repo: Svuru/egycloud-platform — varje program har sitt eget GitHub-repo.",adminH:"Ägarens kontrollpanel",adminSub:"Lokal hantering på den här enheten endast (ingen server, inga hemligheter på den offentliga sidan): lägg till/redigera projekt, offentligt/privat, JSON-säkerhetskopia. Publicering sker via GitHub med ägarens godkännande.",aName:"Projektnamn",aDesc:"Beskrivning",aVis:"Synlighet",aAdd:"Lägg till lokalt projekt",aExport:"Exportera JSON-kopia",aImport:"Importera JSON",aReset:"Rensa lokal data",aboutH:"Om Egy Cloud",aboutP:"en plattform som ägs och grundats av",aboutP2:", och alla program här är hans. Egyptisk identitet: ett moln med en pyramid och Nilen under.",q:"Sök program…",empty:"Inget program matchar din sökning.",live:"Live nu",soon:"Snart",latest:"Senaste version",download:"⬇ Ladda ner APK/ZIP",siteBtn:"Programwebbplats ↗",details:"Detaljer",history:"Versionshistorik",owner:"Ägare",repo:"Repo",updated:"Senast uppdaterad",progress:"Progress",tasks:"uppgifter",forWho:"För vem?",stats:["Program","Live-webbplatser","Android-appar","Snart"],show:"Visa ↓",tabs:["Översikt","Repo","Versioner","Filer","Dokumentation"]}
+ar:{dir:"rtl",navPrograms:"البرامج",navRepos:"المستودعات",navAdmin:"لوحة المالك",navAbout:"عن المنصة",eyebrow:"منصة برامج Egy Cloud الموحدة",h1:'كل برامجنا، <em>في مكان واحد</em>',heroP:"افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه.",ownerLabel:"المالك والمؤسس وصاحب كل البرامج",fAll:"الكل",fLive:"حي دلوقتي",fApk:"له APK",fFav:"المفضلة ⭐",fSoon:"قريباً",programsH:"البرامج",programsSub:"كل برنامج في بطاقة واحدة: تعريفه، حالته، نسبة إنجازه من مهامه الفعلية، موقعه، أحدث تحميل، مستودعه، وسجل إصداراته.",reposH:"المستودعات",reposSub:"المستودع المركزي الرسمي: Svuru/egycloud-platform — وكل برنامج مستودعه الخاص على GitHub.",adminH:"لوحة تحكم المالك",adminSub:"إدارة محلية على هذا الجهاز فقط (لا خادم ولا أسرار في الصفحة العامة): إضافة/تعديل مشروع، عام/خاص، نسخ احتياطي وتصدير/استيراد JSON. النشر الفعلي يتم عبر GitHub بموافقة المالك.",aName:"اسم المشروع",aDesc:"الوصف",aVis:"الظهور",aAdd:"إضافة مشروع محلي",aExport:"تصدير نسخة احتياطية JSON",aImport:"استيراد JSON",aReset:"مسح البيانات المحلية",aboutH:"عن Egy Cloud",aboutP:"منصة صاحبها ومؤسسها",aboutP2:"، وكل البرامج المعروضة هنا برامجه. هوية مصرية: سحابة بداخلها هرم، ونيل يجري تحتها.",q:"ابحث عن برنامج…",empty:"مفيش برنامج مطابق لبحثك.",live:"حي دلوقتي",soon:"قريباً",latest:"أحدث إصدار",download:"⬇ تحميل APK/ZIP",siteBtn:"موقع البرنامج ↗",details:"التفاصيل",history:"سجل الإصدارات",owner:"المالك",repo:"المستودع",updated:"آخر تحديث",progress:"الإنجاز",tasks:"مهمة",forWho:"لمن؟",stats:["برامج","مواقع حية","تطبيق أندرويد","قريباً"],show:"اعرض ↓",tabs:["نظرة عامة","المستودع","الإصدارات","الملفات","التوثيق"],back:"← كل البرامج",gallery:"المعرض",catLoading:"بنحمّل بيانات الكتالوج من الخادم…",catSaved:"بيانات محفوظة من",catFail:"تعذر تحميل الكتالوج — الواجهة شغالة بالبيانات المحلية.",retry:"إعادة المحاولة",catEmpty:"لا إصدار مستقر منشور بعد على GitHub",catUpdated:"آخر دفع على GitHub",offline:"انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح",centres:["المشاريع","الملفات","المهام والتقدم"],pendingFiles:"مركز الملفات ينتظر خادم التخزين من Codex — لا رفع ولا مزامنة بعد.",pendingTasks:"متابعة المهام من الخادم قيد الانتظار — النسب الحالية من مهام الواجهة الموثقة.",localOnly:"محلي على هذا الجهاز فقط"},
+en:{dir:"ltr",navPrograms:"Programs",navRepos:"Repositories",navAdmin:"Owner panel",navAbout:"About",eyebrow:"Egy Cloud unified platform",h1:'All our programs, <em>in one place</em>',heroP:"Open any program on its own site, always download the latest release here, and see its history and repository.",ownerLabel:"Owner, founder, and owner of all programs",fAll:"All",fLive:"Live now",fApk:"Has APK",fFav:"Favourites ⭐",fSoon:"Soon",programsH:"Programs",programsSub:"One card per program: definition, status, task-based progress, site, latest download, repository, release history.",reposH:"Repositories",reposSub:"Official central repository: Svuru/egycloud-platform — each program has its own GitHub repository.",adminH:"Owner control panel",adminSub:"Local management on this device only (no server, no secrets in the public page): add/edit projects, public/private, JSON backup export/import. Real publishing goes through GitHub with the owner's approval.",aName:"Project name",aDesc:"Description",aVis:"Visibility",aAdd:"Add local project",aExport:"Export JSON backup",aImport:"Import JSON",aReset:"Clear local data",aboutH:"About Egy Cloud",aboutP:"a platform owned and founded by",aboutP2:", and every program shown here is his. Egyptian identity: a cloud holding a pyramid, with the Nile flowing beneath.",q:"Search programs…",empty:"No program matches your search.",live:"Live now",soon:"Soon",latest:"Latest release",download:"⬇ Download APK/ZIP",siteBtn:"Program site ↗",details:"Details",history:"Release history",owner:"Owner",repo:"Repository",updated:"Last update",progress:"Progress",tasks:"tasks",forWho:"For whom?",stats:["Programs","Live sites","Android apps","Soon"],show:"Show ↓",tabs:["Overview","Repository","Releases","Files","Docs"],back:"← All programs",gallery:"Gallery",catLoading:"Loading catalog data from the server…",catSaved:"Saved data from",catFail:"Catalog could not load — the UI runs on local data.",retry:"Retry",catEmpty:"No stable GitHub release published yet",catUpdated:"Last GitHub push",offline:"Connection lost — you are offline, local content is available",centres:["Projects","Files","Tasks & progress"],pendingFiles:"The files centre awaits Codex storage server — no upload or sync yet.",pendingTasks:"Server task tracking is pending — current percentages come from documented frontend tasks.",localOnly:"Local to this device only"},
+sv:{dir:"ltr",navPrograms:"Program",navRepos:"Repon",navAdmin:"Ägarpanel",navAbout:"Om",eyebrow:"Egy Clouds enhetliga plattform",h1:'Alla våra program, <em>på ett ställe</em>',heroP:"Öppna varje program på dess egen webbplats, ladda alltid ner senaste versionen här och se historik och repo.",ownerLabel:"Ägare, grundare och ägare till alla program",fAll:"Alla",fLive:"Live nu",fApk:"Har APK",fFav:"Favoriter ⭐",fSoon:"Snart",programsH:"Program",programsSub:"Ett kort per program: beskrivning, status, uppgiftsbaserad progress, webbplats, senaste nedladdning, repo och versionshistorik.",reposH:"Repon",reposSub:"Officiellt centralt repo: Svuru/egycloud-platform — varje program har sitt eget GitHub-repo.",adminH:"Ägarens kontrollpanel",adminSub:"Lokal hantering på den här enheten endast (ingen server, inga hemligheter på den offentliga sidan): lägg till/redigera projekt, offentligt/privat, JSON-säkerhetskopia. Publicering sker via GitHub med ägarens godkännande.",aName:"Projektnamn",aDesc:"Beskrivning",aVis:"Synlighet",aAdd:"Lägg till lokalt projekt",aExport:"Exportera JSON-kopia",aImport:"Importera JSON",aReset:"Rensa lokal data",aboutH:"Om Egy Cloud",aboutP:"en plattform som ägs och grundats av",aboutP2:", och alla program här är hans. Egyptisk identitet: ett moln med en pyramid och Nilen under.",q:"Sök program…",empty:"Inget program matchar din sökning.",live:"Live nu",soon:"Snart",latest:"Senaste version",download:"⬇ Ladda ner APK/ZIP",siteBtn:"Programwebbplats ↗",details:"Detaljer",history:"Versionshistorik",owner:"Ägare",repo:"Repo",updated:"Senast uppdaterad",progress:"Progress",tasks:"uppgifter",forWho:"För vem?",stats:["Program","Live-webbplatser","Android-appar","Snart"],show:"Visa ↓",tabs:["Översikt","Repo","Versioner","Filer","Dokumentation"],back:"← Alla program",gallery:"Galleri",catLoading:"Laddar katalogdata från servern…",catSaved:"Sparad data från",catFail:"Katalogen kunde inte laddas — gränssnittet körs på lokal data.",retry:"Försök igen",catEmpty:"Ingen stabil GitHub-release publicerad ännu",catUpdated:"Senaste GitHub-push",offline:"Anslutningen bröts — du är offline, lokalt innehåll finns",centres:["Projekt","Filer","Uppgifter & progress"],pendingFiles:"Filcentret väntar på Codex lagringsserver — ingen uppladdning eller synk ännu.",pendingTasks:"Serverbaserad uppgiftsuppföljning väntar — nuvarande procent kommer från dokumenterade frontend-uppgifter.",localOnly:"Endast lokalt på den här enheten"}
 };
 let lang=localStorage.egyLang||'ar',filter='all',listView=false;
 let favs=[];try{favs=JSON.parse(localStorage.egyFavs||'[]')}catch(e){}
@@ -158,7 +181,7 @@ ${p.apk?`<div class="latestbox"><span>${t().latest}<br><b>${p.version}</b></span
 <details><summary>${t().history} (${(p.history||[]).length})</summary><div class="versions">${(p.history||[]).map(v=>`<span class="${v===p.version?'now':''}">${v}</span>`).join('')}</div></details>
 <div class="links">${p.site?`<a class="btn" href="${p.site}" target="_blank" rel="noopener">${t().siteBtn}</a>`:`<a class="btn disabled" aria-disabled="true">${t().soon}</a>`}
 ${p.repo?`<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>`:''}
-<button class="btn ghost" data-detail="${p.id}">${t().details}</button></div></article>`}).join('');
+<a class="btn ghost" href="#/app/${p.id}">${t().details}</a></div></article>`}).join('');
 $('empty').style.display=list.length?'none':'block';
 document.querySelectorAll('.chip[data-filter]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.filter===filter));
 document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();render()});
@@ -189,4 +212,88 @@ $('aImport').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t
 if(Array.isArray(d.local))local=d.local;if(Array.isArray(d.favs))favs=d.favs;save();render();$('aMsg').textContent='✓'}catch(err){$('aMsg').textContent='✕ JSON'}})};
 $('aReset').onclick=()=>{local=[];favs=[];save();render();$('aMsg').textContent='✓'};
 applyLang();
+
+/* ===== Frontend v2: catalog contract, app pages, centres, states ===== */
+let CAT={},catState='loading',catAt=null,centre=0;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okGH=u=>{try{const x=new URL(u);return x.protocol==='https:'&&(x.hostname==='github.com'||x.hostname.endsWith('.github.com'))}catch(e){return false}};
+async function loadCatalog(){
+ catState='loading';catBar();
+ try{
+  const r=await fetch('./backend/catalog.v1.json',{headers:{accept:'application/json'}});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json();
+  if(d.schemaVersion!==1||!Array.isArray(d.items))throw new Error('schema');
+  CAT={};d.items.forEach(i=>{if(i&&i.id)CAT[i.id]=i});
+  catAt=d.generatedAt;catState='ok';
+ }catch(e){catState='fail'}
+ catBar();render();route();
+}
+function catBar(){
+ const b=$('catBar');if(!b)return;
+ if(catState==='loading')b.innerHTML='<span>'+esc(t().catLoading)+'</span>';
+ else if(catState==='ok')b.innerHTML='<span>✓ '+esc(t().catSaved)+' <span dir="ltr">'+esc(catAt||'')+'</span> (UTC)</span>';
+ else b.innerHTML='<span>⚠ '+esc(t().catFail)+'</span><button class="chip" id="catRetry">'+esc(t().retry)+'</button>';
+ const rb=$('catRetry');if(rb)rb.onclick=loadCatalog;
+}
+function catLine(p){
+ const c=CAT[p.id];if(!c)return'';
+ let h='';
+ if(c.updatedAt)h+='<p class="meta">'+esc(t().catUpdated)+': <span dir="ltr">'+esc(c.updatedAt.slice(0,10))+'</span></p>';
+ if(c.releaseStatus==='empty')h+='<p class="meta">ℹ '+esc(t().catEmpty)+'</p>';
+ if(c.releaseStatus==='available'&&c.latest&&okGH(c.latest.url))h+='<p class="meta"><a href="'+esc(c.latest.url)+'" target="_blank" rel="noopener">'+esc(c.latest.tag)+' ↗</a></p>';
+ if(c.releaseStatus==='unavailable')h+='<p class="meta">⚠ '+esc(t().catFail)+'</p>';
+ return h;
+}
+const _render=render;
+render=function(){_render();
+ document.querySelectorAll('#grid .card').forEach((card,i)=>{});
+ /* append catalog lines by matching detail links */
+ document.querySelectorAll('#grid a[href^="#/app/"]').forEach(a=>{
+  const id=a.getAttribute('href').slice(6),p=all().find(x=>x.id===id),card=a.closest('.card');
+  if(p&&card&&!card.querySelector('.catline')){const d=document.createElement('div');d.className='catline';d.innerHTML=catLine(p);card.insertBefore(d,a.parentElement)}
+ });
+ renderCentres();
+};
+function renderCentres(){
+ const c=$('centres');if(!c)return;
+ c.innerHTML=t().centres.map((x,j)=>'<button class="chip" aria-pressed="'+(j===centre)+'" data-centre="'+j+'">'+esc(x)+'</button>').join('');
+ c.querySelectorAll('[data-centre]').forEach(b=>b.onclick=()=>{centre=+b.dataset.centre;renderCentres()});
+ const body=$('centreBody');
+ if(centre===0)body.innerHTML=all().map(p=>'<p class="meta"><b>'+esc(p.name)+'</b> · '+esc(p.version)+' · '+esc(p.vis==='private'?'🔒':'🌐')+' · '+esc(t().localOnly)+'</p>').join('');
+ else if(centre===1)body.innerHTML='<div class="pending">⏳ '+esc(t().pendingFiles)+'</div>';
+ else body.innerHTML='<div class="pending">⏳ '+esc(t().pendingTasks)+'</div>'+all().filter(p=>p.tasks).map(p=>'<p class="meta"><b>'+esc(p.name)+'</b>: '+Math.round(p.tasks[0]/p.tasks[1]*100)+'% ('+p.tasks[0]+'/'+p.tasks[1]+')</p>').join('');
+}
+function route(){
+ const m=location.hash.match(/^#\/app\/([\w-]+)$/);const v=$('appView');
+ if(!m){v.hidden=true;v.innerHTML='';return}
+ const p=all().find(x=>x.id===m[1]);if(!p){v.hidden=true;return}
+ const c=CAT[p.id];
+ const rel=(c&&c.releaseStatus==='available'&&Array.isArray(c.releases)&&c.releases.length)
+   ? c.releases.map(r=>okGH(r.url)?'<span><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.tag)+'</a></span>':'<span>'+esc(r.tag)+'</span>').join('')
+   : (p.history||[]).map(x=>'<span class="'+(x===p.version?'now':'')+'">'+esc(x)+'</span>').join('');
+ v.hidden=false;
+ v.innerHTML='<a class="pill" href="#programs">'+esc(t().back)+'</a>'
+ +'<h2 style="margin-top:18px">'+esc(p.icon||'🧩')+' '+esc(p.name)+'</h2>'
+ +'<p class="sub">'+esc(p.desc)+'</p>'
+ +'<p class="meta">'+esc(t().owner)+': <b dir="ltr">Amir Ali</b> · '+esc(p.version)+' · '+esc(t().updated)+': '+esc(p.updated||'—')+'</p>'
+ +catLine(p)
+ +(p.feats?'<ul class="feats">'+p.feats.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>':'')
+ +'<h3>'+esc(t().gallery)+'</h3><div class="gallery">'
+ +'<div class="shot"><div class="big">'+esc(p.icon||'🧩')+'</div><p class="meta">'+esc(p.name)+'</p></div>'
+ +'<div class="shot"><img src="assets/logo.svg" alt=""><p class="meta">Egy Cloud</p></div>'
+ +'<div class="shot"><img src="assets/nile.svg" alt="" style="width:100%"><p class="meta">Nile · Egypt</p></div></div>'
+ +'<h3>'+esc(t().history)+'</h3><div class="versions">'+rel+'</div>'
+ +'<div class="links">'
+ +(p.site?'<a class="btn" href="'+esc(p.site)+'" target="_blank" rel="noopener">'+esc(t().siteBtn)+'</a>':'')
+ +(p.apk?'<a class="btn" href="'+esc(p.apk)+'" target="_blank" rel="noopener">'+esc(t().download)+' '+esc(p.version)+'</a>':'')
+ +(p.repo&&okGH(p.repo)?'<a class="btn ghost" href="'+esc(p.repo)+'" target="_blank" rel="noopener" dir="ltr">'+esc(p.repoName)+' ↗</a>':'')
+ +'</div>';
+ v.scrollIntoView({behavior:'smooth'});
+}
+window.addEventListener('hashchange',route);
+function offlineBar(){const b=$('offlineBar');b.textContent=t().offline;b.classList.toggle('on',!navigator.onLine)}
+window.addEventListener('online',offlineBar);window.addEventListener('offline',offlineBar);
+$('grid').innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+loadCatalog();offlineBar();route();
 </script></body></html>
