@@ -1,139 +1,192 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Egy Cloud — كل برامجنا في مكان واحد</title>
-<meta name="description" content="منصة Egy Cloud لصاحبها Amir Ali: جميع برامجه العربية، أحدث إصدار للتحميل، سجل الإصدارات، والمستودعات في مكان واحد.">
+<title>Egy Cloud — Amir Ali</title>
+<meta name="description" content="Egy Cloud unified platform by Amir Ali: all programs, repositories, releases and downloads in one place.">
 <meta name="author" content="Amir Ali">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
-:root{--ink:#eef6ff;--muted:#a9bdd1;--bg:#071426;--bg2:#0b1f38;--card:rgba(255,255,255,.055);--line:rgba(160,200,235,.18);--teal:#2dd4bf;--gold:#f2c14e;--blue:#38bdf8;--radius:26px;--shadow:0 24px 60px rgba(0,0,0,.38)}
+:root{--bg:#071426;--bg2:#0b1f38;--ink:#eef6ff;--muted:#a9bdd1;--card:rgba(255,255,255,.06);--line:rgba(160,200,235,.2);--teal:#2dd4bf;--gold:#f2c14e;--blue:#38bdf8;--radius:24px;--shadow:0 24px 60px rgba(0,0,0,.38)}
+body.light{--bg:#f6f8fc;--bg2:#e8f1fb;--ink:#102448;--muted:#516483;--card:#ffffff;--line:#dde5f1;--teal:#0d9488;--gold:#b8860b;--blue:#115ed7;--shadow:0 12px 32px rgba(16,36,72,.12)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);line-height:1.8;background:
-radial-gradient(900px 500px at 85% -5%,rgba(45,212,191,.28),transparent 60%),
-radial-gradient(800px 480px at 5% 8%,rgba(56,189,248,.22),transparent 60%),
-radial-gradient(700px 500px at 50% 110%,rgba(242,193,78,.14),transparent 60%),
-linear-gradient(180deg,var(--bg),var(--bg2) 55%,#06101f);min-height:100vh}
-::selection{background:var(--gold);color:#071426}
-.wrap{max-width:1180px;margin:auto;padding:0 22px}a{color:inherit}
-header{position:sticky;top:0;z-index:30;background:rgba(7,20,38,.72);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
-.logo{font-family:Cairo,sans-serif;font-size:30px;font-weight:900;letter-spacing:.2px}.logo span{color:var(--teal)}.logo i{color:var(--gold);font-style:normal}
-.nav nav{display:flex;gap:9px;flex-wrap:wrap}.nav nav a{text-decoration:none;font-weight:800;padding:9px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);transition:.2s}
-.nav nav a:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-1px)}
-.hero{text-align:center;padding:74px 0 26px;position:relative}
-.cloud{font-size:54px;filter:drop-shadow(0 14px 24px rgba(56,189,248,.35));animation:float 5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.eyebrow{display:inline-block;margin-top:10px;background:rgba(45,212,191,.12);color:#7ef0dd;font-weight:800;padding:5px 18px;border-radius:999px;border:1px solid rgba(45,212,191,.35)}
-.hero h1{font-family:Cairo,sans-serif;font-size:clamp(42px,7vw,76px);font-weight:900;line-height:1.2;margin:18px 0 12px;text-wrap:balance}
-.hero h1 em{color:var(--gold);font-style:normal}
-.hero p{color:var(--muted);font-size:20px;max-width:720px;margin:auto}
-.owner{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:linear-gradient(135deg,rgba(242,193,78,.16),rgba(255,255,255,.05));border:1.5px solid rgba(242,193,78,.55);border-radius:999px;padding:11px 26px;box-shadow:var(--shadow);font-weight:800}
-.owner b{color:var(--gold);font-size:21px;font-family:Cairo,sans-serif}.owner span{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px auto 8px;max-width:900px}
-.stat{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 10px;backdrop-filter:blur(10px);transition:.22s}
-.stat:hover,.stat:focus-visible{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.35)}
-.stat b{display:block;font-family:Cairo,sans-serif;font-size:38px;line-height:1.15;color:var(--teal)}
-.stat span{font-weight:800}.stat small{display:block;color:var(--gold);font-weight:800}
-.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:30px 0 4px}
-.tools input{flex:1 1 280px;max-width:480px;padding:14px 20px;border-radius:999px;border:1.5px solid var(--line);font:inherit;background:rgba(255,255,255,.06);color:var(--ink)}
-.tools input::placeholder{color:var(--muted)}
-.chip{padding:11px 22px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;transition:.2s}
-.chip:hover{border-color:var(--teal)}
-.chip[aria-pressed=true]{background:linear-gradient(135deg,#0d9488,var(--teal));color:#04211d;border-color:transparent}
-section{padding:42px 0;scroll-margin-top:92px}
-h2{font-family:Cairo,sans-serif;font-size:36px;font-weight:900;margin:0}.sub{color:var(--muted);margin:6px 0 24px;font-size:17px}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);line-height:1.8;background:radial-gradient(900px 500px at 85% -5%,rgba(45,212,191,.25),transparent 60%),radial-gradient(800px 480px at 5% 8%,rgba(56,189,248,.2),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));min-height:100vh;transition:background .3s,color .3s}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}a{color:inherit}
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Cairo,sans-serif;font-size:27px;font-weight:900}.brand img{width:48px}
+.nav nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{text-decoration:none;font-weight:800;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.pill:hover,.pill[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+.hero{text-align:center;padding:56px 0 10px;position:relative;overflow:hidden}
+.hero .nile{position:absolute;inset:auto 0 0;width:100%;opacity:.35;pointer-events:none}
+.eyebrow{display:inline-block;background:rgba(45,212,191,.12);color:var(--teal);font-weight:800;padding:4px 18px;border-radius:999px;border:1px solid var(--teal)}
+.hero h1{font-family:Cairo,sans-serif;font-size:clamp(38px,6.5vw,68px);font-weight:900;line-height:1.25;margin:16px 0 10px}
+.hero h1 em{color:var(--gold);font-style:normal}.hero p{color:var(--muted);font-size:19px;max-width:720px;margin:auto;position:relative}
+.owner{display:inline-flex;gap:12px;align-items:center;margin-top:22px;border:1.5px solid var(--gold);border-radius:999px;padding:10px 26px;font-weight:800;background:var(--card);position:relative}
+.owner b{color:var(--gold);font-size:20px;font-family:Cairo,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px auto 6px;max-width:900px;position:relative}
+.stat{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 10px;transition:.2s;min-height:44px}
+.stat:hover{border-color:var(--teal);transform:translateY(-3px)}.stat b{display:block;font-family:Cairo,sans-serif;font-size:36px;color:var(--teal);line-height:1.15}
+.stat small{display:block;color:var(--gold);font-weight:800}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 4px;position:relative}
+.tools input{flex:1 1 260px;max-width:460px;padding:13px 20px;border-radius:999px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)}
+.chip{padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--teal);color:#04211d;border-color:transparent}
+section{padding:40px 0;scroll-margin-top:92px}h2{font-family:Cairo,sans-serif;font-size:34px;font-weight:900;margin:0}.sub{color:var(--muted);margin:6px 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
-.card{position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:.25s;backdrop-filter:blur(12px)}
+.grid.list{grid-template-columns:1fr}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow);transition:.25s}
 .card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--accent,var(--teal)),transparent)}
-.card:hover{transform:translateY(-6px);border-color:rgba(45,212,191,.5)}
+.card:hover{transform:translateY(-5px);border-color:var(--teal)}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.icon{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:33px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.badge{font-size:13px;font-weight:800;padding:3px 13px;border-radius:999px;background:rgba(45,212,191,.15);color:#7ef0dd;border:1px solid rgba(45,212,191,.3)}
-.badge.gold{background:rgba(242,193,78,.15);color:var(--gold);border-color:rgba(242,193,78,.4)}
-.badge.grey{background:rgba(255,255,255,.07);color:var(--muted);border-color:var(--line)}
-.card h3{margin:0;font-family:Cairo,sans-serif;font-size:26px;font-weight:900}
-.card p{margin:0;color:var(--muted)}.meta{font-size:14.5px}.meta b{color:var(--ink)}
+.icon{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:32px;border:1px solid var(--line);background:var(--card)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.badge{font-size:13px;font-weight:800;padding:3px 13px;border-radius:999px;border:1px solid var(--teal);color:var(--teal)}
+.badge.gold{border-color:var(--gold);color:var(--gold)}.badge.grey{border-color:var(--line);color:var(--muted)}
+.star{background:none;border:0;font-size:24px;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}.star.on{color:var(--gold)}
+.card h3{margin:0;font-family:Cairo,sans-serif;font-size:25px;font-weight:900}.card p{margin:0;color:var(--muted)}.meta{font-size:14.5px}.meta b{color:var(--ink)}
 .feats{margin:0;padding-inline-start:20px;color:var(--muted)}
-.latestbox{background:linear-gradient(135deg,#0f766e,#115e59);border:1px solid rgba(45,212,191,.45);color:#ecfdf5;border-radius:18px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.latestbox b{font-size:19px;font-family:Cairo,sans-serif}
-.latestbox a{background:var(--gold);color:#231a02;font-weight:900;text-decoration:none;padding:10px 20px;border-radius:12px;transition:.2s}
-.latestbox a:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(242,193,78,.3)}
+.progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.latestbox{border:1px solid var(--teal);border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.latestbox a{background:var(--gold);color:#231a02;font-weight:900;text-decoration:none;padding:10px 20px;border-radius:12px}
 .links{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}
-.btn{text-decoration:none;font-weight:900;padding:12px 20px;border-radius:14px;background:linear-gradient(135deg,#0d9488,var(--teal));color:#04211d;border:1.5px solid transparent;transition:.2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line)}
-.btn.disabled{opacity:.55;pointer-events:none;background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--line)}
-details{border:1px solid var(--line);border-radius:16px;padding:8px 16px;background:rgba(255,255,255,.04)}
-summary{cursor:pointer;font-weight:900;color:#7ef0dd;min-height:44px;display:flex;align-items:center}
-.versions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
-.versions span{font-size:13px;font-weight:800;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:2px 11px;border-radius:999px;color:var(--muted)}
-.versions span.now{background:var(--gold);border-color:var(--gold);color:#231a02}
-.note{color:var(--muted);font-size:14px;margin-top:8px}
-.empty{display:none;text-align:center;color:var(--muted);padding:38px;font-size:18px}
-.about{background:linear-gradient(150deg,rgba(45,212,191,.13),rgba(255,255,255,.04));border:1px solid rgba(45,212,191,.3);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
-.about a{color:var(--gold);font-weight:800}
-footer{text-align:center;color:var(--muted);padding:42px 0 54px;border-top:1px solid var(--line)}
+.btn{text-decoration:none;font-weight:900;padding:12px 20px;border-radius:14px;background:var(--teal);color:#04211d;border:1.5px solid transparent;font:inherit;cursor:pointer;min-height:44px}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.disabled{opacity:.55;pointer-events:none;background:var(--card);color:var(--muted);border-color:var(--line)}
+details{border:1px solid var(--line);border-radius:16px;padding:8px 16px}summary{cursor:pointer;font-weight:900;color:var(--teal);min-height:44px;display:flex;align-items:center}
+.versions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.versions span{font-size:13px;font-weight:800;border:1px solid var(--line);padding:2px 11px;border-radius:999px;color:var(--muted)}
+.versions span.now{background:var(--gold);color:#231a02;border-color:var(--gold)}
+.empty{display:none;text-align:center;color:var(--muted);padding:36px;font-size:18px}
+.about,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.panel label{display:block;font-weight:800;margin-top:12px}.panel input,.panel select,.panel textarea{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+dialog{color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:22px;width:min(680px,95vw);padding:26px;max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(4,12,24,.7)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+pre{white-space:pre-wrap;background:var(--card);padding:16px;border-radius:12px;direction:ltr;text-align:left}
+footer{text-align:center;color:var(--muted);padding:40px 0 52px;border-top:1px solid var(--line)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn,.chip,.stat{min-height:46px}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{padding-top:44px}.btn{flex:1;text-align:center}.nav{justify-content:center}.card{padding:22px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.btn{flex:1;text-align:center}.nav{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="wrap nav"><div class="logo">Egy <span>Cloud</span><i>.</i></div>
-<nav><a href="#programs">البرامج</a><a href="#about">عن المنصة</a></nav></div></header>
+<header><div class="wrap nav">
+<div class="brand" dir="ltr"><img src="assets/logo.svg" alt="">Egy Cloud</div>
+<nav>
+<a class="pill" href="#programs" data-i="navPrograms">البرامج</a>
+<a class="pill" href="#repos" data-i="navRepos">المستودعات</a>
+<a class="pill" href="#admin" data-i="navAdmin">لوحة المالك</a>
+<a class="pill" href="#about" data-i="navAbout">عن المنصة</a>
+<button class="pill" id="themeBtn" aria-label="theme">☀️</button>
+<button class="pill" data-lang="ar">العربية</button><button class="pill" data-lang="en">English</button><button class="pill" data-lang="sv">Svenska</button>
+</nav></div></header>
 <main class="wrap">
-<div class="hero"><div class="cloud" aria-hidden="true">☁️</div><span class="eyebrow">منصة برامج Egy Cloud</span>
-<h1>كل برامجنا، <em>في مكان واحد</em></h1>
-<p>افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه — كل حاجة مرتبة وواضحة.</p>
-<div class="owner" aria-label="صاحب المنصة والبرامج"><span>صاحب المنصة وكل البرامج</span><b dir="ltr">Amir Ali</b></div>
-<div class="stats" aria-label="إحصائيات المنصة">
-<button class="stat" data-go="all"><b>5</b><span>برامج</span><small>اعرض الكل ↓</small></button>
-<button class="stat" data-go="live"><b>4</b><span>مواقع حية</span><small>اعرضها ↓</small></button>
-<button class="stat" data-go="apk"><b>3</b><span>تطبيق أندرويد</span><small>للتحميل ↓</small></button>
-<button class="stat" data-go="soon"><b>1</b><span>قريباً</span><small>اعرضها ↓</small></button>
-</div>
-<div class="tools" role="search"><input id="q" type="search" placeholder="ابحث عن برنامج…" aria-label="ابحث عن برنامج">
-<button class="chip" data-filter="all" aria-pressed="true">الكل</button>
-<button class="chip" data-filter="live" aria-pressed="false">حي دلوقتي</button>
-<button class="chip" data-filter="apk" aria-pressed="false">له APK</button>
-<button class="chip" data-filter="soon" aria-pressed="false">قريباً</button></div></div>
+<div class="hero"><img class="nile" src="assets/nile.svg" alt="" aria-hidden="true">
+<span class="eyebrow" data-i="eyebrow">منصة برامج Egy Cloud الموحدة</span>
+<h1 data-i="h1">كل برامجنا، <em>في مكان واحد</em></h1>
+<p data-i="heroP">افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه.</p>
+<div class="owner"><span data-i="ownerLabel">المالك والمؤسس وصاحب كل البرامج</span><b dir="ltr">Amir Ali</b></div>
+<div class="stats" id="stats"></div>
+<div class="tools" role="search"><input id="q" type="search" aria-label="search">
+<button class="chip" data-filter="all" aria-pressed="true" data-i="fAll">الكل</button>
+<button class="chip" data-filter="live" aria-pressed="false" data-i="fLive">حي دلوقتي</button>
+<button class="chip" data-filter="apk" aria-pressed="false" data-i="fApk">له APK</button>
+<button class="chip" data-filter="fav" aria-pressed="false" data-i="fFav">المفضلة ⭐</button>
+<button class="chip" data-filter="soon" aria-pressed="false" data-i="fSoon">قريباً</button>
+<button class="chip" id="viewBtn" aria-label="view">☰</button></div></div>
 
-<section id="programs"><h2>البرامج</h2><p class="sub">كل برنامج في بطاقة واحدة: تعريفه، لمن هو، مميزاته، حالته وإصداره، موقعه الخاص، أحدث تحميل، مستودعه، وسجل إصداراته.</p>
-<div class="grid" id="grid"></div><p class="empty" id="empty">مفيش برنامج مطابق لبحثك.</p></section>
+<section id="programs"><h2 data-i="programsH">البرامج</h2><p class="sub" data-i="programsSub">كل برنامج في بطاقة واحدة: تعريفه، حالته، نسبة إنجازه من مهامه الفعلية، موقعه، أحدث تحميل، مستودعه، وسجل إصداراته.</p>
+<div class="grid" id="grid"></div><p class="empty" id="empty"></p></section>
 
-<section id="about"><div class="about"><h2>عن Egy Cloud</h2><p class="sub" style="margin-bottom:0"><b>Egy Cloud</b> منصة صاحبها <b dir="ltr">Amir Ali</b>، وكل البرامج المعروضة هنا برامجه. برامج عربية بسيطة ومفيدة، بتتبني واحدة واحدة وتكبر مع مستخدميها. للتواصل: <a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div></section>
-</main><footer>Egy Cloud © <span dir="ltr">Amir Ali</span> — كل البرامج لصاحبها، صُنعت بحب للعرب في كل مكان</footer>
+<section id="repos"><h2 data-i="reposH">المستودعات</h2><p class="sub" data-i="reposSub">المستودع المركزي الرسمي: Svuru/egycloud-platform — وكل برنامج مستودعه الخاص على GitHub.</p><div class="panel" id="repoList"></div></section>
+
+<section id="admin"><h2 data-i="adminH">لوحة تحكم المالك</h2><p class="sub" data-i="adminSub">إدارة محلية على هذا الجهاز فقط (لا خادم ولا أسرار في الصفحة العامة): إضافة/تعديل مشروع، عام/خاص، نسخ احتياطي وتصدير/استيراد JSON. النشر الفعلي يتم عبر GitHub بموافقة المالك.</p>
+<div class="panel">
+<label data-i="aName">اسم المشروع</label><input id="aName">
+<label data-i="aDesc">الوصف</label><textarea id="aDesc" rows="2"></textarea>
+<label data-i="aVis">الظهور</label><select id="aVis"><option value="public">عام</option><option value="private">خاص (محلي فقط)</option></select>
+<div class="links" style="margin-top:16px"><button class="btn" id="aAdd" data-i="aAdd">إضافة مشروع محلي</button>
+<button class="btn ghost" id="aExport" data-i="aExport">تصدير نسخة احتياطية JSON</button>
+<label class="btn ghost" style="cursor:pointer"><span data-i="aImport">استيراد JSON</span><input id="aImport" type="file" accept="application/json" hidden></label>
+<button class="btn ghost" id="aReset" data-i="aReset">مسح البيانات المحلية</button></div>
+<p class="sub" id="aMsg" aria-live="polite"></p></div></section>
+
+<section id="about"><div class="about"><h2 data-i="aboutH">عن Egy Cloud</h2><p class="sub" style="margin:0"><b>Egy Cloud</b> — <span data-i="aboutP">منصة صاحبها ومؤسسها</span> <b dir="ltr">Amir Ali</b><span data-i="aboutP2">، وكل البرامج المعروضة هنا برامجه. هوية مصرية: سحابة بداخلها هرم، ونيل يجري تحتها.</span> <a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div></section>
+</main>
+<footer>Egy Cloud © <span dir="ltr">Amir Ali</span></footer>
+<dialog id="dlg"><div class="top"><h3 id="dlgTitle" style="font-family:Cairo"></h3><button class="pill" onclick="document.getElementById('dlg').close()" aria-label="close">✕</button></div><div class="tabs" id="dlgTabs"></div><div id="dlgBody"></div></dialog>
 <script>
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>'v'+(a+i));
-const PROGRAMS=[
-{name:"مصريين في السويد",audience:"للمصريين المقيمين في السويد وعائلاتهم، علشان يلاقوا بعض ويتواصلوا بأمان.",icon:"🇪🇬",status:"live",version:"v44",updated:"23 ديسمبر 2026",repoName:"Svuru/msryyn-fy-lswyd",desc:"مجتمع المصريين في السويد: ملفات شخصية، أخبار ومناسبات، عائلات، شات ومجموعات، وارتباط وزواج بخصوصية كاملة.",feats:["دخول بجوجل","خصوصية باختيار العضو","شات ومجموعات فورية","36 ثيم محافظة مصرية"],site:"https://svuru.github.io/msryyn-fy-lswyd/",repo:"https://github.com/Svuru/msryyn-fy-lswyd",apk:"https://nightly.link/Svuru/msryyn-fy-lswyd/workflows/build-apk/main/msryyn-debug-apk.zip",history:range(5,44)},
-{name:"برنامج اللياقة والرياضة",audience:"لأي حد عايز يتمرن صح بالعربي، من المبتدئ للمتقدم، في الجيم أو البيت.",icon:"🏋️",status:"live",version:"v21",updated:"23 ديسمبر 2026",repoName:"Svuru/fitness-sport",desc:"مدربك الشخصي بالعربي: تقييم عميق، برنامج حسب العضلة والمدة، ومكتبة أطلس النشط بـ873 تمرين وفيديو حقيقي.",feats:["فيديوهات تمارين حقيقية","برنامج عضلات + مدة","كرة قدم من مارس وسباحة","دخول بجوجل ومزامنة"],site:"https://svuru.github.io/fitness-sport/",repo:"https://github.com/Svuru/fitness-sport",apk:"https://nightly.link/Svuru/fitness-sport/workflows/build-apk/main/fitness-debug-apk.zip",history:range(1,21)},
-{name:"خطوة — khutwa-freelance",audience:"للفريلانسرز العرب وعملائهم، لعرض الخدمات واستقبال الطلبات بسهولة.",icon:"👣",status:"live",version:"تجريبي",updated:"قيد التطوير",repoName:"Svuru/khutwa-freelance",desc:"واجهة عربية لعرض خدمات الفريلانسرز واستقبال طلبات العملاء عبر واتساب.",feats:["عرض خدمات","طلب عبر واتساب","عربي RTL بالكامل"],site:"https://svuru.github.io/khutwa-freelance/",repo:"https://github.com/Svuru/khutwa-freelance",apk:"",history:["تجريبي"]},
-{name:"منصة بوبو للأطفال",audience:"للأطفال من سنة ل10 سنين وأهاليهم، محتوى إسلامي آمن ومناسب لكل عمر.",icon:"🦉",status:"live",version:"v8",updated:"23 ديسمبر 2026",repoName:"Svuru/bobo-kids",desc:"منصة أطفال إسلامية بأربع لغات: العربية والسويدية والإنجليزية والبوسنية، كل لغة قسمها المستقل، محتوى منتقى ومعتمد من الأهل من غير بحث حر ولا إعلانات.",feats:["عربي / Svenska / English / Bosanski","أعمار 1–3 / 4–6 / 7–10","158 فيديو حقيقي","احفظ مع بوبو وإدارة محتوى للأهل"],site:"https://svuru.github.io/bobo-kids/",repo:"https://github.com/Svuru/bobo-kids",apk:"https://nightly.link/Svuru/bobo-kids/workflows/build-apk/main/bobo-debug-apk.zip",history:range(1,8)},
-{name:"موقع منتجات البرامج",audience:"لزوار Egy Cloud اللي عايزين يتعرفوا على منتجاتنا وخدماتنا.",icon:"🧩",status:"soon",version:"قيد التطوير",updated:"قيد التطوير",repoName:"لسه ما اتنشرش",desc:"واجهة عرض منتجات البرامج وخدماتها، وبتتطور لتبقى جزء من منصة Egy Cloud.",feats:["عرض المنتجات","صفحات تعريفية"],site:"",repo:"",apk:"",history:["قيد التطوير"]}
+const BASE=[
+{id:"msryyn",name:"مصريين في السويد",icon:"🇪🇬",status:"live",version:"v44",updated:"2026-12-23",repoName:"Svuru/msryyn-fy-lswyd",desc:"مجتمع المصريين في السويد: ملفات، أخبار ومناسبات، عائلات، شات ومجموعات، وارتباط وزواج بخصوصية.",audience:"للمصريين في السويد وعائلاتهم",feats:["دخول بجوجل","خصوصية باختيار العضو","شات ومجموعات فورية","36 ثيم محافظة"],site:"https://svuru.github.io/msryyn-fy-lswyd/",repo:"https://github.com/Svuru/msryyn-fy-lswyd",apk:"https://nightly.link/Svuru/msryyn-fy-lswyd/workflows/build-apk/main/msryyn-debug-apk.zip",history:range(5,44),tasks:[9,12],vis:"public",source:"GitHub"},
+{id:"fitness",name:"برنامج اللياقة والرياضة",icon:"🏋️",status:"live",version:"v21",updated:"2026-12-23",repoName:"Svuru/fitness-sport",desc:"مدرب شخصي بالعربي: تقييم، برنامج عضلات+مدة، مكتبة أطلس النشط 873 تمرين بفيديو حقيقي.",audience:"لأي حد عايز يتمرن صح بالعربي",feats:["فيديوهات حقيقية","برنامج عضلات + مدة","كرة قدم من مارس وسباحة","دخول بجوجل"],site:"https://svuru.github.io/fitness-sport/",repo:"https://github.com/Svuru/fitness-sport",apk:"https://nightly.link/Svuru/fitness-sport/workflows/build-apk/main/fitness-debug-apk.zip",history:range(1,21),tasks:[8,10],vis:"public",source:"GitHub"},
+{id:"khutwa",name:"خطوة — khutwa-freelance",icon:"👣",status:"live",version:"تجريبي",updated:"قيد التطوير",repoName:"Svuru/khutwa-freelance",desc:"واجهة عربية لعرض خدمات الفريلانسرز واستقبال طلبات العملاء عبر واتساب.",audience:"للفريلانسرز العرب وعملائهم",feats:["عرض خدمات","طلب عبر واتساب","عربي RTL"],site:"https://svuru.github.io/khutwa-freelance/",repo:"https://github.com/Svuru/khutwa-freelance",apk:"",history:["تجريبي"],tasks:[4,8],vis:"public",source:"GitHub"},
+{id:"bobo",name:"منصة بوبو للأطفال",icon:"🦉",status:"live",version:"v8",updated:"2026-12-23",repoName:"Svuru/bobo-kids",desc:"منصة أطفال إسلامية بأربع لغات، 158 فيديو منتقى، إدارة محتوى للأهل.",audience:"للأطفال 1–10 وأهاليهم",feats:["عربي/Svenska/English/Bosanski","أعمار 1–3/4–6/7–10","158 فيديو","إدارة أهل"],site:"https://svuru.github.io/bobo-kids/",repo:"https://github.com/Svuru/bobo-kids",apk:"https://nightly.link/Svuru/bobo-kids/workflows/build-apk/main/bobo-debug-apk.zip",history:range(1,8),tasks:[7,10],vis:"public",source:"GitHub"},
+{id:"showcase",name:"موقع منتجات البرامج",icon:"🧩",status:"soon",version:"قيد التطوير",updated:"قيد التطوير",repoName:"لسه ما اتنشرش",desc:"واجهة عرض منتجات البرامج وخدماتها.",audience:"لزوار Egy Cloud",feats:["عرض المنتجات"],site:"",repo:"",apk:"",history:["قيد التطوير"],tasks:[2,6],vis:"public",source:"Muse"}
 ];
-const grid=document.getElementById('grid'),empty=document.getElementById('empty');
-const hist=p=>`<div class="versions">${p.history.map(v=>`<span class="${v===p.version?'now':''}">${v}${v===p.version?' · الأحدث':''}</span>`).join('')}</div>`;
-function render(list){
- const ACC=['#f2c14e','#2dd4bf','#38bdf8','#fb923c','#a78bfa'];grid.innerHTML=list.map((p,i)=>`<article class="card" style="--accent:${ACC[PROGRAMS.indexOf(p)%ACC.length]}">
- <div class="top"><div class="icon" aria-hidden="true">${p.icon}</div><div class="badges"><span class="badge${p.status==='live'?'':' gold'}">${p.status==='live'?'حي دلوقتي':'قريباً'}</span><span class="badge grey">${p.version}</span></div></div>
- <h3>${p.name}</h3><p>${p.desc}</p><p class="meta"><b>لمن؟</b> ${p.audience}</p><p class="meta"><b>الحالة:</b> ${p.status==='live'?'حي ومتاح دلوقتي':'قيد البناء — قريباً'} · <b>الإصدار:</b> ${p.version}</p><p class="meta">المالك: <b dir="ltr">Amir Ali</b> · المستودع: ${p.repoName} · آخر تحديث: ${p.updated}</p>
- <ul class="feats">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
- ${p.apk?`<div class="latestbox"><span>أحدث إصدار<br><b>${p.version}</b></span><a href="${p.apk}" target="_blank" rel="noopener">⬇ تحميل APK</a></div>`:''}
- <details><summary>كل إصدارات ${p.name} (${p.history.length})</summary>${hist(p)}<p class="note">التحميل هنا دايماً للأحدث. القديم محفوظ ومش هيتمسح إلا بقرارك.</p></details>
- <div class="links">
- ${p.site?`<a class="btn" href="${p.site}" target="_blank" rel="noopener">موقع البرنامج ↗</a>`:`<a class="btn disabled" aria-disabled="true">قريباً</a>`}
- ${p.repo?`<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>`:''}
- </div></article>`).join('');
- empty.style.display=list.length?'none':'block';
+const I={
+ar:{dir:"rtl",navPrograms:"البرامج",navRepos:"المستودعات",navAdmin:"لوحة المالك",navAbout:"عن المنصة",eyebrow:"منصة برامج Egy Cloud الموحدة",h1:'كل برامجنا، <em>في مكان واحد</em>',heroP:"افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه.",ownerLabel:"المالك والمؤسس وصاحب كل البرامج",fAll:"الكل",fLive:"حي دلوقتي",fApk:"له APK",fFav:"المفضلة ⭐",fSoon:"قريباً",programsH:"البرامج",programsSub:"كل برنامج في بطاقة واحدة: تعريفه، حالته، نسبة إنجازه من مهامه الفعلية، موقعه، أحدث تحميل، مستودعه، وسجل إصداراته.",reposH:"المستودعات",reposSub:"المستودع المركزي الرسمي: Svuru/egycloud-platform — وكل برنامج مستودعه الخاص على GitHub.",adminH:"لوحة تحكم المالك",adminSub:"إدارة محلية على هذا الجهاز فقط (لا خادم ولا أسرار في الصفحة العامة): إضافة/تعديل مشروع، عام/خاص، نسخ احتياطي وتصدير/استيراد JSON. النشر الفعلي يتم عبر GitHub بموافقة المالك.",aName:"اسم المشروع",aDesc:"الوصف",aVis:"الظهور",aAdd:"إضافة مشروع محلي",aExport:"تصدير نسخة احتياطية JSON",aImport:"استيراد JSON",aReset:"مسح البيانات المحلية",aboutH:"عن Egy Cloud",aboutP:"منصة صاحبها ومؤسسها",aboutP2:"، وكل البرامج المعروضة هنا برامجه. هوية مصرية: سحابة بداخلها هرم، ونيل يجري تحتها.",q:"ابحث عن برنامج…",empty:"مفيش برنامج مطابق لبحثك.",live:"حي دلوقتي",soon:"قريباً",latest:"أحدث إصدار",download:"⬇ تحميل APK/ZIP",siteBtn:"موقع البرنامج ↗",details:"التفاصيل",history:"سجل الإصدارات",owner:"المالك",repo:"المستودع",updated:"آخر تحديث",progress:"الإنجاز",tasks:"مهمة",forWho:"لمن؟",stats:["برامج","مواقع حية","تطبيق أندرويد","قريباً"],show:"اعرض ↓",tabs:["نظرة عامة","المستودع","الإصدارات","الملفات","التوثيق"]},
+en:{dir:"ltr",navPrograms:"Programs",navRepos:"Repositories",navAdmin:"Owner panel",navAbout:"About",eyebrow:"Egy Cloud unified platform",h1:'All our programs, <em>in one place</em>',heroP:"Open any program on its own site, always download the latest release here, and see its history and repository.",ownerLabel:"Owner, founder, and owner of all programs",fAll:"All",fLive:"Live now",fApk:"Has APK",fFav:"Favourites ⭐",fSoon:"Soon",programsH:"Programs",programsSub:"One card per program: definition, status, task-based progress, site, latest download, repository, release history.",reposH:"Repositories",reposSub:"Official central repository: Svuru/egycloud-platform — each program has its own GitHub repository.",adminH:"Owner control panel",adminSub:"Local management on this device only (no server, no secrets in the public page): add/edit projects, public/private, JSON backup export/import. Real publishing goes through GitHub with the owner's approval.",aName:"Project name",aDesc:"Description",aVis:"Visibility",aAdd:"Add local project",aExport:"Export JSON backup",aImport:"Import JSON",aReset:"Clear local data",aboutH:"About Egy Cloud",aboutP:"a platform owned and founded by",aboutP2:", and every program shown here is his. Egyptian identity: a cloud holding a pyramid, with the Nile flowing beneath.",q:"Search programs…",empty:"No program matches your search.",live:"Live now",soon:"Soon",latest:"Latest release",download:"⬇ Download APK/ZIP",siteBtn:"Program site ↗",details:"Details",history:"Release history",owner:"Owner",repo:"Repository",updated:"Last update",progress:"Progress",tasks:"tasks",forWho:"For whom?",stats:["Programs","Live sites","Android apps","Soon"],show:"Show ↓",tabs:["Overview","Repository","Releases","Files","Docs"]},
+sv:{dir:"ltr",navPrograms:"Program",navRepos:"Repon",navAdmin:"Ägarpanel",navAbout:"Om",eyebrow:"Egy Clouds enhetliga plattform",h1:'Alla våra program, <em>på ett ställe</em>',heroP:"Öppna varje program på dess egen webbplats, ladda alltid ner senaste versionen här och se historik och repo.",ownerLabel:"Ägare, grundare och ägare till alla program",fAll:"Alla",fLive:"Live nu",fApk:"Har APK",fFav:"Favoriter ⭐",fSoon:"Snart",programsH:"Program",programsSub:"Ett kort per program: beskrivning, status, uppgiftsbaserad progress, webbplats, senaste nedladdning, repo och versionshistorik.",reposH:"Repon",reposSub:"Officiellt centralt repo: Svuru/egycloud-platform — varje program har sitt eget GitHub-repo.",adminH:"Ägarens kontrollpanel",adminSub:"Lokal hantering på den här enheten endast (ingen server, inga hemligheter på den offentliga sidan): lägg till/redigera projekt, offentligt/privat, JSON-säkerhetskopia. Publicering sker via GitHub med ägarens godkännande.",aName:"Projektnamn",aDesc:"Beskrivning",aVis:"Synlighet",aAdd:"Lägg till lokalt projekt",aExport:"Exportera JSON-kopia",aImport:"Importera JSON",aReset:"Rensa lokal data",aboutH:"Om Egy Cloud",aboutP:"en plattform som ägs och grundats av",aboutP2:", och alla program här är hans. Egyptisk identitet: ett moln med en pyramid och Nilen under.",q:"Sök program…",empty:"Inget program matchar din sökning.",live:"Live nu",soon:"Snart",latest:"Senaste version",download:"⬇ Ladda ner APK/ZIP",siteBtn:"Programwebbplats ↗",details:"Detaljer",history:"Versionshistorik",owner:"Ägare",repo:"Repo",updated:"Senast uppdaterad",progress:"Progress",tasks:"uppgifter",forWho:"För vem?",stats:["Program","Live-webbplatser","Android-appar","Snart"],show:"Visa ↓",tabs:["Översikt","Repo","Versioner","Filer","Dokumentation"]}
+};
+let lang=localStorage.egyLang||'ar',filter='all',listView=false;
+let favs=[];try{favs=JSON.parse(localStorage.egyFavs||'[]')}catch(e){}
+let local=[];try{local=JSON.parse(localStorage.egyLocalProjects||'[]')}catch(e){}
+if(localStorage.egyTheme==='light')document.body.classList.add('light');
+const $=id=>document.getElementById(id);
+const all=()=>[...BASE,...local];
+const t=()=>I[lang];
+function save(){localStorage.egyFavs=JSON.stringify(favs);localStorage.egyLocalProjects=JSON.stringify(local);localStorage.egyLang=lang}
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=t().dir;
+document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(t()[k])el.innerHTML=t()[k]});
+$('q').placeholder=t().q;$('empty').textContent=t().empty;
+document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));render()}
+function stats(){const P=all();const vals=[['all',P.length],['live',P.filter(p=>p.status==='live').length],['apk',P.filter(p=>p.apk).length],['soon',P.filter(p=>p.status==='soon').length]];
+$('stats').innerHTML=vals.map((v,i)=>`<button class="stat" data-go="${v[0]}"><b>${v[1]}</b><span>${t().stats[i]}</span><small>${t().show}</small></button>`).join('');
+document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>{filter=s.dataset.go;render();$('programs').scrollIntoView({behavior:'smooth'})})}
+function render(){stats();const q=$('q').value.trim().toLowerCase();
+const ACC=['#f2c14e','#2dd4bf','#38bdf8','#fb923c','#a78bfa'];
+const list=all().filter(p=>(filter==='all'||(filter==='live'&&p.status==='live')||(filter==='soon'&&p.status==='soon')||(filter==='apk'&&p.apk)||(filter==='fav'&&favs.includes(p.id)))&&(!q||(p.name+' '+p.desc+' '+p.repoName).toLowerCase().includes(q)));
+$('grid').className='grid'+(listView?' list':'');
+$('grid').innerHTML=list.map(p=>{const pct=p.tasks?Math.round(p.tasks[0]/p.tasks[1]*100):0;const fav=favs.includes(p.id);
+return `<article class="card" style="--accent:${ACC[all().indexOf(p)%ACC.length]}">
+<div class="top"><div class="icon" aria-hidden="true">${p.icon||'🧩'}</div><div class="badges">
+<span class="badge${p.status==='live'?'':' gold'}">${p.status==='live'?t().live:t().soon}</span><span class="badge grey">${p.version}</span>
+${p.vis==='private'?'<span class="badge gold">🔒</span>':''}
+<button class="star${fav?' on':''}" data-fav="${p.id}" aria-pressed="${fav}" aria-label="fav">${fav?'★':'☆'}</button></div></div>
+<h3>${p.name}</h3><p>${p.desc}</p>${p.audience?`<p class="meta"><b>${t().forWho}</b> ${p.audience}</p>`:''}
+<p class="meta">${t().owner}: <b dir="ltr">Amir Ali</b> · ${t().repo}: ${p.repoName||'—'} · ${t().updated}: ${p.updated||'—'}</p>
+${p.feats?`<ul class="feats">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}
+${p.tasks?`<p class="meta"><b>${t().progress}:</b> ${pct}% (${p.tasks[0]}/${p.tasks[1]} ${t().tasks})</p><div class="progress"><i style="width:${pct}%"></i></div>`:''}
+${p.apk?`<div class="latestbox"><span>${t().latest}<br><b>${p.version}</b></span><a href="${p.apk}" target="_blank" rel="noopener">${t().download}</a></div>`:''}
+<details><summary>${t().history} (${(p.history||[]).length})</summary><div class="versions">${(p.history||[]).map(v=>`<span class="${v===p.version?'now':''}">${v}</span>`).join('')}</div></details>
+<div class="links">${p.site?`<a class="btn" href="${p.site}" target="_blank" rel="noopener">${t().siteBtn}</a>`:`<a class="btn disabled" aria-disabled="true">${t().soon}</a>`}
+${p.repo?`<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>`:''}
+<button class="btn ghost" data-detail="${p.id}">${t().details}</button></div></article>`}).join('');
+$('empty').style.display=list.length?'none':'block';
+document.querySelectorAll('.chip[data-filter]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.filter===filter));
+document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();render()});
+document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>showDetail(b.dataset.detail,0));
+$('repoList').innerHTML=all().filter(p=>p.repo).map(p=>`<p class="meta"><b>${p.name}</b> · ${p.version} · <a href="${p.repo}" target="_blank" rel="noopener" dir="ltr">${p.repoName}</a></p>`).join('')+`<p class="meta"><b>Egy Cloud (central)</b> · <a href="https://github.com/Svuru/egycloud-platform" target="_blank" rel="noopener" dir="ltr">Svuru/egycloud-platform</a></p>`;
 }
-let filter='all';
-function apply(){
- const q=document.getElementById('q').value.trim();
- render(PROGRAMS.filter(p=>(filter==='all'||(filter==='live'&&p.status==='live')||(filter==='soon'&&p.status==='soon')||(filter==='apk'&&p.apk))&&(!q||(p.name+p.desc).includes(q))));
- document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.filter===filter));
-}
-document.getElementById('q').addEventListener('input',apply);
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.filter;apply();});
-document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>{filter=s.dataset.go;apply();document.getElementById('programs').scrollIntoView({behavior:'smooth'});});
-apply();
+function showDetail(id,tab){const p=all().find(x=>x.id===id);if(!p)return;$('dlgTitle').textContent=p.name;
+$('dlgTabs').innerHTML=t().tabs.map((x,j)=>`<button class="chip" aria-pressed="${j===tab}" onclick="showDetail('${id}',${j})">${x}</button>`).join('');
+const bodies=[`<p>${p.desc}</p><p class="meta">${t().owner}: <b dir="ltr">Amir Ali</b> · ${p.version} · ${p.updated||''}</p>`,
+p.repo?`<p><a href="${p.repo}" target="_blank" rel="noopener" dir="ltr">${p.repoName} ↗</a></p>`:'<p>—</p>',
+`<div class="versions">${(p.history||[]).map(v=>`<span class="${v===p.version?'now':''}">${v}</span>`).join('')}</div>${p.apk?`<p><a class="btn" href="${p.apk}" target="_blank" rel="noopener">${t().download} ${p.version}</a></p>`:''}`,
+`<pre>${p.id}/\n  src/\n  docs/\n  design/\n  tests/\n  releases/\n  README.md</pre>`,
+`<p>${p.desc}</p><p class="meta">${p.site?`<a href="${p.site}" target="_blank" rel="noopener">${p.site}</a>`:''}</p>`];
+$('dlgBody').innerHTML=bodies[tab];if(!$('dlg').open)$('dlg').showModal()}
+$('q').addEventListener('input',render);
+document.querySelectorAll('.chip[data-filter]').forEach(c=>c.onclick=()=>{filter=c.dataset.filter;render()});
+$('viewBtn').onclick=()=>{listView=!listView;render()};
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;save();applyLang()});
+$('themeBtn').onclick=()=>{document.body.classList.toggle('light');localStorage.egyTheme=document.body.classList.contains('light')?'light':'dark';$('themeBtn').textContent=document.body.classList.contains('light')?'🌙':'☀️'};
+if(document.body.classList.contains('light'))$('themeBtn').textContent='🌙';
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
+$('aAdd').onclick=()=>{const name=$('aName').value.trim();if(!name)return;
+local.push({id:'local-'+Date.now(),name,desc:$('aDesc').value.trim(),icon:'🧩',status:'soon',version:'مسودة محلية',updated:new Date().toISOString().slice(0,10),repoName:'',feats:[],site:'',repo:'',apk:'',history:['مسودة'],tasks:[0,1],vis:$('aVis').value,source:'Local'});
+save();render();$('aMsg').textContent='✓ '+name;$('aName').value='';$('aDesc').value=''};
+$('aExport').onclick=()=>{const blob=new Blob([JSON.stringify({owner:'Amir Ali',exported:new Date().toISOString(),favs,local},null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='egycloud-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('aImport').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(txt=>{try{const d=JSON.parse(txt);
+if(Array.isArray(d.local))local=d.local;if(Array.isArray(d.favs))favs=d.favs;save();render();$('aMsg').textContent='✓'}catch(err){$('aMsg').textContent='✕ JSON'}})};
+$('aReset').onclick=()=>{local=[];favs=[];save();render();$('aMsg').textContent='✓'};
+applyLang();
 </script></body></html>
