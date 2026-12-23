@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egy Cloud — Amir Ali | تصميم جديد</title>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="egycloud-design" content="2026.12.24-v3">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="egycloud-design" content="2026.12.24-v4">
 <meta name="description" content="Egy Cloud unified platform by Amir Ali: all programs, repositories, releases and downloads in one place.">
 <meta name="author" content="Amir Ali">
 <style>
@@ -151,10 +151,63 @@ body.light .about,body.light .panel{background:#fff}
 .bottomnav a:hover{background:linear-gradient(90deg,#7c6cff,#22e6c8)}
 @media(min-width:900px){.bottomnav{inset:auto auto 18px 50%;transform:translateX(-50%);min-width:560px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style></head><body data-design="2026.12.24-v3">
-<div class="announce">✨ تصميم جديد كلياً — Egy Cloud بشكل عصري أنيق وسهل • Founder &amp; Owner: Amir Ali</div>
+
+/* === Egy Cloud Design v4 — gold + metallic black + pure silver ONLY === */
+:root{--bg:#050505;--bg2:#141414;--ink:#f5f5f5;--muted:#c0c0c0;--card:rgba(192,192,192,.08);--line:rgba(192,192,192,.28);--teal:#d4af37;--gold:#d4af37;--blue:#c0c0c0;--silver:#c0c0c0;--shadow:0 30px 80px rgba(0,0,0,.75)}
+body.light{--bg:#f2f2f2;--bg2:#d9d9d9;--ink:#0a0a0a;--muted:#3d3d3d;--card:#ffffff;--line:#b8b8b8;--teal:#8a6d1f;--gold:#8a6d1f;--blue:#555555;--shadow:0 20px 50px rgba(0,0,0,.22)}
+body{background:radial-gradient(1000px 600px at 90% -10%,rgba(212,175,55,.32),transparent 60%),radial-gradient(900px 550px at 0% 0%,rgba(192,192,192,.22),transparent 55%),radial-gradient(700px 500px at 50% 110%,rgba(212,175,55,.16),transparent 60%),linear-gradient(160deg,#000,#1a1a1a 55%,#050505)}
+body.light{background:radial-gradient(900px 550px at 90% -10%,rgba(212,175,55,.35),transparent 60%),linear-gradient(160deg,#ffffff,#d9d9d9)}
+.announce{background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e,#c0c0c0,#d4af37);color:#000}
+header{background:rgba(0,0,0,.72);box-shadow:0 10px 40px rgba(0,0,0,.6)}
+body.light header{background:rgba(255,255,255,.78)}
+.brand,h1,.hero h1 em,.stat b{background:linear-gradient(90deg,#c0c0c0,#ffffff,#d4af37,#f5d76e,#c0c0c0);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light .brand,body.light h1,body.light .hero h1 em,body.light .stat b{background:linear-gradient(90deg,#000,#555,#8a6d1f,#d4af37,#000);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand img,.hero .nile,.shot img{filter:grayscale(1) sepia(.55) saturate(2.2) hue-rotate(2deg) brightness(1.05) contrast(1.05)}
+.pill{background:rgba(192,192,192,.12);color:var(--ink)}
+body.light .pill{background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.pill:hover,.pill[aria-pressed=true]{background:linear-gradient(90deg,#8a6d1f,#d4af37);color:#000;border-color:#d4af37}
+.hero{background:linear-gradient(135deg,rgba(0,0,0,.88),rgba(60,60,60,.55) 45%,rgba(212,175,55,.38));border:1px solid rgba(212,175,55,.55)}
+body.light .hero{background:linear-gradient(135deg,#111,#3a3a3a 50%,rgba(212,175,55,.65))}
+.hero p{color:#e8e8e8}.eyebrow{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;box-shadow:0 10px 30px rgba(212,175,55,.45)}
+.owner{background:rgba(0,0,0,.78);color:#fff;border:1px solid #d4af37}.owner b{color:#f5d76e}
+body.light .owner{background:#000}
+.stat{background:linear-gradient(160deg,rgba(192,192,192,.16),rgba(0,0,0,.45));border:1px solid rgba(212,175,55,.35)}
+body.light .stat{background:linear-gradient(160deg,#fff,#d9d9d9)}
+.stat small{color:#f5d76e}body.light .stat small{color:#8a6d1f}
+.tools input{background:#0d0d0d;color:#fff;border:1.5px solid rgba(212,175,55,.6);box-shadow:0 16px 40px rgba(0,0,0,.55)}
+body.light .tools input{background:#fff;color:#000}
+.chip{background:rgba(192,192,192,.14);color:var(--ink)}
+body.light .chip{background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.chip[aria-pressed=true]{background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e);color:#000}
+.b1{background:linear-gradient(135deg,#000,#3a3a3a 55%,#8a6d1f)}.b2{background:linear-gradient(135deg,#8a6d1f,#d4af37,#f5d76e);color:#000}.b3{background:linear-gradient(135deg,#555,#c0c0c0,#f5f5f5);color:#000}
+.card,.about,.panel{background:linear-gradient(160deg,rgba(192,192,192,.14),rgba(0,0,0,.55));border:1px solid rgba(192,192,192,.3)}
+body.light .card,body.light .about,body.light .panel{background:linear-gradient(160deg,#fff,#e6e6e6)}
+.card::before{background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e,#c0c0c0,#555)}
+.card:hover{box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 1px rgba(212,175,55,.6)}
+.icon{background:linear-gradient(135deg,#000,#3a3a3a 55%,rgba(212,175,55,.65));border:1px solid rgba(212,175,55,.55);box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.badge{border-color:#c0c0c0;color:#e8e8e8}.badge.gold{border-color:#d4af37;color:#f5d76e}.badge.grey{border-color:#888;color:#c0c0c0}
+body.light .badge{color:#333}body.light .badge.gold{color:#8a6d1f}
+.progress i{background:linear-gradient(90deg,#555,#c0c0c0,#d4af37,#f5d76e)}
+.btn{background:linear-gradient(90deg,#8a6d1f,#d4af37,#f5d76e);color:#000;box-shadow:0 12px 30px rgba(212,175,55,.35)}
+.btn.ghost{background:rgba(192,192,192,.14);color:var(--ink);border:1px solid rgba(192,192,192,.4)}
+body.light .btn.ghost{background:#e6e6e6}
+.latestbox{background:linear-gradient(90deg,rgba(212,175,55,.28),rgba(192,192,192,.16));border:1px solid rgba(212,175,55,.45)}
+.latestbox a{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000}
+summary{color:#f5d76e}body.light summary{color:#8a6d1f}
+.versions span.now{background:#d4af37;color:#000;border-color:#d4af37}
+.banner{background:#d4af37;color:#000}
+dialog{background:#111;border:1px solid rgba(212,175,55,.5)}dialog::backdrop{background:rgba(0,0,0,.82)}
+body.light dialog{background:#f5f5f5}
+.panel input,.panel select,.panel textarea{background:#0d0d0d;color:#fff;border-color:rgba(192,192,192,.45)}
+body.light .panel input,body.light .panel select,body.light .panel textarea{background:#fff;color:#000}
+.pending{border-color:#d4af37}
+.bottomnav{background:rgba(0,0,0,.88);border:1px solid rgba(212,175,55,.45);box-shadow:0 24px 60px rgba(0,0,0,.7)}
+.bottomnav a{color:#e8e8e8}.bottomnav a:hover{background:linear-gradient(90deg,#8a6d1f,#d4af37);color:#000}
+:focus-visible{outline-color:#d4af37}
+</style></head><body data-design="2026.12.24-v4">
+<div class="announce">✨ ذهبي • أسود ميتاليك • سيلفر خالص — Egy Cloud • Founder &amp; Owner: Amir Ali</div>
 <div class="banner" id="offlineBar" role="status"></div><header><div class="wrap nav">
-<div class="brand" dir="ltr"><img src="assets/logo.svg?v=20261224v3" alt="">Egy Cloud</div>
+<div class="brand" dir="ltr"><img src="assets/logo.svg?v=20261224v4" alt="">Egy Cloud</div>
 <nav>
 <a class="pill" href="#programs" data-i="navPrograms">البرامج</a>
 <a class="pill" href="#repos" data-i="navRepos">المستودعات</a>
@@ -164,7 +217,7 @@ body.light .about,body.light .panel{background:#fff}
 <button class="pill" data-lang="ar">العربية</button><button class="pill" data-lang="en">English</button><button class="pill" data-lang="sv">Svenska</button>
 </nav></div></header>
 <main class="wrap">
-<div class="hero"><img class="nile" src="assets/nile.svg?v=20261224v3" alt="" aria-hidden="true">
+<div class="hero"><img class="nile" src="assets/nile.svg?v=20261224v4" alt="" aria-hidden="true">
 <span class="eyebrow" data-i="eyebrow">منصة برامج Egy Cloud الموحدة</span>
 <h1 data-i="h1">كل برامجنا، <em>في مكان واحد</em></h1>
 <p data-i="heroP">افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه.</p>
@@ -202,7 +255,7 @@ body.light .about,body.light .panel{background:#fff}
 
 <section id="about"><div class="about"><h2 data-i="aboutH">عن Egy Cloud</h2><p class="sub" style="margin:0"><b>Egy Cloud</b> — <span data-i="aboutP">منصة صاحبها ومؤسسها</span> <b dir="ltr">Amir Ali</b><span data-i="aboutP2">، وكل البرامج المعروضة هنا برامجه. هوية مصرية: سحابة بداخلها هرم، ونيل يجري تحتها.</span> <a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div></section>
 </main>
-<footer>Egy Cloud © <span dir="ltr">Amir Ali</span> • <b>تصميم جديد v3 — 2026-12-24</b></footer>
+<footer>Egy Cloud © <span dir="ltr">Amir Ali</span> • <b>ذهبي وأسود ميتاليك وسيلفر v4 — 2026-12-24</b></footer>
 <nav class="bottomnav" aria-label="quick"><a href="#programs">🏠 البرامج</a><a href="#repos">💻 المستودعات</a><a href="#admin">👑 المالك</a><a href="#about">☁️ عن المنصة</a></nav>
 <dialog id="dlg"><div class="top"><h3 id="dlgTitle" style="font-family:Cairo"></h3><button class="pill" onclick="document.getElementById('dlg').close()" aria-label="close">✕</button></div><div class="tabs" id="dlgTabs"></div><div id="dlgBody"></div></dialog>
 <script>
@@ -236,7 +289,7 @@ function stats(){const P=all();const vals=[['all',P.length],['live',P.filter(p=>
 $('stats').innerHTML=vals.map((v,i)=>`<button class="stat" data-go="${v[0]}"><b>${v[1]}</b><span>${t().stats[i]}</span><small>${t().show}</small></button>`).join('');
 document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>{filter=s.dataset.go;render();$('programs').scrollIntoView({behavior:'smooth'})})}
 function render(){stats();const q=$('q').value.trim().toLowerCase();
-const ACC=['#f2c14e','#2dd4bf','#38bdf8','#fb923c','#a78bfa'];
+const ACC=['#d4af37','#c0c0c0','#f5d76e','#e8e8e8','#b8860b'];
 const list=all().filter(p=>(filter==='all'||(filter==='live'&&p.status==='live')||(filter==='soon'&&p.status==='soon')||(filter==='apk'&&p.apk)||(filter==='fav'&&favs.includes(p.id)))&&(!q||(p.name+' '+p.desc+' '+p.repoName).toLowerCase().includes(q)));
 $('grid').className='grid'+(listView?' list':'');
 $('grid').innerHTML=list.map(p=>{const pct=p.tasks?Math.round(p.tasks[0]/p.tasks[1]*100):0;const fav=favs.includes(p.id);
@@ -354,8 +407,8 @@ function route(){
  +(p.feats?'<ul class="feats">'+p.feats.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>':'')
  +'<h3>'+esc(t().gallery)+'</h3><div class="gallery">'
  +'<div class="shot"><div class="big">'+esc(p.icon||'🧩')+'</div><p class="meta">'+esc(p.name)+'</p></div>'
- +'<div class="shot"><img src="assets/logo.svg?v=20261224v3" alt=""><p class="meta">Egy Cloud</p></div>'
- +'<div class="shot"><img src="assets/nile.svg?v=20261224v3" alt="" style="width:100%"><p class="meta">Nile · Egypt</p></div></div>'
+ +'<div class="shot"><img src="assets/logo.svg?v=20261224v4" alt=""><p class="meta">Egy Cloud</p></div>'
+ +'<div class="shot"><img src="assets/nile.svg?v=20261224v4" alt="" style="width:100%"><p class="meta">Nile · Egypt</p></div></div>'
  +'<h3>'+esc(t().history)+'</h3><div class="versions">'+rel+'</div>'
  +'<div class="links">'
  +(p.site?'<a class="btn" href="'+esc(p.site)+'" target="_blank" rel="noopener">'+esc(t().siteBtn)+'</a>':'')
