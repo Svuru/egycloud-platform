@@ -1,0 +1,13 @@
+{
+  "name": "egycloud-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-15",
+  "preview_urls": false,
+  "vars": {
+    "QUOTA_BYTES": "536870912",
+    "FRONTEND_ORIGIN": "https://svuru.github.io"
+  },
+  "r2_buckets": [
+    {"binding": "BUCKET", "bucket_name": "egycloud-owner-private"}
+  ]
+}

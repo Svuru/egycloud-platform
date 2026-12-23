@@ -10,7 +10,7 @@ Codex owns backend/ on feature/egycloud-backend. Muse owns index.html, assets/ a
 - Item fields: id, repository, updatedAt (GitHub push time, nullable), releasesUrl, releaseStatus, releases, latest. Release fields: tag, publishedAt, url, assets[{name,bytes,url}]. Latest means most recently published stable entry among the 30 records requested, not semantic version sorting.
 - available = display real entries. empty = no stable release found in the returned window. unavailable = temporary failure, offer retry. latest may be null. Missing item = no verified public response. A partial response must not erase unrelated cards. On HTTP 503 respect Retry-After. If using a fallback snapshot show its timestamp and mark it as saved data.
 - Prefer the release page. Only show download buttons after independent file verification. Asset metadata is not installation or signature verification. No debug links presented as stable. Do not invent version history or percentages. Render external data as text and validate HTTPS GitHub destinations. No tokens or private owner data in browser code.
-- Owner login, storage and write APIs are out of scope for v1. Keep drafts local and clearly identified. Public vs private labels are not access control.
+- The public catalog stays read-only. See OWNER-API.md for the separate private Worker routes. Until configured keep drafts local and clearly identified. Public vs private labels are not access control.
 
 ## Running and reviewing
 
