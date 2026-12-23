@@ -67,9 +67,9 @@ footer{text-align:center;color:var(--muted);padding:38px 0 50px;border-top:1px s
 <div class="owner" aria-label="صاحب المنصة والبرامج"><span>صاحب المنصة وكل البرامج</span><b dir="ltr">Amir Ali</b></div>
 <div class="stats" aria-label="إحصائيات المنصة">
 <button class="stat" data-go="all"><b>5</b><span>برامج</span><small>اعرض الكل ↓</small></button>
-<button class="stat" data-go="live"><b>3</b><span>مواقع حية</span><small>اعرضها ↓</small></button>
-<button class="stat" data-go="apk"><b>2</b><span>تطبيق أندرويد</span><small>للتحميل ↓</small></button>
-<button class="stat" data-go="soon"><b>2</b><span>قريباً</span><small>اعرضها ↓</small></button>
+<button class="stat" data-go="live"><b>4</b><span>مواقع حية</span><small>اعرضها ↓</small></button>
+<button class="stat" data-go="apk"><b>3</b><span>تطبيق أندرويد</span><small>للتحميل ↓</small></button>
+<button class="stat" data-go="soon"><b>1</b><span>قريباً</span><small>اعرضها ↓</small></button>
 </div>
 <div class="tools" role="search"><input id="q" type="search" placeholder="ابحث عن برنامج…" aria-label="ابحث عن برنامج">
 <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
@@ -88,7 +88,7 @@ const PROGRAMS=[
 {name:"مصريين في السويد",audience:"للمصريين المقيمين في السويد وعائلاتهم، علشان يلاقوا بعض ويتواصلوا بأمان.",icon:"🇪🇬",status:"live",version:"v44",updated:"23 ديسمبر 2026",repoName:"Svuru/msryyn-fy-lswyd",desc:"مجتمع المصريين في السويد: ملفات شخصية، أخبار ومناسبات، عائلات، شات ومجموعات، وارتباط وزواج بخصوصية كاملة.",feats:["دخول بجوجل","خصوصية باختيار العضو","شات ومجموعات فورية","36 ثيم محافظة مصرية"],site:"https://svuru.github.io/msryyn-fy-lswyd/",repo:"https://github.com/Svuru/msryyn-fy-lswyd",apk:"https://nightly.link/Svuru/msryyn-fy-lswyd/workflows/build-apk/main/msryyn-debug-apk.zip",history:range(5,44)},
 {name:"برنامج اللياقة والرياضة",audience:"لأي حد عايز يتمرن صح بالعربي، من المبتدئ للمتقدم، في الجيم أو البيت.",icon:"🏋️",status:"live",version:"v21",updated:"23 ديسمبر 2026",repoName:"Svuru/fitness-sport",desc:"مدربك الشخصي بالعربي: تقييم عميق، برنامج حسب العضلة والمدة، ومكتبة أطلس النشط بـ873 تمرين وفيديو حقيقي.",feats:["فيديوهات تمارين حقيقية","برنامج عضلات + مدة","كرة قدم من مارس وسباحة","دخول بجوجل ومزامنة"],site:"https://svuru.github.io/fitness-sport/",repo:"https://github.com/Svuru/fitness-sport",apk:"https://nightly.link/Svuru/fitness-sport/workflows/build-apk/main/fitness-debug-apk.zip",history:range(1,21)},
 {name:"خطوة — khutwa-freelance",audience:"للفريلانسرز العرب وعملائهم، لعرض الخدمات واستقبال الطلبات بسهولة.",icon:"👣",status:"live",version:"تجريبي",updated:"قيد التطوير",repoName:"Svuru/khutwa-freelance",desc:"واجهة عربية لعرض خدمات الفريلانسرز واستقبال طلبات العملاء عبر واتساب.",feats:["عرض خدمات","طلب عبر واتساب","عربي RTL بالكامل"],site:"https://svuru.github.io/khutwa-freelance/",repo:"https://github.com/Svuru/khutwa-freelance",apk:"",history:["تجريبي"]},
-{name:"منصة بوبو للأطفال",audience:"للأطفال من سنة ل10 سنين وأهاليهم، محتوى إسلامي آمن ومناسب لكل عمر.",icon:"🦉",status:"soon",version:"قريباً",updated:"23 ديسمبر 2026 (محلي)",repoName:"لسه ما اتنشرش",desc:"فيديوهات إسلامية سنية آمنة ومنتقاة للأطفال من سنة ل10 سنين، حسب العمر، من غير بحث حر ولا إعلانات.",feats:["أعمار 1–3 / 4–6 / 7–10","بوابة والدين ومؤقّت مشاهدة","محتوى منتقى ومعتمد"],site:"",repo:"",apk:"",history:["قيد البناء"]},
+{name:"منصة بوبو للأطفال",audience:"للأطفال من سنة ل10 سنين وأهاليهم، محتوى إسلامي آمن ومناسب لكل عمر.",icon:"🦉",status:"live",version:"v4",updated:"23 ديسمبر 2026",repoName:"Svuru/bobo-kids",desc:"فيديوهات إسلامية سنية آمنة ومنتقاة للأطفال من سنة ل10 سنين، حسب العمر، من غير بحث حر ولا إعلانات.",feats:["أعمار 1–3 / 4–6 / 7–10","بوابة والدين ومؤقّت مشاهدة","محتوى منتقى ومعتمد"],site:"https://svuru.github.io/bobo-kids/",repo:"https://github.com/Svuru/bobo-kids",apk:"https://nightly.link/Svuru/bobo-kids/workflows/build-apk/main/bobo-debug-apk.zip",history:range(1,4)},
 {name:"موقع منتجات البرامج",audience:"لزوار Egy Cloud اللي عايزين يتعرفوا على منتجاتنا وخدماتنا.",icon:"🧩",status:"soon",version:"قيد التطوير",updated:"قيد التطوير",repoName:"لسه ما اتنشرش",desc:"واجهة عرض منتجات البرامج وخدماتها، وبتتطور لتبقى جزء من منصة Egy Cloud.",feats:["عرض المنتجات","صفحات تعريفية"],site:"",repo:"",apk:"",history:["قيد التطوير"]}
 ];
 const grid=document.getElementById('grid'),empty=document.getElementById('empty');
