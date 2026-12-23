@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egy Cloud — كل برامجنا في مكان واحد</title>
-<meta name="description" content="منصة Egy Cloud: جميع البرامج العربية، أحدث إصدار للتحميل، سجل الإصدارات، والمستودعات في مكان واحد.">
+<meta name="description" content="منصة Egy Cloud لصاحبها Amir Ali: جميع برامجه العربية، أحدث إصدار للتحميل، سجل الإصدارات، والمستودعات في مكان واحد.">
+<meta name="author" content="Amir Ali">
 <style>
 :root{--ink:#10201a;--muted:#5b6f66;--green:#0b6b5d;--green2:#084f44;--gold:#c9a227;--bg:#f7f5ee;--card:#fff;--line:#e3ddcb;--soft:#eaf4f0;--radius:22px;--shadow:0 10px 30px rgba(16,48,38,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#eef6f1 0,#f7f5ee 340px);color:var(--ink);line-height:1.75}
@@ -13,6 +14,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(247,245,238,.92);backdro
 .hero{text-align:center;padding:58px 0 30px}.eyebrow{display:inline-block;background:var(--soft);color:var(--green2);font-weight:900;padding:4px 16px;border-radius:999px;border:1px solid #cfe4da}
 .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.25;margin:16px 0 10px}.hero h1 em{color:var(--green);font-style:normal}
 .hero p{color:var(--muted);font-size:19px;max-width:700px;margin:auto}
+.owner{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:9px 22px;box-shadow:var(--shadow);font-weight:900}
+.owner b{color:var(--green2);font-size:19px;letter-spacing:.3px}.owner span{color:var(--muted);font-weight:800}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px auto 8px;max-width:860px}
 .stat{font:inherit;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 10px;box-shadow:var(--shadow);transition:.18s}
 .stat:hover,.stat:focus-visible{border-color:var(--green);transform:translateY(-3px)}
@@ -61,6 +64,7 @@ footer{text-align:center;color:var(--muted);padding:38px 0 50px;border-top:1px s
 <div class="hero"><span class="eyebrow">☁️ منصة برامج Egy Cloud</span>
 <h1>كل برامجنا، <em>في مكان واحد</em></h1>
 <p>افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه — كل حاجة مرتبة وواضحة.</p>
+<div class="owner" aria-label="صاحب المنصة والبرامج"><span>صاحب المنصة وكل البرامج</span><b dir="ltr">Amir Ali</b></div>
 <div class="stats" aria-label="إحصائيات المنصة">
 <button class="stat" data-go="all"><b>5</b><span>برامج</span><small>اعرض الكل ↓</small></button>
 <button class="stat" data-go="live"><b>3</b><span>مواقع حية</span><small>اعرضها ↓</small></button>
@@ -76,8 +80,8 @@ footer{text-align:center;color:var(--muted);padding:38px 0 50px;border-top:1px s
 <section id="programs"><h2>البرامج</h2><p class="sub">كل برنامج في بطاقة واحدة: تعريفه، لمن هو، مميزاته، حالته وإصداره، موقعه الخاص، أحدث تحميل، مستودعه، وسجل إصداراته.</p>
 <div class="grid" id="grid"></div><p class="empty" id="empty">مفيش برنامج مطابق لبحثك.</p></section>
 
-<section id="about"><div class="about"><h2>عن Egy Cloud</h2><p class="sub" style="margin-bottom:0">برامج عربية بسيطة ومفيدة، بتتبني واحدة واحدة وتكبر مع مستخدميها. للتواصل: <a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div></section>
-</main><footer>Egy Cloud — صُنع بحب للعرب في كل مكان</footer>
+<section id="about"><div class="about"><h2>عن Egy Cloud</h2><p class="sub" style="margin-bottom:0"><b>Egy Cloud</b> منصة صاحبها <b dir="ltr">Amir Ali</b>، وكل البرامج المعروضة هنا برامجه. برامج عربية بسيطة ومفيدة، بتتبني واحدة واحدة وتكبر مع مستخدميها. للتواصل: <a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div></section>
+</main><footer>Egy Cloud © <span dir="ltr">Amir Ali</span> — كل البرامج لصاحبها، صُنعت بحب للعرب في كل مكان</footer>
 <script>
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>'v'+(a+i));
 const PROGRAMS=[
@@ -92,7 +96,7 @@ const hist=p=>`<div class="versions">${p.history.map(v=>`<span class="${v===p.ve
 function render(list){
  grid.innerHTML=list.map(p=>`<article class="card">
  <div class="top"><div class="icon" aria-hidden="true">${p.icon}</div><div class="badges"><span class="badge${p.status==='live'?'':' gold'}">${p.status==='live'?'حي دلوقتي':'قريباً'}</span><span class="badge grey">${p.version}</span></div></div>
- <h3>${p.name}</h3><p>${p.desc}</p><p class="meta"><b>لمن؟</b> ${p.audience}</p><p class="meta"><b>الحالة:</b> ${p.status==='live'?'حي ومتاح دلوقتي':'قيد البناء — قريباً'} · <b>الإصدار:</b> ${p.version}</p><p class="meta">المستودع: ${p.repoName} · آخر تحديث: ${p.updated}</p>
+ <h3>${p.name}</h3><p>${p.desc}</p><p class="meta"><b>لمن؟</b> ${p.audience}</p><p class="meta"><b>الحالة:</b> ${p.status==='live'?'حي ومتاح دلوقتي':'قيد البناء — قريباً'} · <b>الإصدار:</b> ${p.version}</p><p class="meta">المالك: <b dir="ltr">Amir Ali</b> · المستودع: ${p.repoName} · آخر تحديث: ${p.updated}</p>
  <ul class="feats">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
  ${p.apk?`<div class="latestbox"><span>أحدث إصدار<br><b>${p.version}</b></span><a href="${p.apk}" target="_blank" rel="noopener">⬇ تحميل APK</a></div>`:''}
  <details><summary>كل إصدارات ${p.name} (${p.history.length})</summary>${hist(p)}<p class="note">التحميل هنا دايماً للأحدث. القديم محفوظ ومش هيتمسح إلا بقرارك.</p></details>
