@@ -20,3 +20,8 @@ Scope edited only: `index.html`, `assets/` (unchanged logo/nile), `frontend/`. B
 - No live-browser click-through in this session (logic + local serve only); owner review on phone requested.
 - Preview without the word "raw": GitHub Pages serves only main, so branch preview needs owner-approved merge or a separate preview deployment; branch link provided instead. Official site unchanged.
 - Server-pending: owner auth/write APIs, files storage, server tasks, sync, hosted `/api/v1/catalog`, gallery media, verified release assets — see `BACKEND_REQUESTS.md`.
+
+## Ultra-modern redesign (2026-12-23)
+- Research: RustXNG app-store/platform design; bento/glass/gradient principles applied originally.
+- Gradient hero, glass header, 28px cards hover lift, pill controls, reduced-motion respect.
+- Bobo updated v10. Data/links/owner preserved. JS check passed.
