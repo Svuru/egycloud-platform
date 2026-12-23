@@ -87,6 +87,16 @@ header{backdrop-filter:blur(18px) saturate(1.4)}
 input,select{border-radius:999px!important;padding:14px 20px!important}
 .stat{border-radius:24px;cursor:pointer;transition:transform .2s}.stat:hover{transform:translateY(-4px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Design-stack layer: shadcn cleanliness + Magic/Aceternity glass/bento/gradient, original */
+:root{--radius:28px}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.35),transparent 60%),radial-gradient(800px 450px at 10% 0%,rgba(245,197,66,.28),transparent 55%),radial-gradient(700px 500px at 50% 110%,rgba(52,211,153,.22),transparent 60%),var(--bg,#07111f)}
+.card,article,.program,.stat{border-radius:28px!important;backdrop-filter:blur(18px) saturate(150%);box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover,article:hover,.program:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 34px 80px rgba(0,0,0,.38),0 0 0 1px rgba(245,197,66,.35)}
+button,.btn,a.btn{border-radius:999px!important;transition:transform .2s,filter .2s}
+button:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+h1{background:linear-gradient(90deg,#fff,#7dd3fc,#f5c542,#6ee7b7);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div class="banner" id="offlineBar" role="status"></div><header><div class="wrap nav">
 <div class="brand" dir="ltr"><img src="assets/logo.svg" alt="">Egy Cloud</div>
@@ -135,6 +145,7 @@ input,select{border-radius:999px!important;padding:14px 20px!important}
 <footer>Egy Cloud © <span dir="ltr">Amir Ali</span></footer>
 <dialog id="dlg"><div class="top"><h3 id="dlgTitle" style="font-family:Cairo"></h3><button class="pill" onclick="document.getElementById('dlg').close()" aria-label="close">✕</button></div><div class="tabs" id="dlgTabs"></div><div id="dlgBody"></div></dialog>
 <script>
+const esc0=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>'v'+(a+i));
 const BASE=[
 {id:"msryyn",name:"مصريين في السويد",icon:"🇪🇬",status:"live",version:"v44",updated:"2026-12-23",repoName:"Svuru/msryyn-fy-lswyd",desc:"مجتمع المصريين في السويد: ملفات، أخبار ومناسبات، عائلات، شات ومجموعات، وارتباط وزواج بخصوصية.",audience:"للمصريين في السويد وعائلاتهم",feats:["دخول بجوجل","خصوصية باختيار العضو","شات ومجموعات فورية","36 ثيم محافظة"],site:"https://svuru.github.io/msryyn-fy-lswyd/",repo:"https://github.com/Svuru/msryyn-fy-lswyd",apk:"https://nightly.link/Svuru/msryyn-fy-lswyd/workflows/build-apk/main/msryyn-debug-apk.zip",history:range(5,44),tasks:[9,12],vis:"public",source:"GitHub"},
@@ -170,15 +181,15 @@ $('grid').className='grid'+(listView?' list':'');
 $('grid').innerHTML=list.map(p=>{const pct=p.tasks?Math.round(p.tasks[0]/p.tasks[1]*100):0;const fav=favs.includes(p.id);
 return `<article class="card" style="--accent:${ACC[all().indexOf(p)%ACC.length]}">
 <div class="top"><div class="icon" aria-hidden="true">${p.icon||'🧩'}</div><div class="badges">
-<span class="badge${p.status==='live'?'':' gold'}">${p.status==='live'?t().live:t().soon}</span><span class="badge grey">${p.version}</span>
+<span class="badge${p.status==='live'?'':' gold'}">${p.status==='live'?t().live:t().soon}</span><span class="badge grey">${esc0(p.version)}</span>
 ${p.vis==='private'?'<span class="badge gold">🔒</span>':''}
 <button class="star${fav?' on':''}" data-fav="${p.id}" aria-pressed="${fav}" aria-label="fav">${fav?'★':'☆'}</button></div></div>
-<h3>${p.name}</h3><p>${p.desc}</p>${p.audience?`<p class="meta"><b>${t().forWho}</b> ${p.audience}</p>`:''}
-<p class="meta">${t().owner}: <b dir="ltr">Amir Ali</b> · ${t().repo}: ${p.repoName||'—'} · ${t().updated}: ${p.updated||'—'}</p>
-${p.feats?`<ul class="feats">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>`:''}
+<h3>${esc0(p.name)}</h3><p>${esc0(p.desc)}</p>${p.audience?`<p class="meta"><b>${t().forWho}</b> ${esc0(p.audience)}</p>`:''}
+<p class="meta">${t().owner}: <b dir="ltr">Amir Ali</b> · ${t().repo}: ${esc0(p.repoName||'—')} · ${t().updated}: ${esc0(p.updated||'—')}</p>
+${p.feats?`<ul class="feats">${p.feats.map(f=>`<li>${esc0(f)}</li>`).join('')}</ul>`:''}
 ${p.tasks?`<p class="meta"><b>${t().progress}:</b> ${pct}% (${p.tasks[0]}/${p.tasks[1]} ${t().tasks})</p><div class="progress"><i style="width:${pct}%"></i></div>`:''}
-${p.apk?`<div class="latestbox"><span>${t().latest}<br><b>${p.version}</b></span><a href="${p.apk}" target="_blank" rel="noopener">${t().download}</a></div>`:''}
-<details><summary>${t().history} (${(p.history||[]).length})</summary><div class="versions">${(p.history||[]).map(v=>`<span class="${v===p.version?'now':''}">${v}</span>`).join('')}</div></details>
+${p.apk?`<div class="latestbox"><span>${t().latest}<br><b>${esc0(p.version)}</b></span><a href="${esc0(p.apk)}" target="_blank" rel="noopener">${t().download}</a></div>`:''}
+<details><summary>${t().history} (${(p.history||[]).length})</summary><div class="versions">${(p.history||[]).map(v=>`<span class="${v===p.version?'now':''}">${esc0(v)}</span>`).join('')}</div></details>
 <div class="links">${p.site?`<a class="btn" href="${p.site}" target="_blank" rel="noopener">${t().siteBtn}</a>`:`<a class="btn disabled" aria-disabled="true">${t().soon}</a>`}
 ${p.repo?`<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>`:''}
 <a class="btn ghost" href="#/app/${p.id}">${t().details}</a></div></article>`}).join('');
@@ -186,15 +197,15 @@ $('empty').style.display=list.length?'none':'block';
 document.querySelectorAll('.chip[data-filter]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.filter===filter));
 document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();render()});
 document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>showDetail(b.dataset.detail,0));
-$('repoList').innerHTML=all().filter(p=>p.repo).map(p=>`<p class="meta"><b>${p.name}</b> · ${p.version} · <a href="${p.repo}" target="_blank" rel="noopener" dir="ltr">${p.repoName}</a></p>`).join('')+`<p class="meta"><b>Egy Cloud (central)</b> · <a href="https://github.com/Svuru/egycloud-platform" target="_blank" rel="noopener" dir="ltr">Svuru/egycloud-platform</a></p>`;
+$('repoList').innerHTML=all().filter(p=>p.repo).map(p=>`<p class="meta"><b>${esc0(p.name)}</b> · ${esc0(p.version)} · <a href="${esc0(p.repo)}" target="_blank" rel="noopener" dir="ltr">${esc0(p.repoName)}</a></p>`).join('')+`<p class="meta"><b>Egy Cloud (central)</b> · <a href="https://github.com/Svuru/egycloud-platform" target="_blank" rel="noopener" dir="ltr">Svuru/egycloud-platform</a></p>`;
 }
 function showDetail(id,tab){const p=all().find(x=>x.id===id);if(!p)return;$('dlgTitle').textContent=p.name;
 $('dlgTabs').innerHTML=t().tabs.map((x,j)=>`<button class="chip" aria-pressed="${j===tab}" onclick="showDetail('${id}',${j})">${x}</button>`).join('');
-const bodies=[`<p>${p.desc}</p><p class="meta">${t().owner}: <b dir="ltr">Amir Ali</b> · ${p.version} · ${p.updated||''}</p>`,
+const bodies=[`<p>${esc0(p.desc)}</p><p class="meta">${t().owner}: <b dir="ltr">Amir Ali</b> · ${p.version} · ${p.updated||''}</p>`,
 p.repo?`<p><a href="${p.repo}" target="_blank" rel="noopener" dir="ltr">${p.repoName} ↗</a></p>`:'<p>—</p>',
-`<div class="versions">${(p.history||[]).map(v=>`<span class="${v===p.version?'now':''}">${v}</span>`).join('')}</div>${p.apk?`<p><a class="btn" href="${p.apk}" target="_blank" rel="noopener">${t().download} ${p.version}</a></p>`:''}`,
+`<div class="versions">${(p.history||[]).map(v=>`<span class="${v===p.version?'now':''}">${esc0(v)}</span>`).join('')}</div>${p.apk?`<p><a class="btn" href="${p.apk}" target="_blank" rel="noopener">${t().download} ${p.version}</a></p>`:''}`,
 `<pre>${p.id}/\n  src/\n  docs/\n  design/\n  tests/\n  releases/\n  README.md</pre>`,
-`<p>${p.desc}</p><p class="meta">${p.site?`<a href="${p.site}" target="_blank" rel="noopener">${p.site}</a>`:''}</p>`];
+`<p>${esc0(p.desc)}</p><p class="meta">${p.site?`<a href="${esc0(p.site)}" target="_blank" rel="noopener">${p.site}</a>`:''}</p>`];
 $('dlgBody').innerHTML=bodies[tab];if(!$('dlg').open)$('dlg').showModal()}
 $('q').addEventListener('input',render);
 document.querySelectorAll('.chip[data-filter]').forEach(c=>c.onclick=()=>{filter=c.dataset.filter;render()});
@@ -221,7 +232,7 @@ async function loadCatalog(){
  catState='loading';catBar();
  try{
   const r=await fetch('./backend/catalog.v1.json',{headers:{accept:'application/json'}});
-  if(!r.ok)throw new Error(r.status);
+  if(r.status===404){catState='pending';catBar();render();route();return} if(!r.ok)throw new Error(r.status);
   const d=await r.json();
   if(d.schemaVersion!==1||!Array.isArray(d.items))throw new Error('schema');
   CAT={};d.items.forEach(i=>{if(i&&i.id)CAT[i.id]=i});
@@ -233,6 +244,7 @@ function catBar(){
  const b=$('catBar');if(!b)return;
  if(catState==='loading')b.innerHTML='<span>'+esc(t().catLoading)+'</span>';
  else if(catState==='ok')b.innerHTML='<span>✓ '+esc(t().catSaved)+' <span dir="ltr">'+esc(catAt||'')+'</span> (UTC)</span>';
+ else if(catState==='pending')b.innerHTML='<span>ℹ '+esc(t().catEmpty)+'</span>';
  else b.innerHTML='<span>⚠ '+esc(t().catFail)+'</span><button class="chip" id="catRetry">'+esc(t().retry)+'</button>';
  const rb=$('catRetry');if(rb)rb.onclick=loadCatalog;
 }
