@@ -1,138 +1,123 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egy Cloud — كل برامجنا في مكان واحد</title>
-<meta name="description" content="منصة Egy Cloud: جميع البرامج العربية ومستودعاتها وروابطها في مكان واحد منظم وسهل.">
+<meta name="description" content="منصة Egy Cloud: جميع البرامج العربية، أحدث إصدار للتحميل، سجل الإصدارات، والمستودعات في مكان واحد.">
 <style>
-:root{--ink:#0e1b16;--muted:#52665d;--green:#0f766e;--green2:#0b5e57;--gold:#c9a227;--bg:#f6f4ec;--card:#fffdf7;--line:#e4ddc8;--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 420px at 85% -80px,#d9efe8,transparent),radial-gradient(700px 380px at 0 0,#f3e8c4,transparent),var(--bg);color:var(--ink);line-height:1.8}
-a{color:inherit} .wrap{max-width:1100px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(246,244,236,.86);border-bottom:1px solid var(--line)}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;flex-wrap:wrap}
-.logo{font-size:28px;font-weight:900;letter-spacing:.2px}.logo span{color:var(--green)}.logo i{color:var(--gold);font-style:normal}
-.nav nav{display:flex;gap:8px;flex-wrap:wrap}.nav nav a{text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
-.hero{text-align:center;padding:64px 0 28px}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.25;margin:0 0 12px}
-.hero p{font-size:19px;color:var(--muted);max-width:680px;margin:0 auto}
-.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 22px;font-weight:800}.stat b{color:var(--green);font-size:22px}
-.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:34px 0 8px}
+:root{--ink:#10201a;--muted:#5b6f66;--green:#0b6b5d;--green2:#084f44;--gold:#c9a227;--bg:#f7f5ee;--card:#fff;--line:#e3ddcb;--soft:#eaf4f0;--radius:22px;--shadow:0 10px 30px rgba(16,48,38,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#eef6f1 0,#f7f5ee 340px);color:var(--ink);line-height:1.75}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(247,245,238,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:950;letter-spacing:.2px}.logo span{color:var(--green)}.logo i{color:var(--gold);font-style:normal}
+.nav nav{display:flex;gap:8px;flex-wrap:wrap}.nav nav a{text-decoration:none;font-weight:800;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.hero{text-align:center;padding:58px 0 30px}.eyebrow{display:inline-block;background:var(--soft);color:var(--green2);font-weight:900;padding:4px 16px;border-radius:999px;border:1px solid #cfe4da}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.25;margin:16px 0 10px}.hero h1 em{color:var(--green);font-style:normal}
+.hero p{color:var(--muted);font-size:19px;max-width:700px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px auto 8px;max-width:860px}
+.stat{font:inherit;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 10px;box-shadow:var(--shadow);transition:.18s}
+.stat:hover,.stat:focus-visible{border-color:var(--green);transform:translateY(-3px)}
+.stat b{display:block;font-size:34px;line-height:1.2;color:var(--green)}.stat span{font-weight:800;color:var(--muted)}
+.stat small{display:block;color:var(--gold);font-weight:900}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:28px 0 6px}
 .tools input{flex:1 1 280px;max-width:460px;padding:13px 18px;border-radius:999px;border:1.5px solid var(--line);font:inherit;background:#fff}
-.chip{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
-section{padding:30px 0}h2.sec{font-size:28px;margin:0 0 4px}.secsub{color:var(--muted);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(20,40,30,.05)}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:linear-gradient(145deg,#e6f4f1,#f6ecd0);border:1px solid var(--line)}
-.card h3{margin:0;font-size:23px;line-height:1.4}.card p{margin:0;color:var(--muted)}
-.badges{display:flex;gap:6px;flex-wrap:wrap}
-.badge{font-size:13px;font-weight:800;padding:2px 12px;border-radius:999px;background:#e6f4f1;color:var(--green2)}
-.badge.gold{background:#f6ecd0;color:#7a5d07}.badge.grey{background:#eceae2;color:#5c665f}
+.chip{padding:10px 19px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:900;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+section{padding:34px 0;scroll-margin-top:84px}h2{font-size:30px;margin:0}.sub{color:var(--muted);margin:4px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:11px;box-shadow:var(--shadow)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.icon{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,var(--soft),#f7edd0);border:1px solid var(--line)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}.badge{font-size:13px;font-weight:900;padding:2px 12px;border-radius:999px;background:var(--soft);color:var(--green2)}
+.badge.gold{background:#f7edd0;color:#7a5d07}.badge.grey{background:#eeeade;color:#5c665f}
+.card h3{margin:0;font-size:24px}.card p{margin:0;color:var(--muted)}.meta{font-size:14px}
 .feats{margin:0;padding-inline-start:20px;color:var(--muted)}
-.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-.btn{text-decoration:none;font-weight:800;padding:10px 18px;border-radius:12px;background:var(--green);color:#fff}
-.btn.alt{background:#fff;color:var(--green2);border:1.5px solid var(--green)}
-.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.btn.disabled{opacity:.55;pointer-events:none}
-.empty{display:none;text-align:center;color:var(--muted);padding:30px}
-.tablewrap{overflow-x:auto;border-radius:16px}table{min-width:980px;width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}th{background:#eef6f2}
-footer{text-align:center;color:var(--muted);padding:36px 0 48px;border-top:1px solid var(--line);margin-top:20px}
-@media(max-width:560px){.hero{padding-top:40px}.grid{grid-template-columns:1fr}.nav{justify-content:center;text-align:center}.btn{flex:1;text-align:center}}
-.dl a{display:inline-block;margin:2px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-weight:700;font-size:13px}.meta{color:var(--muted);font-size:14px}
-/* Polish: clear focus, gentle lift, readable table */
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
-.card{transition:transform .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(20,40,30,.10)}
-.btn,.chip,.nav nav a,.dl a{transition:background .15s ease,color .15s ease,border-color .15s ease}
-.btn:hover{background:var(--green2)}.btn.alt:hover,.btn.ghost:hover,.nav nav a:hover,.dl a:hover{border-color:var(--green);color:var(--green2);background:#eef6f2}
-.chip:hover{border-color:var(--green)}
-tbody tr:hover{background:#f3f7f1}
-.latest{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,247,.9);font-weight:700;color:var(--muted)}
-.latest b{color:var(--green2)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-<div class="logo">Egy <span>Cloud</span><i>.</i></div>
-<nav><a href="#programs">البرامج</a><a href="#repos">المستودعات</a><a href="#about">عن المنصة</a></nav>
-</div></header>
-
+.latestbox{background:linear-gradient(145deg,var(--green2),var(--green));color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.latestbox b{font-size:18px}.latestbox a{background:#fff;color:var(--green2);font-weight:950;text-decoration:none;padding:9px 18px;border-radius:11px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{text-decoration:none;font-weight:900;padding:11px 18px;border-radius:12px;background:var(--green);color:#fff;border:1.5px solid var(--green)}
+.btn.alt{background:#fff;color:var(--green2)}.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.disabled{opacity:.55;pointer-events:none;background:#fff;color:var(--muted);border-color:var(--line)}
+details{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:#fffdf7}
+summary{cursor:pointer;font-weight:950;color:var(--green2)}
+.versions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.versions span{font-size:13px;font-weight:800;background:var(--soft);border:1px solid #d5e7de;padding:2px 10px;border-radius:999px}
+.versions span.now{background:var(--gold);border-color:var(--gold);color:#fff}
+.note{color:var(--muted);font-size:14px;margin-top:10px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+table{min-width:1000px;width:100%;border-collapse:collapse}th,td{padding:13px 15px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--green2)}tbody tr:hover{background:#f6faf7}
+.dl a{display:inline-block;margin:2px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-weight:800;font-size:13px}
+.empty{display:none;text-align:center;color:var(--muted);padding:34px}
+.about{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+footer{text-align:center;color:var(--muted);padding:38px 0 50px;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{padding-top:38px}.btn{flex:1;text-align:center}.nav{justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stat{transition:none}}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo">Egy <span>Cloud</span><i>.</i></div>
+<nav><a href="#programs">البرامج</a><a href="#versions">الإصدارات</a><a href="#repos">المستودعات</a><a href="#about">عن المنصة</a></nav></div></header>
 <main class="wrap">
-<div class="hero">
-<h1>كل برامجنا، في مكان واحد</h1>
-<p>منصة Egy Cloud بتجمع البرامج العربية اللي بنبنيها: رابط كل برنامج، مستودعه، ونسخة الأندرويد، منظمة وسهلة الوصول.</p>
-<div class="stats">
-<div class="stat"><b>5</b> برامج</div>
-<div class="stat"><b>3</b> مواقع حية</div>
-<div class="stat"><b>2</b> تطبيق أندرويد</div>
+<div class="hero"><span class="eyebrow">☁️ منصة برامج Egy Cloud</span>
+<h1>كل برامجنا، <em>في مكان واحد</em></h1>
+<p>افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا، وشوف سجل إصداراته ومستودعه — كل حاجة مرتبة وواضحة.</p>
+<div class="stats" aria-label="إحصائيات المنصة">
+<button class="stat" data-go="all"><b>5</b><span>برامج</span><small>اعرض الكل ↓</small></button>
+<button class="stat" data-go="live"><b>3</b><span>مواقع حية</span><small>اعرضها ↓</small></button>
+<button class="stat" data-go="apk"><b>2</b><span>تطبيق أندرويد</span><small>للتحميل ↓</small></button>
+<button class="stat" data-go="soon"><b>2</b><span>قريباً</span><small>اعرضها ↓</small></button>
 </div>
-<p class="latest">آخر التحديثات: <b>مصريين في السويد v44</b> · <b>برنامج اللياقة والرياضة v20</b></p>
-<div class="tools" role="search">
-<input id="q" type="search" placeholder="ابحث عن برنامج…" aria-label="ابحث عن برنامج">
+<div class="tools" role="search"><input id="q" type="search" placeholder="ابحث عن برنامج…" aria-label="ابحث عن برنامج">
 <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
 <button class="chip" data-filter="live" aria-pressed="false">حي دلوقتي</button>
 <button class="chip" data-filter="apk" aria-pressed="false">له APK</button>
-<button class="chip" data-filter="soon" aria-pressed="false">قريباً</button>
-</div>
-</div>
+<button class="chip" data-filter="soon" aria-pressed="false">قريباً</button></div></div>
 
-<section id="programs">
-<h2 class="sec">البرامج</h2>
-<p class="secsub">كل برنامج له بطاقة فيها وصفه وروابطه وحالته ونسخته الحالية.</p>
-<div class="grid" id="grid"></div>
-<p class="empty" id="empty">مفيش برنامج مطابق لبحثك.</p>
-</section>
+<section id="programs"><h2>البرامج</h2><p class="sub">كل بطاقة فيها موقع البرنامج الخاص، وأحدث إصدار جاهز للتحميل، وسجل إصداراته.</p>
+<div class="grid" id="grid"></div><p class="empty" id="empty">مفيش برنامج مطابق لبحثك.</p></section>
 
-<section id="repos">
-<h2 class="sec">المستودعات</h2>
-<p class="secsub">كل برنامج باسمه وإصداره ومعلوماته ومستودعه وروابط تحميله وحالته وآخر تحديث له.</p>
-<div class="tablewrap"><table><thead><tr><th>البرنامج</th><th>الإصدار</th><th>معلومات عنه</th><th>المستودع</th><th>روابط التحميل والفتح</th><th>الحالة</th><th>آخر تحديث</th></tr></thead><tbody id="reposBody"></tbody></table></div>
-</section>
+<section id="versions"><h2>سجل الإصدارات</h2><p class="sub">التحميل من المنصة دايماً لأحدث إصدار. الإصدارات القديمة محفوظة ومش هتتمسح إلا بقرارك، علشان نفرّغ مساحة وقت ما تحب.</p>
+<div class="grid" id="versionGrid"></div></section>
 
-<section id="about">
-<h2 class="sec">عن Egy Cloud</h2>
-<p class="secsub">برامج عربية بسيطة ومفيدة، بتتبني واحدة واحدة وتكبر مع مستخدميها. للتواصل: <a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p>
-</section>
-</main>
-<footer>Egy Cloud — صُنع بحب للعرب في كل مكان</footer>
+<section id="repos"><h2>المستودعات</h2><p class="sub">كل برنامج باسمه وإصداره ومعلوماته ومستودعه وروابطه وحالته وآخر تحديث.</p>
+<div class="tablewrap"><table><thead><tr><th>البرنامج</th><th>أحدث إصدار</th><th>معلومات عنه</th><th>المستودع</th><th>الروابط</th><th>الحالة</th><th>آخر تحديث</th></tr></thead><tbody id="reposBody"></tbody></table></div></section>
 
+<section id="about"><div class="about"><h2>عن Egy Cloud</h2><p class="sub" style="margin-bottom:0">برامج عربية بسيطة ومفيدة، بتتبني واحدة واحدة وتكبر مع مستخدميها. للتواصل: <a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div></section>
+</main><footer>Egy Cloud — صُنع بحب للعرب في كل مكان</footer>
 <script>
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>'v'+(a+i));
 const PROGRAMS=[
-{name:"مصريين في السويد",icon:"🇪🇬",status:"live",version:"v44",updated:"23 ديسمبر 2026",repoName:"Svuru/msryyn-fy-lswyd",desc:"مجتمع المصريين في السويد: ملفات شخصية، أخبار ومناسبات، عائلات، شات ومجموعات، وارتباط وزواج بخصوصية كاملة.",feats:["دخول بجوجل","خصوصية باختيار العضو","شات ومجموعات فورية","36 ثيم محافظة مصرية"],site:"https://svuru.github.io/msryyn-fy-lswyd/",repo:"https://github.com/Svuru/msryyn-fy-lswyd",apk:"https://nightly.link/Svuru/msryyn-fy-lswyd/workflows/build-apk/main/msryyn-debug-apk.zip"},
-{name:"برنامج اللياقة والرياضة",icon:"🏋️",status:"live",version:"v20",updated:"23 ديسمبر 2026",repoName:"Svuru/fitness-sport",desc:"مدربك الشخصي بالعربي: تقييم عميق، برنامج حسب العضلة والمدة، ومكتبة أطلس النشط بـ873 تمرين وفيديو حقيقي.",feats:["فيديوهات تمارين حقيقية","برنامج عضلات + مدة","كرة قدم من مارس وسباحة","دخول بجوجل ومزامنة"],site:"https://svuru.github.io/fitness-sport/",repo:"https://github.com/Svuru/fitness-sport",apk:"https://nightly.link/Svuru/fitness-sport/workflows/build-apk/main/fitness-debug-apk.zip"},
-{name:"خطوة — khutwa-freelance",icon:"👣",status:"live",version:"تجريبي",updated:"قيد التطوير",repoName:"Svuru/khutwa-freelance",desc:"واجهة عربية لعرض خدمات الفريلانسرز واستقبال طلبات العملاء عبر واتساب.",feats:["عرض خدمات","طلب عبر واتساب","عربي RTL بالكامل"],site:"https://svuru.github.io/khutwa-freelance/",repo:"https://github.com/Svuru/khutwa-freelance",apk:""},
-{name:"منصة بوبو للأطفال",icon:"🦉",status:"soon",version:"قريباً",updated:"23 ديسمبر 2026 (محلي)",repoName:"لسه ما اتنشرش",desc:"فيديوهات إسلامية سنية آمنة ومنتقاة للأطفال من سنة ل10 سنين، حسب العمر، من غير بحث حر ولا إعلانات.",feats:["أعمار 1–3 / 4–6 / 7–10","بوابة والدين ومؤقّت مشاهدة","محتوى منتقى ومعتمد"],site:"",repo:"",apk:""},
-{name:"موقع منتجات البرامج",icon:"🧩",status:"soon",version:"قيد التطوير",updated:"قيد التطوير",repoName:"لسه ما اتنشرش",desc:"واجهة عرض منتجات البرامج وخدماتها، وبتتطور لتبقى جزء من منصة Egy Cloud.",feats:["عرض المنتجات","صفحات تعريفية"],site:"",repo:"",apk:""}
+{name:"مصريين في السويد",icon:"🇪🇬",status:"live",version:"v44",updated:"23 ديسمبر 2026",repoName:"Svuru/msryyn-fy-lswyd",desc:"مجتمع المصريين في السويد: ملفات شخصية، أخبار ومناسبات، عائلات، شات ومجموعات، وارتباط وزواج بخصوصية كاملة.",feats:["دخول بجوجل","خصوصية باختيار العضو","شات ومجموعات فورية","36 ثيم محافظة مصرية"],site:"https://svuru.github.io/msryyn-fy-lswyd/",repo:"https://github.com/Svuru/msryyn-fy-lswyd",apk:"https://nightly.link/Svuru/msryyn-fy-lswyd/workflows/build-apk/main/msryyn-debug-apk.zip",history:range(5,44)},
+{name:"برنامج اللياقة والرياضة",icon:"🏋️",status:"live",version:"v20",updated:"23 ديسمبر 2026",repoName:"Svuru/fitness-sport",desc:"مدربك الشخصي بالعربي: تقييم عميق، برنامج حسب العضلة والمدة، ومكتبة أطلس النشط بـ873 تمرين وفيديو حقيقي.",feats:["فيديوهات تمارين حقيقية","برنامج عضلات + مدة","كرة قدم من مارس وسباحة","دخول بجوجل ومزامنة"],site:"https://svuru.github.io/fitness-sport/",repo:"https://github.com/Svuru/fitness-sport",apk:"https://nightly.link/Svuru/fitness-sport/workflows/build-apk/main/fitness-debug-apk.zip",history:range(1,20)},
+{name:"خطوة — khutwa-freelance",icon:"👣",status:"live",version:"تجريبي",updated:"قيد التطوير",repoName:"Svuru/khutwa-freelance",desc:"واجهة عربية لعرض خدمات الفريلانسرز واستقبال طلبات العملاء عبر واتساب.",feats:["عرض خدمات","طلب عبر واتساب","عربي RTL بالكامل"],site:"https://svuru.github.io/khutwa-freelance/",repo:"https://github.com/Svuru/khutwa-freelance",apk:"",history:["تجريبي"]},
+{name:"منصة بوبو للأطفال",icon:"🦉",status:"soon",version:"قريباً",updated:"23 ديسمبر 2026 (محلي)",repoName:"لسه ما اتنشرش",desc:"فيديوهات إسلامية سنية آمنة ومنتقاة للأطفال من سنة ل10 سنين، حسب العمر، من غير بحث حر ولا إعلانات.",feats:["أعمار 1–3 / 4–6 / 7–10","بوابة والدين ومؤقّت مشاهدة","محتوى منتقى ومعتمد"],site:"",repo:"",apk:"",history:["قيد البناء"]},
+{name:"موقع منتجات البرامج",icon:"🧩",status:"soon",version:"قيد التطوير",updated:"قيد التطوير",repoName:"لسه ما اتنشرش",desc:"واجهة عرض منتجات البرامج وخدماتها، وبتتطور لتبقى جزء من منصة Egy Cloud.",feats:["عرض المنتجات","صفحات تعريفية"],site:"",repo:"",apk:"",history:["قيد التطوير"]}
 ];
 const grid=document.getElementById('grid'),empty=document.getElementById('empty');
-function badge(p){return p.status==='live'?'<span class="badge">حي دلوقتي</span>':'<span class="badge gold">قريباً</span>'}
+const hist=p=>`<div class="versions">${p.history.map(v=>`<span class="${v===p.version?'now':''}">${v}${v===p.version?' · الأحدث':''}</span>`).join('')}</div>`;
 function render(list){
  grid.innerHTML=list.map(p=>`<article class="card">
-  <div class="top"><div class="icon" aria-hidden="true">${p.icon}</div><div class="badges">${badge(p)}<span class="badge grey">${p.version}</span></div></div>
-  <h3>${p.name}</h3><p>${p.desc}</p><p class="meta">المستودع: ${p.repoName} · آخر تحديث: ${p.updated}</p>
-  <ul class="feats">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
-  <div class="links">
-   ${p.site?`<a class="btn" href="${p.site}" target="_blank" rel="noopener">افتح البرنامج</a>`:`<a class="btn disabled" aria-disabled="true">قريباً</a>`}
-   ${p.apk?`<a class="btn alt" href="${p.apk}" target="_blank" rel="noopener">APK أندرويد</a>`:''}
-   ${p.repo?`<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>`:''}
-  </div></article>`).join('');
+ <div class="top"><div class="icon" aria-hidden="true">${p.icon}</div><div class="badges"><span class="badge${p.status==='live'?'':' gold'}">${p.status==='live'?'حي دلوقتي':'قريباً'}</span><span class="badge grey">${p.version}</span></div></div>
+ <h3>${p.name}</h3><p>${p.desc}</p><p class="meta">المستودع: ${p.repoName} · آخر تحديث: ${p.updated}</p>
+ <ul class="feats">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
+ ${p.apk?`<div class="latestbox"><span>أحدث إصدار<br><b>${p.version}</b></span><a href="${p.apk}" target="_blank" rel="noopener">⬇ تحميل APK</a></div>`:''}
+ <details><summary>كل إصدارات ${p.name} (${p.history.length})</summary>${hist(p)}<p class="note">التحميل هنا دايماً للأحدث. القديم محفوظ ومش هيتمسح إلا بقرارك.</p></details>
+ <div class="links">
+ ${p.site?`<a class="btn" href="${p.site}" target="_blank" rel="noopener">موقع البرنامج ↗</a>`:`<a class="btn disabled" aria-disabled="true">قريباً</a>`}
+ ${p.repo?`<a class="btn ghost" href="${p.repo}" target="_blank" rel="noopener">GitHub</a>`:''}
+ </div></article>`).join('');
  empty.style.display=list.length?'none':'block';
 }
-document.getElementById('reposBody').innerHTML=PROGRAMS.map(p=>`<tr><td>${p.icon} <b>${p.name}</b></td><td>${p.version}</td><td>${p.desc}</td><td>${p.repo?`<a href="${p.repo}" target="_blank" rel="noopener">${p.repoName}</a>`:p.repoName}</td><td class="dl">${p.site?`<a href="${p.site}" target="_blank" rel="noopener">الموقع</a>`:''}${p.apk?`<a href="${p.apk}" target="_blank" rel="noopener">تحميل APK</a>`:''}${p.repo?`<a href="${p.repo}" target="_blank" rel="noopener">GitHub</a>`:''}${!p.site&&!p.apk&&!p.repo?'قريباً':''}</td><td>${p.status==='live'?'حي دلوقتي':'قريباً'}</td><td>${p.updated}</td></tr>`).join('');
+document.getElementById('versionGrid').innerHTML=PROGRAMS.map(p=>`<article class="card"><h3>${p.icon} ${p.name}</h3><p class="meta">أحدث إصدار: <b>${p.version}</b> · ${p.history.length} إصدار محفوظ</p>${hist(p)}
+<div class="links">${p.apk?`<a class="btn" href="${p.apk}" target="_blank" rel="noopener">⬇ تحميل الأحدث ${p.version}</a>`:''}${p.site?`<a class="btn alt" href="${p.site}" target="_blank" rel="noopener">موقع البرنامج ↗</a>`:''}</div></article>`).join('');
+document.getElementById('reposBody').innerHTML=PROGRAMS.map(p=>`<tr><td>${p.icon} <b>${p.name}</b></td><td><b>${p.version}</b></td><td>${p.desc}</td><td>${p.repo?`<a href="${p.repo}" target="_blank" rel="noopener">${p.repoName}</a>`:p.repoName}</td><td class="dl">${p.site?`<a href="${p.site}" target="_blank" rel="noopener">موقع البرنامج</a>`:''}${p.apk?`<a href="${p.apk}" target="_blank" rel="noopener">⬇ أحدث APK</a>`:''}${p.repo?`<a href="${p.repo}" target="_blank" rel="noopener">GitHub</a>`:''}${!p.site&&!p.apk&&!p.repo?'قريباً':''}</td><td>${p.status==='live'?'حي دلوقتي':'قريباً'}</td><td>${p.updated}</td></tr>`).join('');
 let filter='all';
 function apply(){
  const q=document.getElementById('q').value.trim();
  render(PROGRAMS.filter(p=>(filter==='all'||(filter==='live'&&p.status==='live')||(filter==='soon'&&p.status==='soon')||(filter==='apk'&&p.apk))&&(!q||(p.name+p.desc).includes(q))));
+ document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.filter===filter));
 }
 document.getElementById('q').addEventListener('input',apply);
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.filter;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));apply();});
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.filter;apply();});
+document.querySelectorAll('.stat').forEach(s=>s.onclick=()=>{filter=s.dataset.go;apply();document.getElementById('programs').scrollIntoView({behavior:'smooth'});});
 apply();
-</script>
-</body>
-</html>
+</script></body></html>
