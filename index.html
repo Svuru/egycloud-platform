@@ -42,7 +42,19 @@ section{padding:30px 0}h2.sec{font-size:28px;margin:0 0 4px}.secsub{color:var(--
 .tablewrap{overflow-x:auto;border-radius:16px}table{min-width:980px;width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}th{background:#eef6f2}
 footer{text-align:center;color:var(--muted);padding:36px 0 48px;border-top:1px solid var(--line);margin-top:20px}
-@media(max-width:560px){.hero{padding-top:40px}}.dl a{display:inline-block;margin:2px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-weight:700;font-size:13px}.meta{color:var(--muted);font-size:14px}
+@media(max-width:560px){.hero{padding-top:40px}.grid{grid-template-columns:1fr}.nav{justify-content:center;text-align:center}.btn{flex:1;text-align:center}}
+.dl a{display:inline-block;margin:2px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;text-decoration:none;font-weight:700;font-size:13px}.meta{color:var(--muted);font-size:14px}
+/* Polish: clear focus, gentle lift, readable table */
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(20,40,30,.10)}
+.btn,.chip,.nav nav a,.dl a{transition:background .15s ease,color .15s ease,border-color .15s ease}
+.btn:hover{background:var(--green2)}.btn.alt:hover,.btn.ghost:hover,.nav nav a:hover,.dl a:hover{border-color:var(--green);color:var(--green2);background:#eef6f2}
+.chip:hover{border-color:var(--green)}
+tbody tr:hover{background:#f3f7f1}
+.latest{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,247,.9);font-weight:700;color:var(--muted)}
+.latest b{color:var(--green2)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -60,6 +72,7 @@ footer{text-align:center;color:var(--muted);padding:36px 0 48px;border-top:1px s
 <div class="stat"><b>3</b> مواقع حية</div>
 <div class="stat"><b>2</b> تطبيق أندرويد</div>
 </div>
+<p class="latest">آخر التحديثات: <b>مصريين في السويد v44</b> · <b>برنامج اللياقة والرياضة v20</b></p>
 <div class="tools" role="search">
 <input id="q" type="search" placeholder="ابحث عن برنامج…" aria-label="ابحث عن برنامج">
 <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
@@ -92,7 +105,7 @@ footer{text-align:center;color:var(--muted);padding:36px 0 48px;border-top:1px s
 <script>
 const PROGRAMS=[
 {name:"مصريين في السويد",icon:"🇪🇬",status:"live",version:"v44",updated:"23 ديسمبر 2026",repoName:"Svuru/msryyn-fy-lswyd",desc:"مجتمع المصريين في السويد: ملفات شخصية، أخبار ومناسبات، عائلات، شات ومجموعات، وارتباط وزواج بخصوصية كاملة.",feats:["دخول بجوجل","خصوصية باختيار العضو","شات ومجموعات فورية","36 ثيم محافظة مصرية"],site:"https://svuru.github.io/msryyn-fy-lswyd/",repo:"https://github.com/Svuru/msryyn-fy-lswyd",apk:"https://nightly.link/Svuru/msryyn-fy-lswyd/workflows/build-apk/main/msryyn-debug-apk.zip"},
-{name:"برنامج اللياقة والرياضة",icon:"🏋️",status:"live",version:"v19",updated:"23 ديسمبر 2026",repoName:"Svuru/fitness-sport",desc:"مدربك الشخصي بالعربي: تقييم عميق، برنامج حسب العضلة والمدة، ومكتبة أطلس النشط بـ873 تمرين وفيديو حقيقي.",feats:["فيديوهات تمارين حقيقية","برنامج عضلات + مدة","كرة قدم من مارس وسباحة","دخول بجوجل ومزامنة"],site:"https://svuru.github.io/fitness-sport/",repo:"https://github.com/Svuru/fitness-sport",apk:"https://nightly.link/Svuru/fitness-sport/workflows/build-apk/main/fitness-debug-apk.zip"},
+{name:"برنامج اللياقة والرياضة",icon:"🏋️",status:"live",version:"v20",updated:"23 ديسمبر 2026",repoName:"Svuru/fitness-sport",desc:"مدربك الشخصي بالعربي: تقييم عميق، برنامج حسب العضلة والمدة، ومكتبة أطلس النشط بـ873 تمرين وفيديو حقيقي.",feats:["فيديوهات تمارين حقيقية","برنامج عضلات + مدة","كرة قدم من مارس وسباحة","دخول بجوجل ومزامنة"],site:"https://svuru.github.io/fitness-sport/",repo:"https://github.com/Svuru/fitness-sport",apk:"https://nightly.link/Svuru/fitness-sport/workflows/build-apk/main/fitness-debug-apk.zip"},
 {name:"خطوة — khutwa-freelance",icon:"👣",status:"live",version:"تجريبي",updated:"قيد التطوير",repoName:"Svuru/khutwa-freelance",desc:"واجهة عربية لعرض خدمات الفريلانسرز واستقبال طلبات العملاء عبر واتساب.",feats:["عرض خدمات","طلب عبر واتساب","عربي RTL بالكامل"],site:"https://svuru.github.io/khutwa-freelance/",repo:"https://github.com/Svuru/khutwa-freelance",apk:""},
 {name:"منصة بوبو للأطفال",icon:"🦉",status:"soon",version:"قريباً",updated:"23 ديسمبر 2026 (محلي)",repoName:"لسه ما اتنشرش",desc:"فيديوهات إسلامية سنية آمنة ومنتقاة للأطفال من سنة ل10 سنين، حسب العمر، من غير بحث حر ولا إعلانات.",feats:["أعمار 1–3 / 4–6 / 7–10","بوابة والدين ومؤقّت مشاهدة","محتوى منتقى ومعتمد"],site:"",repo:"",apk:""},
 {name:"موقع منتجات البرامج",icon:"🧩",status:"soon",version:"قيد التطوير",updated:"قيد التطوير",repoName:"لسه ما اتنشرش",desc:"واجهة عرض منتجات البرامج وخدماتها، وبتتطور لتبقى جزء من منصة Egy Cloud.",feats:["عرض المنتجات","صفحات تعريفية"],site:"",repo:"",apk:""}
