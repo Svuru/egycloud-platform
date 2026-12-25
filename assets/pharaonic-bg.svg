@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original pharaonic scene: pyramids, temple, Nile, winged sun, ankh and eye">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#020f2e"/><stop offset=".38" stop-color="#06306e"/><stop offset=".72" stop-color="#0a4db3"/><stop offset="1" stop-color="#7cc4ff"/>
+</linearGradient>
+<radialGradient id="sun" cx=".5" cy=".45" r=".55">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fff3a6"/><stop offset=".72" stop-color="#ffd21f"/><stop offset="1" stop-color="#ffb800"/>
+</radialGradient>
+<linearGradient id="pyrL" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffe45c"/><stop offset=".55" stop-color="#ffb800"/><stop offset="1" stop-color="#b8860b"/>
+</linearGradient>
+<linearGradient id="pyrR" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#123f7d"/><stop offset=".6" stop-color="#062a5e"/><stop offset="1" stop-color="#020f2e"/>
+</linearGradient>
+<linearGradient id="nile" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#7cc4ff"/><stop offset=".28" stop-color="#0a4db3"/><stop offset="1" stop-color="#020f2e"/>
+</linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff3a6"/><stop offset="1" stop-color="#ffb800"/>
+</linearGradient>
+<pattern id="glyphs" width="150" height="150" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round">
+<ellipse cx="34" cy="26" rx="9" ry="13"/><path d="M34 39v36M18 52h32"/>
+<circle cx="105" cy="34" r="15"/><circle cx="105" cy="34" r="5" fill="#ffd21f" fill-opacity=".25"/>
+<path d="M18 118 48 84l30 34Z"/><path d="M48 84v34"/>
+<path d="M88 108c11-13 33-13 44 0-11 11-33 11-44 0Z"/><circle cx="110" cy="108" r="6"/>
+<path d="M8 140c14-8 28-8 42 0s28 8 42 0 28-8 42 0"/>
+</g></pattern>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<rect width="1600" height="640" fill="url(#glyphs)" opacity=".55"/>
+<g fill="#ffffff">
+<circle cx="90" cy="80" r="3"/><circle cx="210" cy="150" r="2.4"/><circle cx="360" cy="70" r="3.2"/><circle cx="520" cy="130" r="2.2"/><circle cx="1120" cy="80" r="3"/><circle cx="1290" cy="160" r="2.4"/><circle cx="1450" cy="70" r="3.4"/><circle cx="1530" cy="210" r="2.4"/><circle cx="70" cy="270" r="2.2"/><circle cx="420" cy="230" r="2"/><circle cx="1210" cy="260" r="2.2"/>
+<path d="M250 96l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z" fill="#ffd21f"/><path d="M1360 300l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#ffd21f"/>
+</g>
+<!-- winged sun -->
+<g>
+<path d="M800 205 C690 130 520 105 330 150 C500 175 650 225 770 285 Z" fill="#ffd21f" opacity=".92"/>
+<path d="M800 205 C910 130 1080 105 1270 150 C1100 175 950 225 830 285 Z" fill="#ffd21f" opacity=".92"/>
+<g stroke="#062a5e" stroke-width="5" stroke-linecap="round" opacity=".45">
+<path d="M760 225 C640 175 500 155 380 165"/><path d="M750 255 C640 215 520 195 420 198"/>
+<path d="M840 225 C960 175 1100 155 1220 165"/><path d="M850 255 C960 215 1080 195 1180 198"/>
+</g>
+<circle cx="800" cy="225" r="92" fill="url(#sun)"/>
+<circle cx="800" cy="225" r="112" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="4"/>
+<circle cx="800" cy="225" r="128" fill="none" stroke="#ffd21f" stroke-opacity=".5" stroke-width="3" stroke-dasharray="4 14"/>
+<g stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round">
+<path d="M742 300c-8 42 8 62 34 74"/><path d="M858 300c8 42-8 62-34 74"/>
+</g>
+</g>
+<!-- distant dunes -->
+<path d="M0 650 C220 585 420 620 650 650 C900 682 1120 600 1600 655 L1600 760 L0 760Z" fill="#0a3d8f" opacity=".65"/>
+<!-- pyramids -->
+<g stroke-linejoin="round">
+<path d="M120 700 430 365 740 700Z" fill="url(#pyrR)"/>
+<path d="M430 365 740 700H430Z" fill="url(#pyrL)" opacity=".96"/>
+<path d="M430 365 120 700h310Z" fill="#0a4db3" opacity=".88"/>
+<g stroke="#ffffff" stroke-opacity=".22" stroke-width="3">
+<path d="M330 478h200M275 548h310M215 622h430"/>
+<path d="M430 365v335"/>
+</g>
+<path d="M690 700 950 430 1210 700Z" fill="url(#pyrR)"/>
+<path d="M950 430 1210 700H950Z" fill="url(#pyrL)"/>
+<path d="M950 430 690 700h260Z" fill="#123f7d"/>
+<g stroke="#ffffff" stroke-opacity=".2" stroke-width="3"><path d="M865 522h170M800 600h300M950 430v270"/></g>
+<path d="M1130 700 1325 510 1520 700Z" fill="#062a5e"/>
+<path d="M1325 510 1520 700h-195Z" fill="#ffb800" opacity=".9"/>
+</g>
+<!-- temple pylons and columns, left foreground -->
+<g>
+<path d="M55 760 L105 520 H245 L285 760Z" fill="#041a3d"/>
+<path d="M105 520 H245 L258 585 H92Z" fill="#ffd21f"/>
+<rect x="155" y="625" width="42" height="135" fill="#7cc4ff"/>
+<g fill="#ffffff" opacity=".85"><rect x="82" y="610" width="28" height="150"/><rect x="238" y="610" width="28" height="150"/></g>
+<g fill="#ffd21f"><rect x="74" y="596" width="44" height="18"/><rect x="230" y="596" width="44" height="18"/></g>
+<g stroke="#ffd21f" stroke-width="5" fill="none" stroke-linecap="round"><ellipse cx="176" cy="545" rx="13" ry="18"/><path d="M176 563v42M152 582h48"/></g>
+</g>
+<!-- temple right -->
+<g>
+<path d="M1335 760 L1380 545 H1515 L1555 760Z" fill="#041a3d"/>
+<path d="M1380 545 H1515 L1526 600 H1369Z" fill="#ffffff"/>
+<rect x="1426" y="645" width="38" height="115" fill="#ffd21f"/>
+<g stroke="#0a4db3" stroke-width="5" fill="none" stroke-linecap="round"><path d="M1412 575c14-16 42-16 56 0-14 13-42 13-56 0Z"/><circle cx="1440" cy="575" r="7" fill="#ffd21f"/></g>
+</g>
+<!-- palms silhouettes -->
+<g stroke="#020f2e" stroke-width="13" fill="none" stroke-linecap="round">
+<path d="M330 770 C340 700 335 650 315 600"/>
+<path d="M1265 775 C1255 705 1262 655 1285 605"/>
+</g>
+<g stroke="#062a5e" stroke-width="10" fill="none" stroke-linecap="round">
+<path d="M315 600 C270 565 225 560 185 580M315 600 C300 550 265 525 225 520M315 600 C345 550 390 530 430 540M315 600 C360 575 405 578 440 600"/>
+<path d="M1285 605 C1240 570 1195 565 1155 585M1285 605 C1270 555 1235 530 1195 525M1285 605 C1315 555 1360 535 1400 545M1285 605 C1330 580 1375 583 1410 605"/>
+</g>
+<!-- sand shore -->
+<path d="M0 735 C260 700 520 745 800 728 C1080 711 1330 748 1600 722 L1600 800 L0 800Z" fill="url(#sand)"/>
+<!-- Nile -->
+<path d="M0 790 C300 760 560 800 800 785 C1040 770 1320 805 1600 778 L1600 1000 L0 1000Z" fill="url(#nile)"/>
+<g fill="none" stroke-linecap="round">
+<path d="M80 845c70-22 140-22 210 0s140 22 210 0 140-22 210 0 140 22 210 0 140-22 210 0 140 22 210 0" stroke="#ffffff" stroke-opacity=".75" stroke-width="6"/>
+<path d="M40 905c80-24 160-24 240 0s160 24 240 0 160-24 240 0 160 24 240 0 160-24 240 0 160 24 240 0" stroke="#ffd21f" stroke-opacity=".8" stroke-width="6"/>
+<path d="M120 960c70-20 140-20 210 0s140 20 210 0 140-20 210 0 140 20 210 0 140-20 210 0" stroke="#ffffff" stroke-opacity=".5" stroke-width="5"/>
+</g>
+<!-- sun reflection -->
+<g fill="#ffd21f" opacity=".85">
+<rect x="735" y="805" width="130" height="9" rx="5"/><rect x="705" y="832" width="190" height="10" rx="5" opacity=".75"/>
+<rect x="745" y="862" width="110" height="9" rx="5" opacity=".65"/><rect x="685" y="892" width="230" height="10" rx="5" opacity=".5"/>
+<rect x="755" y="925" width="90" height="8" rx="4" opacity=".45"/>
+</g>
+<!-- felucca -->
+<g>
+<path d="M1015 855 L1105 720 L1118 855Z" fill="#ffffff"/>
+<path d="M1015 855 L1105 720 L1045 855Z" fill="#dbeafe"/>
+<path d="M955 872 C1010 895 1120 895 1180 868 L1145 900 H990Z" fill="#041a3d"/>
+<path d="M955 872 C1010 895 1120 895 1180 868" fill="none" stroke="#ffd21f" stroke-width="6" stroke-linecap="round"/>
+</g>
+<!-- frieze top/bottom -->
+<g><rect width="1600" height="18" fill="#ffd21f"/><rect y="18" width="1600" height="8" fill="#ffffff"/><rect y="26" width="1600" height="12" fill="#0a4db3"/>
+<rect y="962" width="1600" height="12" fill="#0a4db3"/><rect y="974" width="1600" height="8" fill="#ffffff"/><rect y="982" width="1600" height="18" fill="#ffd21f"/></g>
+</svg>

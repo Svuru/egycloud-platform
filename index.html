@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egy Cloud — Amir Ali</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="egycloud-design" content="2026.12.25-v14">
+<meta name="egycloud-design" content="2026.12.25-v15">
 <meta name="description" content="Egy Cloud unified platform by Amir Ali: all programs, sites, direct downloads, repositories and release history in one place.">
 <meta name="author" content="Amir Ali">
-<link rel="icon" href="assets/logo.svg?v=20261225v14">
+<link rel="icon" href="assets/logo.svg?v=20261225v15">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
-/* Egy Cloud v14 — Pharaonic: magical blue / magical white / pharaonic yellow. Original motifs only. No sticky, no fixed bars. */
+/* Egy Cloud v15 — Legendary pharaonic background scene (assets/pharaonic-bg.svg, original): magical blue / magical white / pharaonic yellow. Original motifs only. No sticky, no fixed bars. */
 :root{
   --bg:#031633; --bg2:#06306e; --ink:#ffffff; --muted:#c9dcff;
   --panel:linear-gradient(160deg,rgba(255,255,255,.14),rgba(37,99,235,.16) 55%,rgba(255,210,31,.10));
@@ -37,14 +37,12 @@ body.light{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);line-height:1.75;min-height:100vh;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23ffd21f' stroke-opacity='.16' stroke-width='2'%3E%3Ccircle cx='34' cy='34' r='13'/%3E%3Ccircle cx='34' cy='34' r='5' fill='%23ffd21f' fill-opacity='.18'/%3E%3Cpath d='M118 18v34M102 34h32'/%3E%3Cellipse cx='118' cy='14' rx='8' ry='11'/%3E%3Cpath d='M20 118 52 76l32 42Z'/%3E%3Cpath d='M52 76v42'/%3E%3Cpath d='M96 104c10-12 30-12 40 0-10 10-30 10-40 0Z'/%3E%3Ccircle cx='116' cy='104' r='6'/%3E%3Cpath d='M14 152c14-8 28-8 42 0s28 8 42 0 28-8 42 0 18 6 26 2' stroke='%23ffffff' stroke-opacity='.20'/%3E%3Cpath d='M128 140l10 18h-20Z'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(860px 440px at 88% -6%,rgba(255,210,31,.30),transparent 62%),
-    radial-gradient(760px 430px at 4% 4%,rgba(59,130,246,.42),transparent 60%),
-    radial-gradient(680px 400px at 55% 110%,rgba(255,255,255,.18),transparent 62%),
-    linear-gradient(180deg,var(--bg),var(--bg2) 58%,var(--bg));
-  background-size:180px 180px,auto,auto,auto,auto;
-  transition:background .3s,color .3s}
+body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);line-height:1.75;min-height:100vh;background:var(--bg);transition:color .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261225v15") center top/cover no-repeat;transform:translateZ(0)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,22,51,.34),rgba(3,22,51,.62) 42%,rgba(3,22,51,.86) 100%)}
+body.light::after{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(219,234,254,.68) 45%,rgba(255,255,255,.9) 100%)}
+@media(max-width:760px){body::before{background-position:center top}}
+@media(prefers-reduced-transparency:reduce){body::before{display:none}body{background:linear-gradient(180deg,var(--bg),var(--bg2))}}
 .wrap{max-width:1120px;margin:auto;padding:0 18px}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
@@ -69,7 +67,7 @@ nav.main{display:flex;gap:8px;padding:2px 0 14px;overflow-x:auto;scrollbar-width
 nav.main::-webkit-scrollbar{display:none}
 nav.main a{flex:0 0 auto;text-decoration:none;font-weight:800;font-size:15px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
 nav.main a:hover{border-color:var(--line-gold);color:var(--gold-ink)}
-.hero{margin:26px 0 8px;border:1px solid var(--line-gold);border-radius:26px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero{margin:26px 0 8px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(6,48,110,.34) 55%,rgba(255,210,31,.14));border:1px solid var(--line-gold);border-radius:26px;box-shadow:var(--shadow);overflow:hidden;position:relative}
 .hero::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--frieze)}
 .hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;padding:34px 34px 28px;align-items:center}
 .eyebrow{display:inline-flex;font-weight:800;font-size:13.5px;color:var(--gold-ink);border:1px solid var(--line-gold);border-radius:999px;padding:4px 14px;background:rgba(255,210,31,.14)}
@@ -187,7 +185,7 @@ dialog::backdrop{background:rgba(3,22,51,.78)}
 body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"],body.light .star.on,body.light .versions span.now,body.light .btn.gold,body.light .skip{color:#06224d}
 </style>
 </head>
-<body data-design="2026.12.25-v14">
+<body data-design="2026.12.25-v15">
 <a class="skip" href="#programs" data-i="skip">تخطي إلى البرامج</a>
 <header>
   <div class="wrap">
@@ -297,7 +295,7 @@ body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"
       <a href="#programs" data-i="navPrograms">البرامج</a><a href="#repos" data-i="navRepos">المستودعات</a>
       <a href="#admin" data-i="navAdmin">لوحة المالك</a><a href="#about" data-i="navAbout">عن المنصة</a>
     </nav>
-    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">تصميم فرعوني v14 — أزرق ساحر وأبيض وأصفر فرعوني — 2026-12-25</span></div>
+    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">خلفية فرعونية خرافية v15 — أهرامات ومعبد ونيل وشمس مجنّحة — 2026-12-25</span></div>
   </div>
 </footer>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in">
@@ -361,7 +359,7 @@ reposH:'المستودعات',reposSub:'المستودع المركزي الرس
 adminH:'لوحة تحكم المالك',adminSub:'إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.',
 aName:'اسم المشروع',aDesc:'الوصف',aVis:'الظهور',aPublic:'عام',aPrivate:'خاص (محلي فقط)',aAdd:'إضافة مشروع محلي',aExport:'تصدير نسخة احتياطية JSON',aImport:'استيراد JSON',aReset:'مسح البيانات المحلية',
 aboutH:'عن Egy Cloud',aboutP:'منصة صاحبها ومؤسسها',aboutP2:'، وكل البرامج المعروضة هنا برامجه. هوية فرعونية: أزرق ساحر وأبيض وأصفر فرعوني، هرم وشمس ونيل وزخارف مستوحاة من الهيروغليفية.',
-footVer:'تصميم فرعوني v14 — أزرق ساحر وأبيض وأصفر فرعوني — 2026-12-25',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
+footVer:'خلفية فرعونية خرافية v15 — أهرامات ومعبد ونيل وشمس مجنّحة — 2026-12-25',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
 siteBtn:'🌐 موقع البرنامج ↗',noSite:'🌐 الموقع: قريباً',download:'⬇ تحميل APK مباشر',noApk:'⬇ التحميل: لا يوجد بعد',details:'ℹ التفاصيل',github:'GitHub ↗',noGithub:'GitHub: قريباً',
 history:'سجل الإصدارات',owner:'المالك',repo:'المستودع',updated:'آخر تحديث',version:'الإصدار',forWho:'لمن؟',progress:'الإنجاز',tasks:'مهمة',
 stats:['برامج','مواقع حية','تحميل مباشر','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة'},
@@ -373,7 +371,7 @@ reposH:'Repositories',reposSub:'Official central repository Svuru/egycloud-platf
 adminH:'Owner control panel',adminSub:'Local management on this device only — no server, no secrets in the public page. Publishing goes through GitHub with owner approval; server file/task centres are pending.',
 aName:'Project name',aDesc:'Description',aVis:'Visibility',aPublic:'Public',aPrivate:'Private (local only)',aAdd:'Add local project',aExport:'Export JSON backup',aImport:'Import JSON',aReset:'Clear local data',
 aboutH:'About Egy Cloud',aboutP:'a platform owned and founded by',aboutP2:', and every program shown here is his. Pharaonic identity: magical blue, white and pharaonic yellow — pyramid, sun, Nile and hieroglyph-inspired motifs.',
-footVer:'Pharaonic design v14 — magical blue, white and pharaonic yellow — 2026-12-25',empty:'No program matches your search.',live:'Live now',soon:'Soon',
+footVer:'Legendary pharaonic background v15 — pyramids, temple, Nile and winged sun — 2026-12-25',empty:'No program matches your search.',live:'Live now',soon:'Soon',
 siteBtn:'🌐 Program site ↗',noSite:'🌐 Site: coming soon',download:'⬇ Download APK directly',noApk:'⬇ Download: not yet',details:'ℹ Details',github:'GitHub ↗',noGithub:'GitHub: soon',
 history:'Release history',owner:'Owner',repo:'Repository',updated:'Last update',version:'Version',forWho:'For whom?',progress:'Progress',tasks:'tasks',
 stats:['Programs','Live sites','Direct downloads','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite'},
@@ -385,7 +383,7 @@ reposH:'Repon',reposSub:'Officiellt centralt repo Svuru/egycloud-platform — va
 adminH:'Ägarens kontrollpanel',adminSub:'Lokal hantering på den här enheten endast — ingen server, inga hemligheter. Publicering sker via GitHub med ägarens godkännande; servercentra väntar.',
 aName:'Projektnamn',aDesc:'Beskrivning',aVis:'Synlighet',aPublic:'Offentligt',aPrivate:'Privat (endast lokalt)',aAdd:'Lägg till lokalt projekt',aExport:'Exportera JSON-kopia',aImport:'Importera JSON',aReset:'Rensa lokal data',
 aboutH:'Om Egy Cloud',aboutP:'en plattform som ägs och grundats av',aboutP2:', och alla program här är hans. Faraonisk identitet: magiskt blått, vitt och faraoniskt gult — pyramid, sol, Nilen och hieroglyfinspirerade motiv.',
-footVer:'Faraonisk design v14 — magiskt blått, vitt och faraoniskt gult — 2026-12-25',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
+footVer:'Legendarisk faraonisk bakgrund v15 — pyramider, tempel, Nilen och bevingad sol — 2026-12-25',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
 siteBtn:'🌐 Programwebbplats ↗',noSite:'🌐 Webbplats: snart',download:'⬇ Ladda ner APK direkt',noApk:'⬇ Nedladdning: inte ännu',details:'ℹ Detaljer',github:'GitHub ↗',noGithub:'GitHub: snart',
 history:'Versionshistorik',owner:'Ägare',repo:'Repo',updated:'Senast uppdaterad',version:'Version',forWho:'För vem?',progress:'Progress',tasks:'uppgifter',
 stats:['Program','Live-webbplatser','Direkta nedladdningar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit'}
@@ -457,7 +455,7 @@ function render(){
     <span><b>${esc(loc(p.name))}</b><br><span class="path" dir="ltr">${esc(p.repoName)} · ${esc(p.version)}</span></span>
     <a class="btn go" href="${esc(safeUrl(p.repo))}" target="_blank" rel="noopener">${t().open}</a></div>`).join('');
   $('repoList').innerHTML=rows+`<div class="repo-row"><span class="tile" aria-hidden="true">☁️</span>
-    <span><b>${t().central}</b><br><span class="path" dir="ltr">Svuru/egycloud-platform · v14</span></span>
+    <span><b>${t().central}</b><br><span class="path" dir="ltr">Svuru/egycloud-platform · v15</span></span>
     <a class="btn go" href="https://github.com/Svuru/egycloud-platform" target="_blank" rel="noopener">${t().open}</a></div>`;
 }
 function showDetail(id){
