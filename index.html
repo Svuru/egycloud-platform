@@ -130,6 +130,7 @@ summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--gold-ink)}
 .versions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .versions span{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:1px 9px;color:var(--muted)}
 .versions span.now{background:var(--gold-grad);color:#000;border-color:transparent}
+.release-evidence{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 0;border-top:1px dashed var(--line);margin:8px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.release-evidence b{color:var(--ink)}.release-evidence a{color:var(--ink);text-decoration:underline}
 .actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font:inherit;font-weight:800;font-size:15px;border-radius:var(--r-sm);padding:11px 12px;min-height:48px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;text-align:center}
 .btn.gold{background:var(--gold-grad);color:#000;border-color:transparent;box-shadow:0 8px 22px rgba(255,210,31,.38)}
@@ -216,7 +217,7 @@ body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"
       <div>
         <span class="eyebrow" data-i="eyebrow">منصة برامج Egy Cloud الموحدة</span>
         <h1 data-i="h1">كل برامجنا، <em>في مكان واحد</em></h1>
-        <p data-i="heroP">افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا مباشرة، وشوف معلوماته ومستودعه وسجل إصداراته.</p>
+        <p data-i="heroP">افتح البرامج من مواقعها الخاصة، وراجع معلوماتها ومستودعاتها وروابط الإصدارات المتاحة. الروابط القديمة لا تعني أحدث إصدار.</p>
         <div class="owner">
           <div class="who"><small data-i="ownerLabel">المالك والمؤسس وصاحب كل البرامج</small><b dir="ltr">Amir Ali</b></div>
           <a class="btn gold" href="#programs" data-i="ctaPrograms">استكشف البرامج ↓</a>
@@ -248,7 +249,7 @@ body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"
     <div class="chips">
       <button class="chip" data-filter="all" aria-pressed="true" data-i="fAll">الكل</button>
       <button class="chip" data-filter="live" aria-pressed="false" data-i="fLive">حي دلوقتي</button>
-      <button class="chip" data-filter="apk" aria-pressed="false" data-i="fApk">له تحميل</button>
+      <button class="chip" data-filter="apk" aria-pressed="false" data-i="fApk">له رابط تحميل</button>
       <button class="chip" data-filter="fav" aria-pressed="false" data-i="fFav">المفضلة ★</button>
       <button class="chip" data-filter="soon" aria-pressed="false" data-i="fSoon">قريباً</button>
       <button class="chip" id="viewBtn" aria-label="view" aria-pressed="false">☰</button>
@@ -256,7 +257,7 @@ body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"
   </div>
   <section id="programs">
     <div class="sec-head"><span class="no" dir="ltr">01</span><h2 data-i="programsH">البرامج</h2>
-      <p data-i="programsSub">كل برنامج في بطاقة واحدة بنفس الشكل: معلوماته، موقعه، أحدث تحميل مباشر، مستودعه، وسجل إصداراته.</p></div>
+      <p data-i="programsSub">كل برنامج في بطاقة واحدة: معلوماته، موقعه، روابط التحميل المدرجة، مستودعه، وسجل إصداراته.</p></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty"></p>
   </section>
@@ -352,62 +353,158 @@ const BASE=[
 ];
 const I={
 ar:{dir:'rtl',skip:'تخطي إلى البرامج',tagline:'منصة البرامج الموحدة',navPrograms:'البرامج',navRepos:'المستودعات',navAdmin:'لوحة المالك',navAbout:'عن المنصة',
-eyebrow:'منصة برامج Egy Cloud الموحدة',h1:'كل برامجنا، <em>في مكان واحد</em>',heroP:'افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا مباشرة، وشوف معلوماته ومستودعه وسجل إصداراته.',
-ownerLabel:'المالك والمؤسس وصاحب كل البرامج',ctaPrograms:'استكشف البرامج ↓',q:'ابحث عن برنامج…',fAll:'الكل',fLive:'حي دلوقتي',fApk:'له تحميل',fFav:'المفضلة ★',fSoon:'قريباً',
-programsH:'البرامج',programsSub:'كل برنامج في بطاقة واحدة بنفس الشكل: معلوماته، موقعه، أحدث تحميل مباشر، مستودعه، وسجل إصداراته.',
+eyebrow:'منصة برامج Egy Cloud الموحدة',h1:'كل برامجنا، <em>في مكان واحد</em>',heroP:'افتح البرامج من مواقعها الخاصة، وراجع معلوماتها ومستودعاتها وروابط الإصدارات المتاحة. الروابط القديمة لا تعني أحدث إصدار.',
+ownerLabel:'المالك والمؤسس وصاحب كل البرامج',ctaPrograms:'استكشف البرامج ↓',q:'ابحث عن برنامج…',fAll:'الكل',fLive:'حي دلوقتي',fApk:'له رابط تحميل',fFav:'المفضلة ★',fSoon:'قريباً',
+programsH:'البرامج',programsSub:'كل برنامج في بطاقة واحدة: معلوماته، موقعه، روابط التحميل المدرجة، مستودعه، وسجل إصداراته.',
 reposH:'المستودعات',reposSub:'المستودع المركزي الرسمي Svuru/egycloud-platform، وكل برنامج له مستودعه الخاص على GitHub.',
 adminH:'لوحة تحكم المالك',adminSub:'إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.',
-aName:'اسم المشروع',aDesc:'الوصف',aVis:'الظهور',aPublic:'عام',aPrivate:'خاص (محلي فقط)',aAdd:'إضافة مشروع محلي',aExport:'تصدير نسخة احتياطية JSON',aImport:'استيراد JSON',aReset:'مسح البيانات المحلية',
+aName:'اسم المشروع',aDesc:'الوصف',aVis:'الظهور',aPublic:'عام',aPrivate:'خاص (محلي فقط)',aAdd:'إضافة مشروع محلي',aExport:'تصدير نسخة احتياطية JSON',aImport:'استيراد JSON',aReset:'مسح البيانات المحلية',aImportConfirm:'سيحل هذا النسخ الاحتياطي محل المشاريع والمفضلة المحلية. هل تريد المتابعة؟',aResetConfirm:'هل تريد مسح جميع المشاريع والمفضلة المحلية على هذا الجهاز؟',aImportOk:'تم استيراد النسخة المحلية.',aResetOk:'تم مسح البيانات المحلية.',aImportInvalid:'ملف النسخة غير صالح. لم تتغير البيانات المحلية.',aCorrupt:'تعذر قراءة البيانات المحلية. نحتفظ بالأصل دون تغيير؛ استورد نسخة صحيحة أو أكّد المسح.',aStorageError:'تعذر الحفظ. لم نؤكد العملية؛ تحقق من مساحة التخزين قبل إعادة المحاولة.',
 aboutH:'عن Egy Cloud',aboutP:'منصة صاحبها ومؤسسها',aboutP2:'، وكل البرامج المعروضة هنا برامجه. هوية فرعونية: أزرق ساحر وأبيض وأصفر فرعوني، هرم وشمس ونيل وزخارف مستوحاة من الهيروغليفية.',
 footVer:'خلفية فرعونية خرافية v16 — إيقاظ صامت لاقتصاد كيميت وترجمة الشارات — 2026-12-27',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
-siteBtn:'🌐 موقع البرنامج ↗',noSite:'🌐 الموقع: قريباً',download:'⬇ تحميل APK مباشر',noApk:'⬇ التحميل: لا يوجد بعد',details:'ℹ التفاصيل',github:'GitHub ↗',noGithub:'GitHub: قريباً',
+siteBtn:'🌐 موقع البرنامج ↗',noSite:'🌐 الموقع: قريباً',download:'⬇ تحميل APK مباشر',previewDownload:'⬇ رابط APK قديم (غير متحقق)',releaseData:'إصدارات المستودع العام فقط',releaseSaved:'لقطة محفوظة',releaseLoading:'جارٍ قراءة لقطة الإصدارات…',releaseMissing:'بيانات الإصدار العام غير متاحة؛ أبقينا البيانات الأصلية.',releaseEmpty:'لا يوجد إصدار مستقر في هذه اللقطة المحفوظة.',releaseLatest:'أحدث إصدار مستقر في اللقطة',releasePartial:'اللقطة جزئية',releaseOpen:'صفحة الإصدارات العامة ↗',releaseOpenTag:'صفحة الإصدار العام ↗',noApk:'⬇ التحميل: لا يوجد بعد',details:'ℹ التفاصيل',github:'GitHub ↗',noGithub:'GitHub: قريباً',
 history:'سجل الإصدارات',owner:'المالك',repo:'المستودع',updated:'آخر تحديث',version:'الإصدار',forWho:'لمن؟',progress:'الإنجاز',tasks:'مهمة',
-stats:['برامج','مواقع حية','تحميل مباشر','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة'},
+stats:['برامج','مواقع حية','روابط APK مدرجة','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة'},
 en:{dir:'ltr',skip:'Skip to programs',tagline:'Unified programs platform',navPrograms:'Programs',navRepos:'Repositories',navAdmin:'Owner panel',navAbout:'About',
-eyebrow:'Egy Cloud unified platform',h1:'All our programs, <em>in one place</em>',heroP:'Open any program on its own site, always download the latest release directly here, and see its info, repository and release history.',
-ownerLabel:'Owner, founder, and owner of all programs',ctaPrograms:'Explore programs ↓',q:'Search programs…',fAll:'All',fLive:'Live now',fApk:'Has download',fFav:'Favourites ★',fSoon:'Soon',
-programsH:'Programs',programsSub:'One identical card per program: its info, site, latest direct download, repository and release history.',
+eyebrow:'Egy Cloud unified platform',h1:'All our programs, <em>in one place</em>',heroP:'Open the programs on their own sites and review their information, repositories and listed release links. Older links are not necessarily the latest release.',
+ownerLabel:'Owner, founder, and owner of all programs',ctaPrograms:'Explore programs ↓',q:'Search programs…',fAll:'All',fLive:'Live now',fApk:'Has download link',fFav:'Favourites ★',fSoon:'Soon',
+programsH:'Programs',programsSub:'One card per program: its information, site, listed download links, repository and release history.',
 reposH:'Repositories',reposSub:'Official central repository Svuru/egycloud-platform — each program has its own GitHub repository.',
 adminH:'Owner control panel',adminSub:'Local management on this device only — no server, no secrets in the public page. Publishing goes through GitHub with owner approval; server file/task centres are pending.',
-aName:'Project name',aDesc:'Description',aVis:'Visibility',aPublic:'Public',aPrivate:'Private (local only)',aAdd:'Add local project',aExport:'Export JSON backup',aImport:'Import JSON',aReset:'Clear local data',
+aName:'Project name',aDesc:'Description',aVis:'Visibility',aPublic:'Public',aPrivate:'Private (local only)',aAdd:'Add local project',aExport:'Export JSON backup',aImport:'Import JSON',aReset:'Clear local data',aImportConfirm:'This backup will replace local projects and favourites. Continue?',aResetConfirm:'Clear all local projects and favourites on this device?',aImportOk:'Local backup imported.',aResetOk:'Local data cleared.',aImportInvalid:'Invalid backup. Local data was not changed.',aCorrupt:'Could not read local data. The original is kept unchanged; import a valid backup or confirm clearing it.',aStorageError:'Could not save. The action was not confirmed; check storage before trying again.',
 aboutH:'About Egy Cloud',aboutP:'a platform owned and founded by',aboutP2:', and every program shown here is his. Pharaonic identity: magical blue, white and pharaonic yellow — pyramid, sun, Nile and hieroglyph-inspired motifs.',
 footVer:'Legendary pharaonic background v16 — silent wake for Kemet Economy and translated badges — 2026-12-27',empty:'No program matches your search.',live:'Live now',soon:'Soon',
-siteBtn:'🌐 Program site ↗',noSite:'🌐 Site: coming soon',download:'⬇ Download APK directly',noApk:'⬇ Download: not yet',details:'ℹ Details',github:'GitHub ↗',noGithub:'GitHub: soon',
+siteBtn:'🌐 Program site ↗',noSite:'🌐 Site: coming soon',download:'⬇ Download APK directly',previewDownload:'⬇ Older APK link (unverified)',releaseData:'Public repository releases only',releaseSaved:'Saved snapshot',releaseLoading:'Reading release snapshot…',releaseMissing:'Public release data unavailable; original listed data kept.',releaseEmpty:'No stable release in this saved snapshot.',releaseLatest:'Latest stable release in snapshot',releasePartial:'Partial snapshot',releaseOpen:'Public releases page ↗',releaseOpenTag:'Public release page ↗',noApk:'⬇ Download: not yet',details:'ℹ Details',github:'GitHub ↗',noGithub:'GitHub: soon',
 history:'Release history',owner:'Owner',repo:'Repository',updated:'Last update',version:'Version',forWho:'For whom?',progress:'Progress',tasks:'tasks',
-stats:['Programs','Live sites','Direct downloads','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite'},
+stats:['Programs','Live sites','Listed APK links','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite'},
 sv:{dir:'ltr',skip:'Hoppa till program',tagline:'Enhetlig programplattform',navPrograms:'Program',navRepos:'Repon',navAdmin:'Ägarpanel',navAbout:'Om',
-eyebrow:'Egy Clouds enhetliga plattform',h1:'Alla våra program, <em>på ett ställe</em>',heroP:'Öppna varje program på dess egen webbplats, ladda alltid ner senaste versionen direkt här och se info, repo och versionshistorik.',
-ownerLabel:'Ägare, grundare och ägare till alla program',ctaPrograms:'Utforska program ↓',q:'Sök program…',fAll:'Alla',fLive:'Live nu',fApk:'Har nedladdning',fFav:'Favoriter ★',fSoon:'Snart',
-programsH:'Program',programsSub:'Ett likadant kort per program: info, webbplats, senaste direkta nedladdning, repo och versionshistorik.',
+eyebrow:'Egy Clouds enhetliga plattform',h1:'Alla våra program, <em>på ett ställe</em>',heroP:'Öppna programmen på deras egna webbplatser och se information, källförråd och listade versionslänkar. Äldre länkar är inte nödvändigtvis den senaste versionen.',
+ownerLabel:'Ägare, grundare och ägare till alla program',ctaPrograms:'Utforska program ↓',q:'Sök program…',fAll:'Alla',fLive:'Live nu',fApk:'Har nedladdningslänk',fFav:'Favoriter ★',fSoon:'Snart',
+programsH:'Program',programsSub:'Ett kort per program: information, webbplats, listade nedladdningslänkar, källförråd och versionshistorik.',
 reposH:'Repon',reposSub:'Officiellt centralt repo Svuru/egycloud-platform — varje program har sitt eget GitHub-repo.',
 adminH:'Ägarens kontrollpanel',adminSub:'Lokal hantering på den här enheten endast — ingen server, inga hemligheter. Publicering sker via GitHub med ägarens godkännande; servercentra väntar.',
-aName:'Projektnamn',aDesc:'Beskrivning',aVis:'Synlighet',aPublic:'Offentligt',aPrivate:'Privat (endast lokalt)',aAdd:'Lägg till lokalt projekt',aExport:'Exportera JSON-kopia',aImport:'Importera JSON',aReset:'Rensa lokal data',
+aName:'Projektnamn',aDesc:'Beskrivning',aVis:'Synlighet',aPublic:'Offentligt',aPrivate:'Privat (endast lokalt)',aAdd:'Lägg till lokalt projekt',aExport:'Exportera JSON-kopia',aImport:'Importera JSON',aReset:'Rensa lokal data',aImportConfirm:'Säkerhetskopian ersätter lokala projekt och favoriter. Fortsätta?',aResetConfirm:'Rensa alla lokala projekt och favoriter på denna enhet?',aImportOk:'Den lokala säkerhetskopian importerades.',aResetOk:'Lokala data rensades.',aImportInvalid:'Ogiltig säkerhetskopia. Lokala data ändrades inte.',aCorrupt:'Lokala data kunde inte läsas. Originalet sparas oförändrat; importera en giltig kopia eller bekräfta rensning.',aStorageError:'Det gick inte att spara. Åtgärden är inte bekräftad; kontrollera lagring före nytt försök.',
 aboutH:'Om Egy Cloud',aboutP:'en plattform som ägs och grundats av',aboutP2:', och alla program här är hans. Faraonisk identitet: magiskt blått, vitt och faraoniskt gult — pyramid, sol, Nilen och hieroglyfinspirerade motiv.',
 footVer:'Legendarisk faraonisk bakgrund v16 — tyst väckning av Kemet Economy och översatta märken — 2026-12-27',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
-siteBtn:'🌐 Programwebbplats ↗',noSite:'🌐 Webbplats: snart',download:'⬇ Ladda ner APK direkt',noApk:'⬇ Nedladdning: inte ännu',details:'ℹ Detaljer',github:'GitHub ↗',noGithub:'GitHub: snart',
+siteBtn:'🌐 Programwebbplats ↗',noSite:'🌐 Webbplats: snart',download:'⬇ Ladda ner APK direkt',previewDownload:'⬇ Äldre APK-länk (ej verifierad)',releaseData:'Endast publika versioner i källförrådet',releaseSaved:'Sparad ögonblicksbild',releaseLoading:'Läser versionsbilden…',releaseMissing:'Offentlig versionsinformation saknas; ursprungliga uppgifter behålls.',releaseEmpty:'Ingen stabil version i denna sparade ögonblicksbild.',releaseLatest:'Senaste stabila versionen i ögonblicksbilden',releasePartial:'Ofullständig ögonblicksbild',releaseOpen:'Publik versionssida ↗',releaseOpenTag:'Publik versionssida ↗',noApk:'⬇ Nedladdning: inte ännu',details:'ℹ Detaljer',github:'GitHub ↗',noGithub:'GitHub: snart',
 history:'Versionshistorik',owner:'Ägare',repo:'Repo',updated:'Senast uppdaterad',version:'Version',forWho:'För vem?',progress:'Progress',tasks:'uppgifter',
-stats:['Program','Live-webbplatser','Direkta nedladdningar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit'}
+stats:['Program','Live-webbplatser','Listade APK-länkar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit'}
 };
 const $=id=>document.getElementById(id);
-let lang=['ar','en','sv'].includes(localStorage.egyLang)?localStorage.egyLang:'ar';
+const readPref=key=>{try{return localStorage.getItem(key)}catch(e){return null}};
+let lang=['ar','en','sv'].includes(readPref('egyLang'))?readPref('egyLang'):'ar';
 let filter='all',listView=false;
-let favs=[];try{favs=JSON.parse(localStorage.egyFavs||'[]')}catch(e){}
-let local=[];try{local=JSON.parse(localStorage.egyLocalProjects||'[]')}catch(e){}
-if(!Array.isArray(favs))favs=[]; if(!Array.isArray(local))local=[];
-if(localStorage.egyTheme==='light')document.body.classList.add('light');
+let favs=[],local=[],storageBlocked=false;
+const validId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(id);
+function validateOwnerState(rawLocal,rawFavs){
+  if(!Array.isArray(rawLocal)||!Array.isArray(rawFavs))throw Error('invalid backup');
+  const ids=new Set(BASE.map(p=>p.id));
+  const projects=rawLocal.map(p=>{
+    if(!p||typeof p!=='object'||Array.isArray(p)||Object.keys(p).some(k=>!['id','name','desc','vis'].includes(k))
+      ||!validId(p.id)||!p.id.startsWith('local-')||p.id==='local-'||ids.has(p.id)
+      ||typeof p.name!=='string'||!p.name.trim()||typeof p.desc!=='string'||!['public','private'].includes(p.vis))throw Error('invalid project');
+    ids.add(p.id);
+    return {id:p.id,name:p.name,desc:p.desc,vis:p.vis};
+  });
+  if(rawFavs.some(id=>!validId(id)))throw Error('invalid favourite');
+  return {local:projects,favs:[...new Set(rawFavs)]};
+}
+try{
+  const loaded=validateOwnerState(JSON.parse(localStorage.getItem('egyLocalProjects')||'[]'),JSON.parse(localStorage.getItem('egyFavs')||'[]'));
+  local=loaded.local;favs=loaded.favs;
+}catch(e){storageBlocked=true}
+if(readPref('egyTheme')==='light')document.body.classList.add('light');
 const t=()=>I[lang];
 const loc=v=>typeof v==='object'&&v!==null?(v[lang]||v.ar||''):(v||'');
 const all=()=>[...BASE,...local.map(p=>({icon:'🧩',status:'soon',version:{ar:'مسودة محلية',en:'Local draft',sv:'Lokalt utkast'},updated:'',repoName:'—',feats:[],site:'',repo:'',apk:'',history:[{ar:'مسودة',en:'Draft',sv:'Utkast'}],tasks:[0,1],...p,
   name:typeof p.name==='object'?p.name:{ar:p.name||''},desc:typeof p.desc==='object'?p.desc:{ar:p.desc||''},audience:p.audience||''}))];
-function save(){try{localStorage.egyFavs=JSON.stringify(favs);localStorage.egyLocalProjects=JSON.stringify(local);localStorage.egyLang=lang}catch(e){}}
+function saveLanguage(){try{localStorage.setItem('egyLang',lang)}catch(e){}}
+function ownerMsg(key){$('aMsg').textContent=t()[key]||key}
+function commitOwnerState(nextLocal,nextFavs){
+  const next=validateOwnerState(nextLocal,nextFavs);
+  let oldLocal,oldFavs,localWritten=false,favsWritten=false;
+  try{
+    oldLocal=localStorage.getItem('egyLocalProjects');oldFavs=localStorage.getItem('egyFavs');
+    localStorage.setItem('egyLocalProjects',JSON.stringify(next.local));localWritten=true;
+    localStorage.setItem('egyFavs',JSON.stringify(next.favs));favsWritten=true;
+  }catch(e){
+    // Retain original state where the browser permits rollback after a failed write.
+    try{
+      if(localWritten){if(oldLocal===null)localStorage.removeItem('egyLocalProjects');else localStorage.setItem('egyLocalProjects',oldLocal)}
+      if(favsWritten){if(oldFavs===null)localStorage.removeItem('egyFavs');else localStorage.setItem('egyFavs',oldFavs)}
+    }catch(rollbackError){storageBlocked=true}
+    ownerMsg('aStorageError');return false;
+  }
+  local=next.local;favs=next.favs;storageBlocked=false;return true;
+}
+function canEditLocal(){if(storageBlocked){ownerMsg('aCorrupt');return false}return true}
 function actions(p){
   const site=safeUrl(p.site),apk=safeUrl(p.apk),repo=safeUrl(p.repo);
   return `<div class="actions">
   ${site?`<a class="btn silver" href="${esc(site)}" target="_blank" rel="noopener">${t().siteBtn}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noSite}</span>`}
-  ${apk?`<a class="btn gold" href="${esc(apk)}" target="_blank" rel="noopener">${t().download} · ${esc(loc(p.version))}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noApk}</span>`}
+  ${apk?`<a class="btn gold" href="${esc(apk)}" target="_blank" rel="noopener">${releaseRepository(p)?t().previewDownload:t().download} · ${esc(loc(p.version))}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noApk}</span>`}
   <button class="btn" data-detail="${esc(p.id)}">${t().details}</button>
   ${repo?`<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">${t().github}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noGithub}</span>`}
   </div>`;
+}
+// The backend contract provides a saved public-only catalog. It is not a
+// package verification service or the family's private preview.
+const releaseTargets=Object.freeze({fitness:'fitness-sport',khutwa:'khutwa-freelance',bobo:'bobo-kids'});
+let publicCatalogState='loading',publicCatalog=null;
+function releaseRepository(p){
+  return BASE.includes(p)&&Object.hasOwn(releaseTargets,p.id)?'https://github.com/Svuru/'+releaseTargets[p.id]:'';
+}
+function parsePublicCatalog(raw){
+  if(!raw||raw.schemaVersion!==1||typeof raw.generatedAt!=='string'||!Number.isFinite(Date.parse(raw.generatedAt))
+    ||typeof raw.partial!=='boolean'||!Array.isArray(raw.items))throw Error('invalid catalog');
+  const items=new Map(),seen=new Set();
+  for(const item of raw.items){
+    if(!item||typeof item.id!=='string'||!Object.hasOwn(releaseTargets,item.id))continue;
+    if(seen.has(item.id)){items.set(item.id,{status:'unavailable'});continue}
+    seen.add(item.id);
+    const repo='https://github.com/Svuru/'+releaseTargets[item.id],page=repo+'/releases';
+    const unavailable={status:'unavailable'};
+    if(item.repository!==repo||item.releasesUrl!==page||!Array.isArray(item.releases)){
+      items.set(item.id,unavailable);continue
+    }
+    if(item.releaseStatus==='empty'&&item.latest===null&&item.releases.length===0){
+      items.set(item.id,{status:'empty'});continue
+    }
+    const latest=item.latest;let expected='';
+    try{if(typeof latest?.tag==='string')expected=page+'/tag/'+encodeURIComponent(latest.tag)}catch(e){}
+    if(item.releaseStatus!=='available'||!latest||typeof latest.tag!=='string'||!latest.tag.trim()||latest.tag.length>150
+      ||typeof latest.publishedAt!=='string'||!Number.isFinite(Date.parse(latest.publishedAt))
+      ||!expected||latest.url!==expected
+      ||!item.releases.some(r=>r&&r.tag===latest.tag&&r.publishedAt===latest.publishedAt&&r.url===latest.url)){
+      items.set(item.id,unavailable);continue
+    }
+    items.set(item.id,{status:'available',tag:latest.tag,publishedAt:latest.publishedAt,url:latest.url});
+  }
+  return {generatedAt:new Date(raw.generatedAt).toISOString(),partial:raw.partial||items.size!==Object.keys(releaseTargets).length||[...items.values()].some(i=>i.status==='unavailable'),items};
+}
+function releaseEvidence(p){
+  const repo=releaseRepository(p);if(!repo)return '';
+  const row=publicCatalog?.items.get(p.id);
+  const meta=publicCatalog?'<span>'+t().releaseSaved+': <time datetime="'+esc(publicCatalog.generatedAt)+'" dir="ltr">'+esc(publicCatalog.generatedAt)+'</time>'+(publicCatalog.partial?' · '+t().releasePartial:'')+'</span>':'';
+  const status=publicCatalogState==='loading'?t().releaseLoading:
+    row?.status==='empty'?t().releaseEmpty:
+    row?.status==='available'?t().releaseLatest+': '+esc(row.tag)+' · <time datetime="'+esc(row.publishedAt)+'" dir="ltr">'+esc(row.publishedAt)+'</time>':t().releaseMissing;
+  const href=row?.status==='available'?row.url:repo+'/releases';
+  return '<section class="release-evidence" aria-label="'+esc(t().releaseData)+'"><b>'+t().releaseData+'</b>'+meta+'<span>'+status+'</span><a href="'+esc(href)+'" target="_blank" rel="noopener">'+(row?.status==='available'?t().releaseOpenTag:t().releaseOpen)+'</a></section>';
+}
+async function loadPublicCatalog(){
+  try{
+    const options={cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'};
+    if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(5000);
+    const res=await fetch('./backend/catalog.v1.json',options);
+    if(!res.ok)throw Error('unavailable catalog');
+    publicCatalog=parsePublicCatalog(await res.json());
+    publicCatalogState='ready';
+  }catch(e){publicCatalog=null;publicCatalogState='unavailable'}
+  render();
+  // Refresh only an already-open official detail without opening a new dialog.
+  if($('dlg').open&&location.hash.startsWith('#/app/')){
+    const id=location.hash.slice(6);if(BASE.some(p=>p.id===id&&releaseRepository(p)))showDetail(id)
+  }
 }
 function card(p){
   const pct=p.tasks?Math.round(p.tasks[0]/p.tasks[1]*100):null;
@@ -430,6 +527,7 @@ function card(p){
   ${pct!==null?`<div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:''}
   <details><summary>${t().history} (${(p.history||[]).length})</summary>
     <div class="versions">${(p.history||[]).map(v=>`<span class="${loc(v)===loc(p.version)?'now':''}">${esc(loc(v))}</span>`).join('')}</div></details>
+  ${releaseEvidence(p)}
   ${actions(p)}
   </article>`;
 }
@@ -449,7 +547,7 @@ function render(){
   $('empty').textContent=t().empty;
   $('empty').style.display=list.length?'none':'block';
   document.querySelectorAll('.chip[data-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.filter===filter)));
-  document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();render()});
+  document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{if(!canEditLocal())return;const id=b.dataset.fav;const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];if(commitOwnerState(local,next))render()});
   document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>showDetail(b.dataset.detail));
   const rows=P.filter(p=>safeUrl(p.repo)).map(p=>`<div class="repo-row"><span class="tile" aria-hidden="true">${esc(p.icon||'🧩')}</span>
     <span><b>${esc(loc(p.name))}</b><br><span class="path">${esc(p.repoName)} · ${esc(loc(p.version))}</span></span>
@@ -474,6 +572,7 @@ function showDetail(id){
   </div>
   <details open><summary>${t().history} (${(p.history||[]).length})</summary>
   <div class="versions">${(p.history||[]).map(v=>`<span class="${loc(v)===loc(p.version)?'now':''}">${esc(loc(v))}</span>`).join('')}</div></details>
+  ${releaseEvidence(p)}
   ${actions(p)}`;
   document.querySelectorAll('#dlgBody [data-detail]').forEach(b=>b.remove());
   if(!$('dlg').open)$('dlg').showModal();
@@ -485,6 +584,7 @@ function applyLang(){
   $('q').placeholder=t().q;
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   updateOffline(); render();
+  if(storageBlocked)ownerMsg('aCorrupt');
 }
 function updateOffline(){
   const bar=$('offlineBar');
@@ -494,7 +594,7 @@ function updateOffline(){
 $('q').addEventListener('input',render);
 document.querySelectorAll('.chip[data-filter]').forEach(c=>c.onclick=()=>{filter=c.dataset.filter;render()});
 $('viewBtn').onclick=()=>{listView=!listView;$('viewBtn').setAttribute('aria-pressed',String(listView));$('viewBtn').textContent=listView?'▦':'☰';render()};
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;save();applyLang()});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;saveLanguage();applyLang()});
 const themeBtn=$('themeBtn');
 function paintTheme(){themeBtn.textContent=document.body.classList.contains('light')?'🌙':'☀️'}
 themeBtn.onclick=()=>{document.body.classList.toggle('light');try{localStorage.egyTheme=document.body.classList.contains('light')?'light':'dark'}catch(e){}paintTheme()};
@@ -504,23 +604,34 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}});
 window.addEventListener('online',updateOffline); window.addEventListener('offline',updateOffline);
 $('aAdd').onclick=()=>{
+  if(!canEditLocal())return;
   const name=$('aName').value.trim(); if(!name)return;
-  local.push({id:'local-'+Date.now(),name,desc:$('aDesc').value.trim(),vis:$('aVis').value});
-  save();render();$('aMsg').textContent='✓ '+name;$('aName').value='';$('aDesc').value='';
+  const seed='local-'+Date.now();let id=seed,suffix=1;
+  while(local.some(p=>p.id===id))id=seed+'-'+suffix++;
+  const next=[...local,{id,name,desc:$('aDesc').value.trim(),vis:$('aVis').value}];
+  if(!commitOwnerState(next,favs))return;
+  render();$('aMsg').textContent='✓ '+name;$('aName').value='';$('aDesc').value='';
 };
 $('aExport').onclick=()=>{
+  if(!canEditLocal())return;
   const blob=new Blob([JSON.stringify({owner:'Amir Ali',exported:new Date().toISOString(),favs,local},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='egycloud-backup.json';a.click();URL.revokeObjectURL(a.href);
 };
-$('aImport').onchange=e=>{
+$('aImport').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
-  f.text().then(txt=>{try{const d=JSON.parse(txt);
-    if(Array.isArray(d.local))local=d.local.filter(p=>p&&typeof p==='object').map(p=>({id:String(p.id||'local-'+Math.random().toString(36).slice(2)),name:String(p.name||''),desc:String(p.desc||''),vis:p.vis==='private'?'private':'public'}));
-    if(Array.isArray(d.favs))favs=d.favs.map(String);
-    save();render();$('aMsg').textContent='✓';
-  }catch(err){$('aMsg').textContent='✕ JSON'}});
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d||typeof d!=='object'||Array.isArray(d))throw Error('invalid backup');
+    const next=validateOwnerState(d.local,d.favs);
+    if((storageBlocked||local.length||favs.length)&&!window.confirm(t().aImportConfirm))return;
+    if(commitOwnerState(next.local,next.favs)){render();ownerMsg('aImportOk')}
+  }catch(err){ownerMsg('aImportInvalid')}
+  finally{e.target.value=''}
 };
-$('aReset').onclick=()=>{local=[];favs=[];save();render();$('aMsg').textContent='✓'};
+$('aReset').onclick=()=>{
+  if(!window.confirm(t().aResetConfirm))return;
+  if(commitOwnerState([],[])){render();ownerMsg('aResetOk')}
+};
 applyLang();
 /* v16 silent wake: Kemet Economy demo sleeps on its free host (first open >25s).
    One quiet background request per session wakes it while the visitor browses,
@@ -535,6 +646,7 @@ applyLang();
   else setTimeout(ping,800);
 })();
 if(location.hash.startsWith('#/app/'))showDetail(location.hash.slice(6));
+loadPublicCatalog();
 </script>
 </body>
 </html>
