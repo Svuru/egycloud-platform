@@ -47,7 +47,8 @@ export function service(auth=identity){
     const headers=new Headers({'Cache-Control':'private, no-store','Vary':'Origin',
       'X-Content-Type-Options':'nosniff','Access-Control-Expose-Headers':'ETag, Content-Disposition'})
     const json=(data,status=200)=>Response.json(data,{status,headers})
-    if(origin && origin!==(env.FRONTEND_ORIGIN||'https://svuru.github.io'))return json({error:'origin_denied'},403)
+    const sameHost=origin===new URL(req.url).origin && origin?.startsWith('https://')
+    if(origin && !sameHost && origin!==(env.FRONTEND_ORIGIN||'https://svuru.github.io'))return json({error:'origin_denied'},403)
     if(origin)headers.set('Access-Control-Allow-Origin',origin)
     const method=req.method
     if(method==='OPTIONS'){
