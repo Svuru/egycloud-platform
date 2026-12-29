@@ -111,3 +111,26 @@ test('BOBO release passes through catalog and HTTP handler into the open detail 
    assert(!body.includes('bobo-kids-private'))
  }
 })
+
+test('BOBO prioritises its website, never promotes the old debug APK or counts it in filters',async()=>{
+ const h=harness();await h.tick()
+ for(const lang of ['en','sv','ar']){
+  h.get('lang-'+lang).onclick();h.exec("showDetail('bobo')")
+  for(const id of ['grid','dlgBody']){
+   const html=h.get(id).innerHTML
+   assert.match(html,/bobo-site53/)
+   assert(html.includes('https://svuru.github.io/bobo-kids/'))
+   assert(!html.includes('/bobo-kids/releases/download/'))
+   assert(html.includes('https://github.com/Svuru/bobo-kids/releases'))
+  }
+ }
+ h.exec("filter='apk';render()")
+ assert(!h.get('grid').innerHTML.includes('bobo-site53'))
+})
+test('ambiguous release path segments are never rendered as stable release links',async()=>{
+ for(const tag of ['.','..','v1\n']){
+  const row=stable('bobo','bobo-kids',tag)
+  const h=harness({response:async()=>({ok:true,json:async()=>snap([row])})});await h.tick()
+  assert.equal(h.exec("publicCatalog.items.get('bobo').status"),'unavailable')
+ }
+})

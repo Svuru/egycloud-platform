@@ -131,6 +131,7 @@ summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--gold-ink)}
 .versions span{font-size:12.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:1px 9px;color:var(--muted)}
 .versions span.now{background:var(--gold-grad);color:#000;border-color:transparent}
 .release-evidence{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 0;border-top:1px dashed var(--line);margin:8px 0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.release-evidence b{color:var(--ink)}.release-evidence a{color:var(--ink);text-decoration:underline}
+.actions .bobo-site53{grid-column:1/-1;min-height:48px}
 .actions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font:inherit;font-weight:800;font-size:15px;border-radius:var(--r-sm);padding:11px 12px;min-height:48px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;text-align:center}
 .btn.gold{background:var(--gold-grad);color:#000;border-color:transparent;box-shadow:0 8px 22px rgba(255,210,31,.38)}
@@ -324,7 +325,7 @@ const BASE=[
  name:{ar:'منصة بوبو للأطفال',en:'BOBO Kids',sv:'BOBO Kids'},
  desc:{ar:'منصة أطفال إسلامية بأربع لغات: 59 فيديو معتمد ظاهر للطفل، و99 بانتظار اعتماد الأهل، مع PIN وإدارة محتوى.',en:'Islamic kids platform in four languages: 59 approved videos visible, 99 awaiting parent approval, PIN and content controls.',sv:'Islamisk barnplattform på fyra språk: 59 godkända videor synliga, 99 väntar på föräldrars godkännande.'},
  audience:{ar:'للأطفال 1–10 وأهاليهم',en:'For children aged 1–10 and parents',sv:'För barn 1–10 år och föräldrar'},
- feats:[{ar:'4 لغات',en:'4 languages',sv:'4 språk'},{ar:'59 معتمد',en:'59 approved',sv:'59 godkända'},{ar:'إدارة أهل',en:'Parent controls',sv:'Föräldrakontroller'}],site:'https://svuru.github.io/bobo-kids/',repo:'https://github.com/Svuru/bobo-kids',apk:'https://github.com/Svuru/bobo-kids/releases/download/v10/app-debug.apk',history:range(1,10)},
+ feats:[{ar:'4 لغات',en:'4 languages',sv:'4 språk'},{ar:'59 معتمد',en:'59 approved',sv:'59 godkända'},{ar:'إدارة أهل',en:'Parent controls',sv:'Föräldrakontroller'}],site:'https://svuru.github.io/bobo-kids/',repo:'https://github.com/Svuru/bobo-kids',apk:'',history:range(1,10)},
 {id:'khutwa',icon:'👣',status:'live',version:{ar:'تجريبي',en:'Trial',sv:'Provversion'},updated:{ar:'قيد التطوير',en:'In development',sv:'Under utveckling'},repoName:'Svuru/khutwa-freelance',tasks:[4,8],
  name:{ar:'خطوة — khutwa-freelance',en:'Khutwa Freelance',sv:'Khutwa Freelance'},
  desc:{ar:'واجهة عربية لعرض خدمات الفريلانسرز واستقبال طلبات العملاء عبر واتساب.',en:'Arabic showcase for freelancer services with client requests via WhatsApp.',sv:'Arabisk marknadsplats för frilansare med kundförfrågningar via WhatsApp.'},
@@ -437,11 +438,14 @@ function commitOwnerState(nextLocal,nextFavs){
   local=next.local;favs=next.favs;storageBlocked=false;return true;
 }
 function canEditLocal(){if(storageBlocked){ownerMsg('aCorrupt');return false}return true}
+function boboPublic53(p){return p.id==='bobo'&&!!releaseRepository(p)}
+function listedApk53(p){return boboPublic53(p)?'':safeUrl(p.apk)}
 function actions(p){
-  const site=safeUrl(p.site),apk=safeUrl(p.apk),repo=safeUrl(p.repo);
+  const site=safeUrl(p.site),apk=listedApk53(p),repo=safeUrl(p.repo);
+  const bobo=boboPublic53(p);
   return `<div class="actions">
-  ${site?`<a class="btn silver" href="${esc(site)}" target="_blank" rel="noopener">${t().siteBtn}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noSite}</span>`}
-  ${apk?`<a class="btn gold" href="${esc(apk)}" target="_blank" rel="noopener">${releaseRepository(p)?t().previewDownload:t().download} · ${esc(loc(p.version))}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noApk}</span>`}
+  ${site?`<a class="btn ${bobo?'gold bobo-site53':'silver'}" href="${esc(site)}" target="_blank" rel="noopener">${t().siteBtn}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noSite}</span>`}
+  ${bobo?'':apk?`<a class="btn gold" href="${esc(apk)}" target="_blank" rel="noopener">${releaseRepository(p)?t().previewDownload:t().download} · ${esc(loc(p.version))}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noApk}</span>`}
   <button class="btn" data-detail="${esc(p.id)}">${t().details}</button>
   ${repo?`<a class="btn" href="${esc(repo)}" target="_blank" rel="noopener">${t().github}</a>`:`<span class="btn disabled" aria-disabled="true">${t().noGithub}</span>`}
   </div>`;
@@ -470,7 +474,7 @@ function parsePublicCatalog(raw){
       items.set(item.id,{status:'empty'});continue
     }
     const latest=item.latest;let expected='';
-    try{if(typeof latest?.tag==='string')expected=page+'/tag/'+encodeURIComponent(latest.tag)}catch(e){}
+    try{if(typeof latest?.tag==='string'&&!/^\.{1,2}$/.test(latest.tag)&&!/[\x00-\x1f\x7f]/.test(latest.tag))expected=page+'/tag/'+encodeURIComponent(latest.tag)}catch(e){}
     if(item.releaseStatus!=='available'||!latest||typeof latest.tag!=='string'||!latest.tag.trim()||latest.tag.length>150
       ||typeof latest.publishedAt!=='string'||!Number.isFinite(Date.parse(latest.publishedAt))
       ||!expected||latest.url!==expected
@@ -533,12 +537,12 @@ function card(p){
 }
 function render(){
   const P=all();
-  const vals=[['all',P.length],['live',P.filter(p=>safeUrl(p.site)).length],['apk',P.filter(p=>safeUrl(p.apk)).length],['soon',P.filter(p=>p.status==='soon').length]];
+  const vals=[['all',P.length],['live',P.filter(p=>safeUrl(p.site)).length],['apk',P.filter(p=>listedApk53(p)).length],['soon',P.filter(p=>p.status==='soon').length]];
   $('stats').innerHTML=vals.map((v,i)=>`<button class="stat" data-go="${v[0]}"><b>${v[1]}</b><span>${t().stats[i]}</span><small>${t().show}</small></button>`).join('');
   document.querySelectorAll('[data-go]').forEach(s=>s.onclick=()=>{filter=s.dataset.go;render();$('programs').scrollIntoView({behavior:'smooth'})});
   const q=$('q').value.trim().toLowerCase();
   const list=P.filter(p=>{
-    const okF=filter==='all'||(filter==='live'&&p.status==='live')||(filter==='soon'&&p.status==='soon')||(filter==='apk'&&safeUrl(p.apk))||(filter==='fav'&&favs.includes(p.id));
+    const okF=filter==='all'||(filter==='live'&&p.status==='live')||(filter==='soon'&&p.status==='soon')||(filter==='apk'&&listedApk53(p))||(filter==='fav'&&favs.includes(p.id));
     const hay=(loc(p.name)+' '+loc(p.desc)+' '+(p.repoName||'')+' '+(p.name&&p.name.ar||'')+' '+(p.feats||[]).map(f=>loc(f)).join(' ')).toLowerCase();
     return okF&&(!q||hay.includes(q));
   });
