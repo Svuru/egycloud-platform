@@ -1,11 +1,19 @@
 // Separate from the project manifest. Workspace viewers and editors never receive these bytes.
 export function validBackup(v){
  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+ const id=x=>typeof x==='string'&&x.trim().length>0&&x.length<=180&&!['__proto__','constructor','prototype'].includes(x)
+ const index=x=>Number.isSafeInteger(x)&&x>=0
+ const mark=x=>Array.isArray(x)&&x.length===2&&x.every(index)&&x[0]<114&&x[1]<286
+ const list=x=>Array.isArray(x)&&x.every(index)
  const keys=['format','play37','town36','progress','stars','recent','fav','mark','videoPositions','family35']
  return object(v)&&v.format==='bobo-family-35'&&Object.keys(v).every(k=>keys.includes(k))&&
-   object(v.progress)&&Object.values(v.progress).every(n=>Number.isSafeInteger(n)&&n>=0)&&
-   ['stars','recent','fav'].every(k=>Array.isArray(v[k])&&v[k].every(id=>typeof id==='string'&&id.length<=180))&&
-   object(v.family35)&&Array.isArray(v.family35.words)&&Array.isArray(v.family35.badges)
+   object(v.progress)&&Object.entries(v.progress).every(([k,n])=>id(k)&&index(n))&&
+   ['stars','recent','fav'].every(k=>Array.isArray(v[k])&&v[k].every(id))&&
+   (v.mark==null||mark(v.mark))&&
+   (v.videoPositions===undefined||(object(v.videoPositions)&&Object.entries(v.videoPositions).every(([k,n])=>id(k)&&Number.isFinite(n)&&n>=0&&n<=86400)))&&
+   object(v.family35)&&list(v.family35.words)&&list(v.family35.badges)&&
+   (v.family35.verses===undefined||(Array.isArray(v.family35.verses)&&v.family35.verses.every(s=>
+     typeof s==='string'&&/^\d{1,3}-\d{1,3}$/.test(s)&&mark(s.split('-').map(Number)))))
 }
 export async function familyBackup(req,env,authenticate,store){
  const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}

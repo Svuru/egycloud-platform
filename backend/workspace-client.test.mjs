@@ -8,7 +8,7 @@ async function harness(role='owner'){
  const elements={},calls=[],hooks={},responses=[]
  const element=()=>({isConnected:true,children:[],append(...v){this.children.push(...v)},replaceChildren(...v){this.children=v}})
  const get=id=>elements[id]??=element()
- const window={addEventListener:(k,fn)=>hooks[k]=fn,google:{accounts:{id:{initialize:o=>hooks.login=o.callback,renderButton(){},disableAutoSelect(){}}}}}
+ const window={AbortSignal:{timeout:ms=>({ms})},addEventListener:(k,fn)=>hooks[k]=fn,google:{accounts:{id:{initialize:o=>hooks.login=o.callback,renderButton(){},disableAutoSelect(){}}}}}
  const html=await setup('123.apps.googleusercontent.com').text()
  const src=html.match(/<script nonce="[^"]+">([\s\S]*?)<\/script>/)[1]
  vm.runInNewContext(src,{window,document:{getElementById:get,createElement:element,createTextNode:s=>s},fetch:async(url,opts)=>{
@@ -40,6 +40,16 @@ test('conflicts prevent overwrite and force fresh read',async()=>{
  const h=await harness('editor');h.responses.push(new Response(null,{status:412}))
  h.box().onchange();await tick();assert.equal(h.get('projects').children.length,0)
  await h.get('refresh').onclick();assert.equal(h.calls.at(-1).opts.headers['If-None-Match'],undefined)
+})
+test('bounded requests and unconditional refresh after uncertain write',async()=>{
+ const h=await harness()
+ assert(h.calls.every(c=>c.opts.signal.ms===15000))
+ h.responses.push(new Response(null,{status:504}))
+ h.box().onchange();await tick()
+ assert.equal(h.get('projects').children.length,0)
+ await h.get('refresh').onclick()
+ assert.equal(h.calls.at(-1).opts.headers['If-None-Match'],undefined)
+ assert.equal(h.box().checked,false)
 })
 test('late response after logout cannot restore content',async()=>{
  const h=await harness();let resolve

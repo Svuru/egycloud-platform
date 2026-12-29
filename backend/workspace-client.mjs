@@ -42,7 +42,10 @@ export function workspaceClient(clientId){
    familyTag=response.headers.get('etag')
    if(upload)el('familyFile').value=''
    show(upload?'تم حفظ النسخة.':'بدأ التنزيل. افتح الملف من إعدادات الأهل في بوبو.')
-  }catch{show('تعذّر تأكيد نقل النسخة. راجع الملف والاتصال.')}
+  }catch{
+   if(current===generation)familyTag=null
+   show('تعذّر تأكيد نقل النسخة. راجع الملف والاتصال ونزّل النسخة الحالية قبل الاستبدال.')
+  }
   finally{if(current===generation)familyBusy=false}
  }
  el('getFamily').onclick=()=>familyTransfer(false)
@@ -59,7 +62,7 @@ export function workspaceClient(clientId){
   status(msg)
  }
  function request(path,options={}){
-  return fetch('/api/v1/'+path,{...options,cache:'no-store',credentials:'omit',redirect:'error',
+  return fetch('/api/v1/'+path,{...options,signal:window.AbortSignal?.timeout?.(15000),cache:'no-store',credentials:'omit',redirect:'error',
    headers:{...options.headers,Authorization:'Bearer '+token}})
  }
  function display(snapshot){
@@ -106,7 +109,10 @@ export function workspaceClient(clientId){
    const tag=r.headers.get('etag')
    if(!Number.isSafeInteger(snapshot.revision)||tag!=='"'+snapshot.revision+'"')throw Error()
    display(snapshot);version=tag
-  }catch{if(current===generation)status('تعذّر تأكيد المزامنة. اضغط تحديث قبل إعادة المحاولة.')}
+  }catch{if(current===generation){
+   if(body){version='';el('projects').replaceChildren()}
+   status('تعذّر تأكيد المزامنة. اضغط تحديث قبل إعادة المحاولة.')
+  }}
   finally{if(current===generation)busy=false}
  }
  async function check({credential}){

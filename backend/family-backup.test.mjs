@@ -16,6 +16,16 @@ function setup(){
  }
 }
 const create={method:'PUT',headers:{'if-none-match':'*'}}
+test('invalid optional progress fields never replace a good backup',async()=>{
+ const call=setup()
+ const good=JSON.stringify({...saved,mark:[0,1],videoPositions:{'video-cat':1.5},family35:{words:[2],badges:[0],verses:['0-1']}})
+ const res=await call({...create,text:good})
+ assert.equal(res.status,200)
+ for(const change of [{mark:[114,0]},{mark:[0,-1]},{videoPositions:[]},{videoPositions:{a:86401}},{stars:['']},{progress:{constructor:2}},{family35:{...saved.family35,words:[{}]}},{family35:{...saved.family35,verses:['0-999']}}]){
+  assert.equal((await call({method:'PUT',headers:{'if-match':res.headers.get('etag')},text:JSON.stringify({...saved,...change})})).status,400)
+ }
+ assert.equal(await (await call()).text(),good)
+})
 test('only owner, same-origin writes, no shared snapshots',async()=>{
  const call=setup()
  for(const role of ['editor','viewer','unknown'])for(const method of ['GET','PUT'])assert.equal((await call({method,role})).status,403)
