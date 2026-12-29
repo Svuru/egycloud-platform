@@ -11,7 +11,7 @@ async function harness(role='owner'){
  const window={AbortSignal:{timeout:ms=>({ms})},addEventListener:(k,fn)=>hooks[k]=fn,google:{accounts:{id:{initialize:o=>hooks.login=o.callback,renderButton(){},disableAutoSelect(){}}}}}
  const html=await setup('123.apps.googleusercontent.com').text()
  const src=html.match(/<script nonce="[^"]+">([\s\S]*?)<\/script>/)[1]
- vm.runInNewContext(src,{window,document:{getElementById:get,createElement:element,createTextNode:s=>s},fetch:async(url,opts)=>{
+ vm.runInNewContext(src,{window,document:{addEventListener:(k,fn)=>hooks[k]=fn,getElementById:get,createElement:element,createTextNode:s=>s},fetch:async(url,opts)=>{
    calls.push({url,opts})
    if(url.endsWith('/me'))return Response.json({role,expiresAt:Date.now()/1000+120})
    return responses.shift()??snap(1)
@@ -63,4 +63,27 @@ test('family controls are hidden for non-owners and cleared at logout',async()=>
  }
  const h=await harness('owner');assert(!h.get('family').hidden)
  h.get('logout').onclick();assert(h.get('family').hidden)
+})
+
+test('online and returning to the page refresh once, without resending changes',async()=>{
+ const h=await harness()
+ let done
+ h.responses.push(new Promise(r=>done=r))
+ h.hooks.online();h.hooks.visibilitychange()
+ assert.equal(h.calls.length,3)
+ assert.equal(h.calls.at(-1).opts.headers['If-None-Match'],'"1"')
+ assert.equal(h.calls.at(-1).opts.body,undefined)
+ done(snap(2));await tick()
+ assert.equal(h.box().checked,true)
+ h.get('logout').onclick();h.hooks.online()
+ assert.equal(h.calls.length,3)
+})
+test('queued timers from a prior account cannot end or poll the replacement session',async()=>{
+ const h=await harness(),oldExpire=h.hooks.expire,oldPoll=h.hooks.poll
+ await h.hooks.login({credential:'replacement'})
+ const n=h.calls.length
+ oldExpire();oldPoll()
+ assert(!h.get('workspace').hidden);assert.equal(h.calls.length,n)
+ await h.get('refresh').onclick()
+ assert.equal(h.calls.at(-1).opts.headers.Authorization,'Bearer replacement')
 })

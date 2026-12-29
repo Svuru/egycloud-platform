@@ -3,7 +3,12 @@ export function workspaceClient(clientId){
  const el=id=>document.getElementById(id)
  const status=msg=>{el('result').textContent=msg}
  let generation=0,token='',role='',version='',timer,expiry,busy=false
- let familyTag=null,familyBusy=false
+ let familyTag=null,familyBusy=false,sessionEnd=0
+ function expired(){
+  if(!sessionEnd||Date.now()<sessionEnd)return false
+  reset('انتهت الجلسة. سجّل الدخول من جديد.')
+  return true
+ }
  function clearFamily(){
   familyTag=null;familyBusy=false
   el('family').hidden=true
@@ -11,7 +16,7 @@ export function workspaceClient(clientId){
   el('familyMessage').textContent=''
  }
  async function familyTransfer(upload){
-  if(role!=='owner'||!token||familyBusy)return
+  if(expired()||role!=='owner'||!token||familyBusy)return
   const current=generation,show=msg=>{if(generation===current)el('familyMessage').textContent=msg}
   familyBusy=true
   try{
@@ -20,12 +25,13 @@ export function workspaceClient(clientId){
     const file=el('familyFile').files?.[0]
     if(!file||!file.size||file.size>500000)return show('اختر ملف تقدّم بوبو بحجم لا يتجاوز ٥٠٠ كيلوبايت.')
     const body=await file.text()
-    if(current!==generation)return
+    if(current!==generation||expired())return
     if(JSON.parse(body)?.format!=='bobo-family-35')return show('الملف ليس نسخة تقدّم من بوبو.')
     if(!window.confirm(familyTag?'استبدال النسخة المحفوظة بالملف المختار؟':'رفع التقدّم إلى مساحة حساب المالك؟'))return
     options={method:'PUT',body,headers:{'Content-Type':'application/json',...(familyTag?{'If-Match':familyTag}:{'If-None-Match':'*'})}}
    }
    show('جارٍ نقل النسخة…')
+   if(current!==generation||expired())return
    const response=await request('bobo-progress',options)
    if(current!==generation)return
    if([401,403].includes(response.status))return reset('سجّل الدخول من جديد.')
@@ -52,7 +58,7 @@ export function workspaceClient(clientId){
  el('saveFamily').onclick=()=>familyTransfer(true)
  function reset(msg){
   clearFamily()
-  generation++
+  generation++;sessionEnd=0
   clearInterval(timer);clearTimeout(expiry)
   token=role=version='';busy=false
   el('projects').replaceChildren()
@@ -88,7 +94,7 @@ export function workspaceClient(clientId){
   status('الصلاحية '+role+' · تمت المزامنة · النسخة '+snapshot.revision)
  }
  async function sync(path='sync',body){
-  if(!token||!role||busy)return
+  if(expired()||!token||!role||busy)return
   const current=generation
   busy=true
   try{
@@ -138,11 +144,17 @@ export function workspaceClient(clientId){
    el('family').hidden=role!=='owner'
    el('signin').hidden=true;el('logout').hidden=false
    el('workspace').hidden=false
-   expiry=setTimeout(()=>reset('انتهت الجلسة. سجّل الدخول من جديد.'),Math.min(ttl,3600000))
-   timer=setInterval(()=>{if(!document.hidden)sync()},60000)
+   sessionEnd=Math.min(user.expiresAt*1000,Date.now()+3600000)
+   expiry=setTimeout(()=>{if(current===generation)reset('انتهت الجلسة. سجّل الدخول من جديد.')},Math.min(ttl,3600000))
+   timer=setInterval(()=>{if(current===generation)resume()},60000)
    await sync()
   }catch{if(current===generation)reset('تعذّر تسجيل الدخول. أعد المحاولة.')}
  }
+ function resume(){
+  if(!document.hidden&&window.navigator?.onLine!==false)sync()
+ }
+ window.addEventListener('online',resume)
+ document.addEventListener?.('visibilitychange',resume)
  el('refresh').onclick=()=>sync()
  el('logout').onclick=()=>{reset('تم تسجيل الخروج.');window.google?.accounts.id.disableAutoSelect()}
  window.addEventListener('pagehide',()=>reset('سجّل الدخول من جديد.'))
