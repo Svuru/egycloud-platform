@@ -9,7 +9,29 @@ export function workspaceClient(clientId){
   reset('انتهت الجلسة. سجّل الدخول من جديد.')
   return true
  }
+ const pairing=/^#bobo=([a-f0-9]{64})$/.exec(window.location?.hash||'')?.[1]
+ if(pairing)window.history.replaceState(null,'','/setup')
+ async function deviceAction(action){
+  if(role!=='owner'||expired())return
+  const headers={},gen=generation
+  if(action==='approve'){
+   const code=el('code58').value.trim().toLowerCase()
+   if(!pairing||code!==pairing.slice(-8)){el('message58').textContent='رمز الهاتف غير مطابق.';return}
+   headers['X-Bobo-Device']=pairing;headers['X-Bobo-Confirm']=code
+  }else if(!window.confirm('فصل كل الهواتف مع الاحتفاظ بالتقدم؟'))return
+  try{
+   const r=await request('bobo-device/'+action,{method:'POST',headers})
+   if(gen!==generation)return
+   if(!r.ok)throw Error()
+   el('pair58').hidden=true
+   el('code58').value=''
+   el('message58').textContent=action==='approve'?'تم الربط. ارجع إلى بوبو.':'تم فصل الهواتف.'
+  }catch{if(gen===generation)el('message58').textContent='تعذّر تنفيذ الطلب. راجع الاتصال والحساب.'}
+ }
+ el('approve58').onclick=()=>deviceAction('approve')
+ el('revoke58').onclick=()=>deviceAction('revoke')
  function clearFamily(){
+  el('pair58').hidden=true;el('message58').textContent='';el('code58').value=''
   familyTag=null;familyBusy=false
   el('family').hidden=true
   el('familyFile').value=''
@@ -142,6 +164,7 @@ export function workspaceClient(clientId){
    if(!Number.isFinite(ttl)||ttl<=0||!['viewer','editor','owner'].includes(user.role))throw Error()
    role=user.role
    el('family').hidden=role!=='owner'
+   el('pair58').hidden=role!=='owner'||!pairing
    el('signin').hidden=true;el('logout').hidden=false
    el('workspace').hidden=false
    sessionEnd=Math.min(user.expiresAt*1000,Date.now()+3600000)

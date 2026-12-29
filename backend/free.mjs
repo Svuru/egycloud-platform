@@ -1,4 +1,5 @@
 import {familyBackup,familyStore} from './family-backup.mjs'
+import {device} from './device.mjs'
 import {setup} from "./setup.mjs"
 // SQLite-backed Durable Object. No R2, KV, paid services or external storage.
 import api from './worker.mjs'
@@ -62,6 +63,7 @@ class Store {
 export class Workspace {
   constructor(ctx,env){this.ctx=ctx;this.env=env}
   async fetch(req){
+    if(new URL(req.url).pathname.startsWith('/api/v1/bobo-device/'))return device(req,this.env,this.ctx.storage,identity)
     if(new URL(req.url).pathname==='/api/v1/bobo-progress')
       return familyBackup(req,this.env,identity,familyStore(this.ctx.storage))
     const length=Number(req.headers.get('content-length')||0)

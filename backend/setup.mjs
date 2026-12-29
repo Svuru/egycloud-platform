@@ -10,6 +10,8 @@ export function setup(clientId) {
   <div id="signin"></div><output id="result" aria-live="polite">${configured?'جارٍ تحميل تسجيل الدخول…':'لم يتم إعداد معرّف Google بعد.'}</output>
   <button id="logout" hidden>تسجيل الخروج</button>
   <div id="workspace" hidden><button id="refresh">تحديث</button><section id="family" hidden><h2>تقدّم بوبو</h2>
+  <div id="pair58" hidden><label>اكتب الحروف والأرقام الثمانية الظاهرة في تطبيق بوبو على هاتفك فقط. لا توافق على رابط من شخص آخر. يسمح الربط بقراءة ودمج تقدّم العائلة لمدة ٣٠ يومًا. <input id="code58" maxlength="8" autocomplete="off" dir="ltr"></label><button id="approve58">ربط هاتفي</button></div>
+  <button id="revoke58">فصل كل هواتف بوبو</button><output id="message58" aria-live="polite"></output>
   <p>نسخة خاصة بالمالك. احفظ ملف التقدّم من إعدادات الأهل في بوبو ثم اختاره هنا. لا تشمل النسخة التسجيلات أو الرسومات. استرجاعها على الهاتف يحتاج تأكيد الدمج داخل التطبيق.</p>
   <button id="getFamily">تنزيل النسخة المحفوظة</button>
   <label>ملف التقدّم <input type="file" id="familyFile" accept=".json,application/json"></label>
