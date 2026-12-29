@@ -1,3 +1,4 @@
+import {familyBackup,familyStore} from './family-backup.mjs'
 import {setup} from "./setup.mjs"
 // SQLite-backed Durable Object. No R2, KV, paid services or external storage.
 import api from './worker.mjs'
@@ -61,6 +62,8 @@ class Store {
 export class Workspace {
   constructor(ctx,env){this.ctx=ctx;this.env=env}
   async fetch(req){
+    if(new URL(req.url).pathname==='/api/v1/bobo-progress')
+      return familyBackup(req,this.env,identity,familyStore(this.ctx.storage))
     const length=Number(req.headers.get('content-length')||0)
     if(req.method==='POST'&&length>8*1024*1024)
       return Response.json({error:'free_file_limit'},{status:413,headers:{'Access-Control-Allow-Origin':this.env.FRONTEND_ORIGIN}})

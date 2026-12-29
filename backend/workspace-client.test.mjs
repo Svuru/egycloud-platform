@@ -46,3 +46,11 @@ test('late response after logout cannot restore content',async()=>{
  h.responses.push(new Promise(r=>resolve=r));h.hooks.poll();h.get('logout').onclick();resolve(snap(2));await tick()
  assert.equal(h.get('projects').children.length,0)
 })
+test('family controls are hidden for non-owners and cleared at logout',async()=>{
+ for(const role of ['viewer','editor']){
+  const h=await harness(role);assert(h.get('family').hidden)
+  await h.get('getFamily').onclick();assert.equal(h.calls.length,2)
+ }
+ const h=await harness('owner');assert(!h.get('family').hidden)
+ h.get('logout').onclick();assert(h.get('family').hidden)
+})

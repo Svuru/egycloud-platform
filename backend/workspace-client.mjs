@@ -3,7 +3,52 @@ export function workspaceClient(clientId){
  const el=id=>document.getElementById(id)
  const status=msg=>{el('result').textContent=msg}
  let generation=0,token='',role='',version='',timer,expiry,busy=false
+ let familyTag=null,familyBusy=false
+ function clearFamily(){
+  familyTag=null;familyBusy=false
+  el('family').hidden=true
+  el('familyFile').value=''
+  el('familyMessage').textContent=''
+ }
+ async function familyTransfer(upload){
+  if(role!=='owner'||!token||familyBusy)return
+  const current=generation,show=msg=>{if(generation===current)el('familyMessage').textContent=msg}
+  familyBusy=true
+  try{
+   let options={}
+   if(upload){
+    const file=el('familyFile').files?.[0]
+    if(!file||!file.size||file.size>500000)return show('اختر ملف تقدّم بوبو بحجم لا يتجاوز ٥٠٠ كيلوبايت.')
+    const body=await file.text()
+    if(current!==generation)return
+    if(JSON.parse(body)?.format!=='bobo-family-35')return show('الملف ليس نسخة تقدّم من بوبو.')
+    if(!window.confirm(familyTag?'استبدال النسخة المحفوظة بالملف المختار؟':'رفع التقدّم إلى مساحة حساب المالك؟'))return
+    options={method:'PUT',body,headers:{'Content-Type':'application/json',...(familyTag?{'If-Match':familyTag}:{'If-None-Match':'*'})}}
+   }
+   show('جارٍ نقل النسخة…')
+   const response=await request('bobo-progress',options)
+   if(current!==generation)return
+   if([401,403].includes(response.status))return reset('سجّل الدخول من جديد.')
+   if(response.status===412){familyTag=null;return show('توجد نسخة أخرى. نزّلها وراجعها أولًا ثم أعد المحاولة.')}
+   if(response.status===404){familyTag=null;return show('لا توجد نسخة محفوظة بعد.')}
+   if(!response.ok||!response.headers.get('etag'))throw Error()
+   if(!upload){
+    const file=await response.blob()
+    if(current!==generation)return
+    const a=document.createElement('a'),url=URL.createObjectURL(file)
+    a.href=url;a.download='BOBO-progress.json'
+    try{a.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),20000)}
+   }
+   familyTag=response.headers.get('etag')
+   if(upload)el('familyFile').value=''
+   show(upload?'تم حفظ النسخة.':'بدأ التنزيل. افتح الملف من إعدادات الأهل في بوبو.')
+  }catch{show('تعذّر تأكيد نقل النسخة. راجع الملف والاتصال.')}
+  finally{if(current===generation)familyBusy=false}
+ }
+ el('getFamily').onclick=()=>familyTransfer(false)
+ el('saveFamily').onclick=()=>familyTransfer(true)
  function reset(msg){
+  clearFamily()
   generation++
   clearInterval(timer);clearTimeout(expiry)
   token=role=version='';busy=false
@@ -84,6 +129,7 @@ export function workspaceClient(clientId){
    const ttl=user.expiresAt*1000-Date.now()
    if(!Number.isFinite(ttl)||ttl<=0||!['viewer','editor','owner'].includes(user.role))throw Error()
    role=user.role
+   el('family').hidden=role!=='owner'
    el('signin').hidden=true;el('logout').hidden=false
    el('workspace').hidden=false
    expiry=setTimeout(()=>reset('انتهت الجلسة. سجّل الدخول من جديد.'),Math.min(ttl,3600000))

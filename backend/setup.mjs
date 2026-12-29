@@ -9,7 +9,12 @@ export function setup(clientId) {
   <main><h1>Egy Cloud</h1><p>التحقق من حساب Google لا يمنح صلاحية الإدارة تلقائيًا. رقم الحساب يظهر لك فقط. لا تشاركه في مستودع عام.</p>
   <div id="signin"></div><output id="result" aria-live="polite">${configured?'جارٍ تحميل تسجيل الدخول…':'لم يتم إعداد معرّف Google بعد.'}</output>
   <button id="logout" hidden>تسجيل الخروج</button>
-  <div id="workspace" hidden><button id="refresh">تحديث</button><div id="projects"></div></div></main>
+  <div id="workspace" hidden><button id="refresh">تحديث</button><section id="family" hidden><h2>تقدّم بوبو</h2>
+  <p>نسخة خاصة بالمالك. احفظ ملف التقدّم من إعدادات الأهل في بوبو ثم اختاره هنا. لا تشمل النسخة التسجيلات أو الرسومات. استرجاعها على الهاتف يحتاج تأكيد الدمج داخل التطبيق.</p>
+  <button id="getFamily">تنزيل النسخة المحفوظة</button>
+  <label>ملف التقدّم <input type="file" id="familyFile" accept=".json,application/json"></label>
+  <button id="saveFamily">رفع نسخة التقدّم</button><output id="familyMessage" role="status"></output></section>
+  <div id="projects"></div></div></main>
   ${configured?`<script nonce="${nonce}">
   (${workspaceClient.toString()})(${JSON.stringify(clientId)})
   </script><script nonce="${nonce}" src="https://accounts.google.com/gsi/client" defer></script>`:''}</html>`,
