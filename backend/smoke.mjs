@@ -19,6 +19,28 @@ const call=async(path,method='GET',body,extra={})=>{
 }
 try{
  if(free){
+  const origin='https://demo.invalid'
+  const {createHash,randomBytes}=await import('node:crypto')
+  const deviceKey=randomBytes(32).toString('hex')
+  const digest=createHash('sha256').update(deviceKey).digest('hex')
+  const auth={origin,Authorization:'Bobo '+deviceKey}
+  const link='bobo-device/progress'
+  const check=()=>mf.dispatchFetch(origin+'/api/v1/'+link,{headers:auth})
+  assert.equal((await check()).status,401)
+  await call('bobo-device/approve','POST',undefined,{origin,'x-bobo-device':digest,'x-bobo-confirm':digest.slice(-8)})
+  assert.equal((await check()).status,404)
+  const raw=JSON.stringify({format:'bobo-family-35',progress:{tidy:1},family35:{words:[],badges:[]},stars:[],fav:[],recent:[]})
+  const opts={...auth,'content-type':'application/json','content-length':String(Buffer.byteLength(raw))}
+  const saved=await call(link,'PUT',raw,{...opts,'if-none-match':'*'})
+  const read=await check()
+  assert.equal(read.status,200);assert.equal(await read.text(),raw)
+  assert.equal(read.headers.get('etag'),saved.headers.get('etag'))
+  const update=()=>mf.dispatchFetch(origin+'/api/v1/'+link,{method:'PUT',body:raw,headers:{...opts,'if-match':read.headers.get('etag')}})
+  assert.deepEqual((await Promise.all([update(),update()])).map(r=>r.status).sort(),[200,412])
+  await call('bobo-device/revoke','POST',undefined,{origin})
+  assert.equal((await check()).status,401)
+  console.log('BROWSER58 device approval, SQLite roundtrip, conflict and revoke passed')
+
   assert.equal((await(await call('identify')).json()).subject,'local-user')
   assert.equal((await mf.dispatchFetch('https://demo.invalid/api/v1/identify')).status,401)
   assert.equal((await mf.dispatchFetch('https://demo.invalid/api/v1/sync')).status,401)
