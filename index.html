@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egy Cloud — Amir Ali</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="egycloud-design" content="2026.12.31-v17-ui9">
+<meta name="egycloud-design" content="2026.12.31-v18-ui9">
 <meta name="description" content="Egy Cloud unified platform by Amir Ali: all programs, sites, direct downloads, repositories and release history in one place.">
 <meta name="author" content="Amir Ali">
-<link rel="icon" href="assets/logo.svg?v=20261231v17">
+<link rel="icon" href="assets/logo.svg?v=20261231v18">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
-/* Egy Cloud v17 — UI libraries polish (vanilla) on v16; silent wake for Kemet Economy + badge translations; legendary pharaonic background scene (assets/pharaonic-bg.svg, original): magical blue / magical white / pharaonic yellow. Original motifs only. No sticky, no fixed bars. */
+/* Egy Cloud v18 — all 9 UI libraries, comprehensive polish (vanilla) on v16; silent wake for Kemet Economy + badge translations; legendary pharaonic background scene (assets/pharaonic-bg.svg, original): magical blue / magical white / pharaonic yellow. Original motifs only. No sticky, no fixed bars. */
 :root{
   --bg:#031633; --bg2:#06306e; --ink:#ffffff; --muted:#c9dcff;
   --panel:linear-gradient(160deg,rgba(255,255,255,.14),rgba(37,99,235,.16) 55%,rgba(255,210,31,.10));
@@ -38,7 +38,7 @@ body.light{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);line-height:1.75;min-height:100vh;background:var(--bg);transition:color .3s}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261231v17") center top/cover no-repeat;transform:translateZ(0)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261231v18") center top/cover no-repeat;transform:translateZ(0)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,22,51,.34),rgba(3,22,51,.62) 42%,rgba(3,22,51,.86) 100%)}
 body.light::after{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(219,234,254,.68) 45%,rgba(255,255,255,.9) 100%)}
 @media(max-width:760px){body::before{background-position:center top}}
@@ -250,9 +250,76 @@ dialog::backdrop{animation:egyFade var(--dur-fast) var(--ease-out)}
   .hero{backdrop-filter:none;-webkit-backdrop-filter:none}
   .card::after{display:none}
 }
+
+/* ===== v18-ui9 — contribution from each of the 9 libraries (original vanilla) ===== */
+:root{--ease-in-out:cubic-bezier(.65,0,.35,1);--ease-soft:cubic-bezier(.25,.8,.35,1)}
+/* 1 Affect UI: adaptive greeting pill in the hero (time-aware, gentle pulse) */
+.greet{display:inline-flex;align-items:center;gap:8px;margin-inline-start:8px;font-weight:800;font-size:13.5px;
+  color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 14px;background:var(--chip)}
+.greet .dot{width:8px;height:8px;border-radius:99px;background:var(--gold);box-shadow:0 0 0 0 rgba(255,210,31,.55);animation:egyPulse 2.6s var(--ease-in-out) infinite}
+@keyframes egyPulse{70%{box-shadow:0 0 0 8px rgba(255,210,31,0)}100%{box-shadow:0 0 0 0 rgba(255,210,31,0)}}
+/* 3 Magic UI: program-names marquee + border beam on the hero frame */
+.marquee{overflow:hidden;margin:18px 0 2px;border:1px solid var(--line);border-radius:999px;background:var(--chip);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:34px;width:max-content;padding:8px 17px;animation:egyMarquee 36s linear infinite;font-weight:800;font-size:14px;color:var(--muted);white-space:nowrap}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track b{color:var(--gold-ink)}
+@keyframes egyMarquee{to{transform:translateX(-50%)}}
+[dir="rtl"] .marquee-track{animation-direction:reverse}
+.hero-art .frame{position:relative}
+.hero-art .frame::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--beam,0deg),transparent 0 78%,var(--gold) 88%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:egyBeam 5s linear infinite}
+@property --beam{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes egyBeam{to{--beam:360deg}}
+/* 4 Liquid Glass, budgeted: sheen + inner light on cards/dialog/stats, blur stays hero-only */
+.card{background-image:linear-gradient(165deg,var(--sheen),transparent 42%),var(--panel)}
+.stat,.chip,.greet{box-shadow:inset 0 1px 0 var(--sheen)}
+dialog{background-image:linear-gradient(165deg,var(--sheen),transparent 40%)}
+@supports(backdrop-filter:blur(1px)){dialog::backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}}
+/* 5 dnd kit principles: drag handle on program cards only (scroll stays free) */
+.drag-handle{width:38px;height:38px;border-radius:999px;border:1px dashed var(--line);background:transparent;
+  color:var(--muted);font-size:16px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;display:grid;place-items:center;flex:0 0 auto}
+.drag-handle:hover{border-color:var(--line-gold);color:var(--gold-ink)}
+.drag-handle:active{cursor:grabbing}
+.card.dragging{opacity:.55;transform:scale(.985);border-color:var(--line-gold);z-index:2}
+.card.drop-target{box-shadow:var(--shadow),0 0 0 2px var(--gold)}
+/* 7 Motion: reveal delay cleared after entrance (v17 hover-lag fix lives in JS) */
+/* 8 React Bits inspiration: shiny animated gradient on the hero title accent */
+h1 em{background:linear-gradient(110deg,#ffb800 20%,#fff3a6 38%,#ffd21f 52%,#ffb800 72%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:egyShine 4.5s var(--ease-in-out) infinite}
+@keyframes egyShine{0%{background-position:110% 0}55%,100%{background-position:-110% 0}}
+.sec-head h2{background:linear-gradient(110deg,var(--ink) 55%,var(--gold-ink) 78%,var(--ink) 95%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light .sec-head h2{background:linear-gradient(110deg,var(--ink) 55%,#b87900 78%,var(--ink) 95%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 9 Animate UI inspiration: animated accordion + dialog tabs */
+details summary{list-style:none;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"▾";margin-inline-start:auto;transition:transform var(--dur) var(--ease-spring)}
+details[open] summary::after{transform:rotate(180deg)}
+.acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur) var(--ease-in-out)}
+details[open] .acc{grid-template-rows:1fr}
+.acc>div{overflow:hidden;min-height:0}
+.dlg-tabs{display:flex;gap:6px;margin:14px 0 4px;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--chip);width:max-content;max-width:100%}
+.dlg-tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:14px;
+  padding:6px 16px;border-radius:999px;cursor:pointer;transition:background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+.dlg-tabs button[aria-selected="true"]{background:var(--gold-grad);color:#06224d}
+.dlg-panel{animation:egyFade var(--dur) var(--ease-out)}
+.dlg-panel[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.greet .dot,h1 em,.hero-art .frame::after{animation:none}
+  .acc{transition:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .card,dialog{background-image:none}
+  dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
 </style>
 </head>
-<body data-design="2026.12.31-v17-ui9">
+<body data-design="2026.12.31-v18-ui9">
 <a class="skip" href="#programs" data-i="skip">تخطي إلى البرامج</a>
 <header>
   <div class="wrap">
@@ -281,7 +348,7 @@ dialog::backdrop{animation:egyFade var(--dur-fast) var(--ease-out)}
   <div class="hero reveal" data-reveal-key="hero">
     <div class="hero-in">
       <div>
-        <span class="eyebrow" data-i="eyebrow">منصة برامج Egy Cloud الموحدة</span>
+        <span class="eyebrow" data-i="eyebrow">منصة برامج Egy Cloud الموحدة</span><span class="greet" id="greet" role="status"></span>
         <h1 data-i="h1">كل برامجنا، <em>في مكان واحد</em></h1>
         <p data-i="heroP">افتح أي برنامج من موقعه الخاص، ونزّل دايماً أحدث إصدار من هنا مباشرة، وشوف معلوماته ومستودعه وسجل إصداراته.</p>
         <div class="owner">
@@ -310,6 +377,7 @@ dialog::backdrop{animation:egyFade var(--dur-fast) var(--ease-out)}
     </div>
     <div class="stats" id="stats"></div>
   </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
   <div class="toolbar" role="search">
     <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" aria-label="search"></label>
     <div class="chips">
@@ -318,6 +386,7 @@ dialog::backdrop{animation:egyFade var(--dur-fast) var(--ease-out)}
       <button class="chip" data-filter="apk" aria-pressed="false" data-i="fApk">له تحميل</button>
       <button class="chip" data-filter="fav" aria-pressed="false" data-i="fFav">المفضلة ★</button>
       <button class="chip" data-filter="soon" aria-pressed="false" data-i="fSoon">قريباً</button>
+      <button class="chip" id="orderReset" data-i="orderReset">↺ الترتيب الأصلي</button>
       <button class="chip" id="viewBtn" aria-label="view" aria-pressed="false">☰</button>
     </div>
   </div>
@@ -363,7 +432,7 @@ dialog::backdrop{animation:egyFade var(--dur-fast) var(--ease-out)}
       <a href="#programs" data-i="navPrograms">البرامج</a><a href="#repos" data-i="navRepos">المستودعات</a>
       <a href="#admin" data-i="navAdmin">لوحة المالك</a><a href="#about" data-i="navAbout">عن المنصة</a>
     </nav>
-    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">خلفية فرعونية خرافية v17 — حركة مصقولة وعدّادات متحركة — 2026-12-31</span></div>
+    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">خلفية فرعونية خرافية v18 — المكتبات التسع كلها: تحية تكيفية وسحب كروت وحركة مصقولة — 2026-12-31</span></div>
   </div>
 </footer>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in">
@@ -427,10 +496,10 @@ reposH:'المستودعات',reposSub:'المستودع المركزي الرس
 adminH:'لوحة تحكم المالك',adminSub:'إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.',
 aName:'اسم المشروع',aDesc:'الوصف',aVis:'الظهور',aPublic:'عام',aPrivate:'خاص (محلي فقط)',aAdd:'إضافة مشروع محلي',aExport:'تصدير نسخة احتياطية JSON',aImport:'استيراد JSON',aReset:'مسح البيانات المحلية',
 aboutH:'عن Egy Cloud',aboutP:'منصة صاحبها ومؤسسها',aboutP2:'، وكل البرامج المعروضة هنا برامجه. هوية فرعونية: أزرق ساحر وأبيض وأصفر فرعوني، هرم وشمس ونيل وزخارف مستوحاة من الهيروغليفية.',
-footVer:'خلفية فرعونية خرافية v17 — حركة مصقولة وعدّادات متحركة — 2026-12-31',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
+footVer:'خلفية فرعونية خرافية v18 — المكتبات التسع كلها: تحية تكيفية وسحب كروت وحركة مصقولة — 2026-12-31',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
 siteBtn:'🌐 موقع البرنامج ↗',noSite:'🌐 الموقع: قريباً',download:'⬇ تحميل APK مباشر',noApk:'⬇ التحميل: لا يوجد بعد',details:'ℹ التفاصيل',github:'GitHub ↗',noGithub:'GitHub: قريباً',
 history:'سجل الإصدارات',owner:'المالك',repo:'المستودع',updated:'آخر تحديث',version:'الإصدار',forWho:'لمن؟',progress:'الإنجاز',tasks:'مهمة',
-stats:['برامج','مواقع حية','تحميل مباشر','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة',aLocal:'مشاريعي المحلية — اسحب ⠿ أو استخدم الأسهم للترتيب',aEmpty:'لا مشاريع محلية بعد.',aUp:'نقل لأعلى',aDown:'نقل لأسفل'},
+stats:['برامج','مواقع حية','تحميل مباشر','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة',greet:['صباح الخير ☀️','نهارك سعيد 🌤️','مساء الخير 🌙','ليلة هادية ✨'],orderReset:'↺ الترتيب الأصلي',dragCard:'اسحب لترتيب الكارت — أو استخدم الأسهم',tabInfo:'المعلومات',tabHistory:'سجل الإصدارات',aLocal:'مشاريعي المحلية — اسحب ⠿ أو استخدم الأسهم للترتيب',aEmpty:'لا مشاريع محلية بعد.',aUp:'نقل لأعلى',aDown:'نقل لأسفل'},
 en:{dir:'ltr',skip:'Skip to programs',tagline:'Unified programs platform',navPrograms:'Programs',navRepos:'Repositories',navAdmin:'Owner panel',navAbout:'About',
 eyebrow:'Egy Cloud unified platform',h1:'All our programs, <em>in one place</em>',heroP:'Open any program on its own site, always download the latest release directly here, and see its info, repository and release history.',
 ownerLabel:'Owner, founder, and owner of all programs',ctaPrograms:'Explore programs ↓',q:'Search programs…',fAll:'All',fLive:'Live now',fApk:'Has download',fFav:'Favourites ★',fSoon:'Soon',
@@ -439,10 +508,10 @@ reposH:'Repositories',reposSub:'Official central repository Svuru/egycloud-platf
 adminH:'Owner control panel',adminSub:'Local management on this device only — no server, no secrets in the public page. Publishing goes through GitHub with owner approval; server file/task centres are pending.',
 aName:'Project name',aDesc:'Description',aVis:'Visibility',aPublic:'Public',aPrivate:'Private (local only)',aAdd:'Add local project',aExport:'Export JSON backup',aImport:'Import JSON',aReset:'Clear local data',
 aboutH:'About Egy Cloud',aboutP:'a platform owned and founded by',aboutP2:', and every program shown here is his. Pharaonic identity: magical blue, white and pharaonic yellow — pyramid, sun, Nile and hieroglyph-inspired motifs.',
-footVer:'Legendary pharaonic background v17 — polished motion and animated counters — 2026-12-31',empty:'No program matches your search.',live:'Live now',soon:'Soon',
+footVer:'Legendary pharaonic background v18 — all nine libraries: adaptive greeting, card drag, polished motion — 2026-12-31',empty:'No program matches your search.',live:'Live now',soon:'Soon',
 siteBtn:'🌐 Program site ↗',noSite:'🌐 Site: coming soon',download:'⬇ Download APK directly',noApk:'⬇ Download: not yet',details:'ℹ Details',github:'GitHub ↗',noGithub:'GitHub: soon',
 history:'Release history',owner:'Owner',repo:'Repository',updated:'Last update',version:'Version',forWho:'For whom?',progress:'Progress',tasks:'tasks',
-stats:['Programs','Live sites','Direct downloads','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite',aLocal:'My local projects — drag ⠿ or use the arrows to reorder',aEmpty:'No local projects yet.',aUp:'Move up',aDown:'Move down'},
+stats:['Programs','Live sites','Direct downloads','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite',greet:['Good morning ☀️','Good afternoon 🌤️','Good evening 🌙','Quiet night ✨'],orderReset:'↺ Original order',dragCard:'Drag to reorder card — or use arrow keys',tabInfo:'Info',tabHistory:'Release history',aLocal:'My local projects — drag ⠿ or use the arrows to reorder',aEmpty:'No local projects yet.',aUp:'Move up',aDown:'Move down'},
 sv:{dir:'ltr',skip:'Hoppa till program',tagline:'Enhetlig programplattform',navPrograms:'Program',navRepos:'Repon',navAdmin:'Ägarpanel',navAbout:'Om',
 eyebrow:'Egy Clouds enhetliga plattform',h1:'Alla våra program, <em>på ett ställe</em>',heroP:'Öppna varje program på dess egen webbplats, ladda alltid ner senaste versionen direkt här och se info, repo och versionshistorik.',
 ownerLabel:'Ägare, grundare och ägare till alla program',ctaPrograms:'Utforska program ↓',q:'Sök program…',fAll:'Alla',fLive:'Live nu',fApk:'Har nedladdning',fFav:'Favoriter ★',fSoon:'Snart',
@@ -451,30 +520,34 @@ reposH:'Repon',reposSub:'Officiellt centralt repo Svuru/egycloud-platform — va
 adminH:'Ägarens kontrollpanel',adminSub:'Lokal hantering på den här enheten endast — ingen server, inga hemligheter. Publicering sker via GitHub med ägarens godkännande; servercentra väntar.',
 aName:'Projektnamn',aDesc:'Beskrivning',aVis:'Synlighet',aPublic:'Offentligt',aPrivate:'Privat (endast lokalt)',aAdd:'Lägg till lokalt projekt',aExport:'Exportera JSON-kopia',aImport:'Importera JSON',aReset:'Rensa lokal data',
 aboutH:'Om Egy Cloud',aboutP:'en plattform som ägs och grundats av',aboutP2:', och alla program här är hans. Faraonisk identitet: magiskt blått, vitt och faraoniskt gult — pyramid, sol, Nilen och hieroglyfinspirerade motiv.',
-footVer:'Legendarisk faraonisk bakgrund v17 — polerad rörelse och animerade räknare — 2026-12-31',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
+footVer:'Legendarisk faraonisk bakgrund v18 — alla nio biblioteken: adaptiv hälsning, kortdrag, polerad rörelse — 2026-12-31',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
 siteBtn:'🌐 Programwebbplats ↗',noSite:'🌐 Webbplats: snart',download:'⬇ Ladda ner APK direkt',noApk:'⬇ Nedladdning: inte ännu',details:'ℹ Detaljer',github:'GitHub ↗',noGithub:'GitHub: snart',
 history:'Versionshistorik',owner:'Ägare',repo:'Repo',updated:'Senast uppdaterad',version:'Version',forWho:'För vem?',progress:'Progress',tasks:'uppgifter',
-stats:['Program','Live-webbplatser','Direkta nedladdningar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit',aLocal:'Mina lokala projekt — dra ⠿ eller använd pilarna för att sortera',aEmpty:'Inga lokala projekt ännu.',aUp:'Flytta upp',aDown:'Flytta ner'}
+stats:['Program','Live-webbplatser','Direkta nedladdningar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit',greet:['God morgon ☀️','God eftermiddag 🌤️','God kväll 🌙','Lugn natt ✨'],orderReset:'↺ Ursprunglig ordning',dragCard:'Dra för att sortera kortet — eller använd pilarna',tabInfo:'Info',tabHistory:'Versionshistorik',aLocal:'Mina lokala projekt — dra ⠿ eller använd pilarna för att sortera',aEmpty:'Inga lokala projekt ännu.',aUp:'Flytta upp',aDown:'Flytta ner'}
 };
 const $=id=>document.getElementById(id);
 let lang=['ar','en','sv'].includes(localStorage.egyLang)?localStorage.egyLang:'ar';
 let filter='all',listView=false;
 let favs=[];try{favs=JSON.parse(localStorage.egyFavs||'[]')}catch(e){}
 let local=[];try{local=JSON.parse(localStorage.egyLocalProjects||'[]')}catch(e){}
-if(!Array.isArray(favs))favs=[]; if(!Array.isArray(local))local=[];
+let order=[];try{order=JSON.parse(localStorage.egyOrder||'[]')}catch(e){}
+if(!Array.isArray(favs))favs=[]; if(!Array.isArray(local))local=[]; if(!Array.isArray(order))order=[];
 if(localStorage.egyTheme==='light')document.body.classList.add('light');
 const t=()=>I[lang];
 const loc=v=>typeof v==='object'&&v!==null?(v[lang]||v.ar||''):(v||'');
-const all=()=>[...BASE,...local.map(p=>({icon:'🧩',status:'soon',version:{ar:'مسودة محلية',en:'Local draft',sv:'Lokalt utkast'},updated:'',repoName:'—',feats:[],site:'',repo:'',apk:'',history:[{ar:'مسودة',en:'Draft',sv:'Utkast'}],tasks:[0,1],...p,
+const all=()=>{const list=[...BASE,...local.map(p=>({icon:'🧩',status:'soon',version:{ar:'مسودة محلية',en:'Local draft',sv:'Lokalt utkast'},updated:'',repoName:'—',feats:[],site:'',repo:'',apk:'',history:[{ar:'مسودة',en:'Draft',sv:'Utkast'}],tasks:[0,1],...p,
   name:typeof p.name==='object'?p.name:{ar:p.name||''},desc:typeof p.desc==='object'?p.desc:{ar:p.desc||''},audience:p.audience||''}))];
-function save(){try{localStorage.egyFavs=JSON.stringify(favs);localStorage.egyLocalProjects=JSON.stringify(local);localStorage.egyLang=lang}catch(e){}}
+  if(order.length){const pos=id=>{const i=order.indexOf(id);return i<0?999+i:i};
+    list.sort((a,b)=>pos(a.id)-pos(b.id)||list.indexOf(a)-list.indexOf(b));}
+  return list};
+function save(){try{localStorage.egyFavs=JSON.stringify(favs);localStorage.egyLocalProjects=JSON.stringify(local);localStorage.egyLang=lang;localStorage.egyOrder=JSON.stringify(order)}catch(e){}}
 /* ===== v17-ui9 motion helpers (original vanilla; see CSS block note) ===== */
 const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reducedMotion())document.documentElement.classList.add('motion-ok');
 /* NumberFlow-style count: rAF + shared ease-out curve, tabular digits, instant if reduced */
 const prevStatVals={};
 function animateCount(el,to){
-  const from=prevStatVals[el.dataset.go]??0; prevStatVals[el.dataset.go]=to;
+  const key=el.dataset.go||el.dataset.countKey||'';const from=prevStatVals[key]??0; prevStatVals[key]=to;
   if(reducedMotion()||from===to){el.textContent=to;return}
   const t0=performance.now(),dur=560;
   const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);
@@ -485,7 +558,7 @@ function animateCount(el,to){
 /* Reveal once per element; re-rendered cards already seen appear instantly */
 const seenReveal=new Set();
 const revealIO=('IntersectionObserver' in window&&!reducedMotion())?new IntersectionObserver(es=>{
-  es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target)}})
+  es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target);setTimeout(()=>en.target.style.transitionDelay='',650)}})
 },{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
 function observeReveals(scope){
   (scope||document).querySelectorAll('.reveal:not(.in)').forEach((el,i)=>{
@@ -510,6 +583,63 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reducedMotion()){
     });
   },{passive:true});
 }
+
+/* 1 Affect UI: greeting adapts to local time of day */
+function renderGreeting(){
+  const h=new Date().getHours(),i=h<5?3:h<12?0:h<18?1:h<23?2:3;
+  const g=$('greet'); if(g)g.innerHTML='<span class="dot" aria-hidden="true"></span>'+esc(t().greet[i]);
+}
+/* 3 Magic UI marquee: program names, duplicated once for a seamless loop */
+function renderMarquee(P){
+  const el=$('marqueeTrack'); if(!el)return;
+  const items=P.map(p=>`<span>${esc(p.icon||'🧩')} <b>${esc(loc(p.name))}</b> · ${esc(loc(p.version))}</span>`).join('');
+  el.innerHTML=items+items;
+}
+/* 5 dnd kit principles: reorder program cards by handle (pointer), keyboard arrows,
+   order persists locally and applies before search/filters, so both keep working. */
+function moveCard(id,dir){
+  const ids=all().map(p=>p.id),i=ids.indexOf(id),j=i+dir;
+  if(i<0||j<0||j>=ids.length)return;
+  [ids[i],ids[j]]=[ids[j],ids[i]];order=ids;save();render();
+  const h=document.querySelector(`[data-drag="${CSS.escape(id)}"]`);if(h)h.focus();
+}
+function bindCardDrag(){
+  document.querySelectorAll('[data-drag]').forEach(handle=>{
+    handle.onkeydown=e=>{
+      const rtl=document.documentElement.dir==='rtl';
+      if(e.key==='ArrowDown'||e.key===(rtl?'ArrowLeft':'ArrowRight')){e.preventDefault();moveCard(handle.dataset.drag,1)}
+      else if(e.key==='ArrowUp'||e.key===(rtl?'ArrowRight':'ArrowLeft')){e.preventDefault();moveCard(handle.dataset.drag,-1)}
+    };
+    handle.onpointerdown=e=>{
+      if(e.button!==undefined&&e.button!==0)return;
+      const card=handle.closest('.card');if(!card)return;
+      const id=handle.dataset.drag;let target=null,moved=false;
+      try{handle.setPointerCapture(e.pointerId)}catch(err){}
+      const onMove=ev=>{
+        moved=true;card.classList.add('dragging');
+        const under=document.elementFromPoint(ev.clientX,ev.clientY);
+        const over=under&&under.closest?under.closest('.card'):null;
+        document.querySelectorAll('.card.drop-target').forEach(c=>c.classList.remove('drop-target'));
+        target=(over&&over!==card)?over:null;
+        if(target)target.classList.add('drop-target');
+      };
+      const onUp=()=>{
+        handle.removeEventListener('pointermove',onMove);
+        handle.removeEventListener('pointerup',onUp);
+        handle.removeEventListener('pointercancel',onUp);
+        card.classList.remove('dragging');
+        document.querySelectorAll('.card.drop-target').forEach(c=>c.classList.remove('drop-target'));
+        if(moved&&target){
+          const ids=all().map(p=>p.id),from=ids.indexOf(id),to=ids.indexOf(target.dataset.cardId);
+          if(from>-1&&to>-1&&from!==to){ids.splice(from,1);ids.splice(to,0,id);order=ids;save();render()}
+        }
+      };
+      handle.addEventListener('pointermove',onMove);
+      handle.addEventListener('pointerup',onUp);
+      handle.addEventListener('pointercancel',onUp);
+    };
+  });
+}
 function actions(p){
   const site=safeUrl(p.site),apk=safeUrl(p.apk),repo=safeUrl(p.repo);
   return `<div class="actions">
@@ -522,8 +652,9 @@ function actions(p){
 function card(p){
   const pct=p.tasks?Math.round(p.tasks[0]/p.tasks[1]*100):null;
   const fav=favs.includes(p.id);
-  return `<article class="card reveal" data-reveal-key="card-${esc(p.id)}">
+  return `<article class="card reveal" data-reveal-key="card-${esc(p.id)}" data-card-id="${esc(p.id)}">
   <div class="card-top"><span class="tile" aria-hidden="true">${esc(p.icon||'🧩')}</span>
+    <button class="drag-handle" data-drag="${esc(p.id)}" aria-label="${t().dragCard}" title="${t().dragCard}">⠿</button>
     <div class="badges"><span class="badge ${p.status==='live'?'live':'soon'}">${p.status==='live'?t().live:t().soon}</span>
     <span class="badge">${esc(loc(p.version))}</span>
     <button class="star${fav?' on':''}" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${t().fav}">${fav?'★':'☆'}</button></div></div>
@@ -535,11 +666,11 @@ function card(p){
     <div><span>${t().owner}</span><b dir="ltr">Amir Ali</b></div>
     <div><span>${t().repo}</span><b dir="ltr">${esc(p.repoName||'—')}</b></div>
     <div><span>${t().updated}</span><b>${esc(loc(p.updated)||'—')}</b></div>
-    ${pct!==null?`<div><span>${t().progress}</span><b>${pct}% (${p.tasks[0]}/${p.tasks[1]} ${t().tasks})</b></div>`:''}
+    ${pct!==null?`<div><span>${t().progress}</span><b><span data-count="${pct}" data-count-key="pct-${esc(p.id)}" aria-hidden="true">0</span>% (${p.tasks[0]}/${p.tasks[1]} ${t().tasks})</b></div>`:''}
   </div>
   ${pct!==null?`<div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:''}
   <details><summary>${t().history} (${(p.history||[]).length})</summary>
-    <div class="versions">${(p.history||[]).map(v=>`<span class="${loc(v)===loc(p.version)?'now':''}">${esc(loc(v))}</span>`).join('')}</div></details>
+    <div class="acc"><div><div class="versions">${(p.history||[]).map(v=>`<span class="${loc(v)===loc(p.version)?'now':''}">${esc(loc(v))}</span>`).join('')}</div></div></div></details>
   ${actions(p)}
   </article>`;
 }
@@ -548,6 +679,7 @@ function render(){
   const vals=[['all',P.length],['live',P.filter(p=>safeUrl(p.site)).length],['apk',P.filter(p=>safeUrl(p.apk)).length],['soon',P.filter(p=>p.status==='soon').length]];
   $('stats').innerHTML=vals.map((v,i)=>`<button class="stat" data-go="${v[0]}" aria-label="${v[1]} ${t().stats[i]}"><b data-go="${v[0]}" aria-hidden="true">${prevStatVals[v[0]]??0}</b><span>${t().stats[i]}</span><small>${t().show}</small></button>`).join('');
   document.querySelectorAll('#stats b[data-go]').forEach((b,i)=>animateCount(b,vals[i][1]));
+  renderGreeting();renderMarquee(P);
   document.querySelectorAll('[data-go]').forEach(s=>{if(s.tagName==='BUTTON')s.onclick=()=>{filter=s.dataset.go;render();$('programs').scrollIntoView({behavior:reducedMotion()?'auto':'smooth'})}});
   const q=$('q').value.trim().toLowerCase();
   const list=P.filter(p=>{
@@ -562,11 +694,13 @@ function render(){
   document.querySelectorAll('.chip[data-filter]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.filter===filter)));
   document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const id=b.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();render()});
   document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>showDetail(b.dataset.detail));
+  document.querySelectorAll('#grid [data-count]').forEach(el=>animateCount(el,+el.dataset.count));
+  bindCardDrag();
   const rows=P.filter(p=>safeUrl(p.repo)).map(p=>`<div class="repo-row"><span class="tile" aria-hidden="true">${esc(p.icon||'🧩')}</span>
     <span><b>${esc(loc(p.name))}</b><br><span class="path">${esc(p.repoName)} · ${esc(loc(p.version))}</span></span>
     <a class="btn go" href="${esc(safeUrl(p.repo))}" target="_blank" rel="noopener">${t().open}</a></div>`).join('');
   $('repoList').innerHTML=rows+`<div class="repo-row"><span class="tile" aria-hidden="true">☁️</span>
-    <span><b>${t().central}</b><br><span class="path" dir="ltr">Svuru/egycloud-platform · v16</span></span>
+    <span><b>${t().central}</b><br><span class="path" dir="ltr">Svuru/egycloud-platform · v18</span></span>
     <a class="btn go" href="https://github.com/Svuru/egycloud-platform" target="_blank" rel="noopener">${t().open}</a></div>`;
   renderLocalList();
   observeReveals(document);
@@ -605,18 +739,26 @@ function showDetail(id){
   $('dlgIcon').textContent=p.icon||'🧩';
   $('dlgTitle').textContent=loc(p.name);
   const pct=p.tasks?Math.round(p.tasks[0]/p.tasks[1]*100):null;
-  $('dlgBody').innerHTML=`<p>${esc(loc(p.desc))}</p>
+  $('dlgBody').innerHTML=`<div class="dlg-tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="info">${t().tabInfo}</button>
+    <button role="tab" aria-selected="false" data-tab="hist">${t().tabHistory} (${(p.history||[]).length})</button></div>
+  <div class="dlg-panel" data-panel="info"><p>${esc(loc(p.desc))}</p>
   <div class="meta">
     ${loc(p.audience)?`<div><span>${t().forWho}</span><b>${esc(loc(p.audience))}</b></div>`:''}
     <div><span>${t().owner}</span><b dir="ltr">Amir Ali</b></div>
     <div><span>${t().version}</span><b>${esc(loc(p.version))}</b></div>
     <div><span>${t().repo}</span><b dir="ltr">${esc(p.repoName||'—')}</b></div>
     <div><span>${t().updated}</span><b>${esc(loc(p.updated)||'—')}</b></div>
-    ${pct!==null?`<div><span>${t().progress}</span><b>${pct}%</b></div>`:''}
-  </div>
-  <details open><summary>${t().history} (${(p.history||[]).length})</summary>
-  <div class="versions">${(p.history||[]).map(v=>`<span class="${loc(v)===loc(p.version)?'now':''}">${esc(loc(v))}</span>`).join('')}</div></details>
+    ${pct!==null?`<div><span>${t().progress}</span><b><span data-count="${pct}" data-count-key="dlg-${esc(p.id)}" aria-hidden="true">0</span>%</b></div>`:''}
+  </div></div>
+  <div class="dlg-panel" data-panel="hist" hidden>
+  <div class="versions">${(p.history||[]).map(v=>`<span class="${loc(v)===loc(p.version)?'now':''}">${esc(loc(v))}</span>`).join('')}</div></div>
   ${actions(p)}`;
+  document.querySelectorAll('#dlgBody [data-tab]').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#dlgBody [data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+    document.querySelectorAll('#dlgBody [data-panel]').forEach(x=>x.hidden=x.dataset.panel!==b.dataset.tab);
+  });
+  document.querySelectorAll('#dlgBody [data-count]').forEach(el=>animateCount(el,+el.dataset.count));
   document.querySelectorAll('#dlgBody [data-detail]').forEach(b=>b.remove());
   if(!$('dlg').open)$('dlg').showModal();
   try{history.replaceState(null,'','#/app/'+id)}catch(e){}
@@ -635,6 +777,7 @@ function updateOffline(){
 }
 $('q').addEventListener('input',render);
 document.querySelectorAll('.chip[data-filter]').forEach(c=>c.onclick=()=>{filter=c.dataset.filter;render()});
+$('orderReset').onclick=()=>{order=[];save();render()};
 $('viewBtn').onclick=()=>{listView=!listView;$('viewBtn').setAttribute('aria-pressed',String(listView));$('viewBtn').textContent=listView?'▦':'☰';render()};
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;save();applyLang()});
 const themeBtn=$('themeBtn');
@@ -651,7 +794,7 @@ $('aAdd').onclick=()=>{
   save();render();$('aMsg').textContent='✓ '+name;$('aName').value='';$('aDesc').value='';
 };
 $('aExport').onclick=()=>{
-  const blob=new Blob([JSON.stringify({owner:'Amir Ali',exported:new Date().toISOString(),favs,local},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({owner:'Amir Ali',exported:new Date().toISOString(),favs,local,order},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='egycloud-backup.json';a.click();URL.revokeObjectURL(a.href);
 };
 $('aImport').onchange=e=>{
@@ -659,10 +802,11 @@ $('aImport').onchange=e=>{
   f.text().then(txt=>{try{const d=JSON.parse(txt);
     if(Array.isArray(d.local))local=d.local.filter(p=>p&&typeof p==='object').map(p=>({id:String(p.id||'local-'+Math.random().toString(36).slice(2)),name:String(p.name||''),desc:String(p.desc||''),vis:p.vis==='private'?'private':'public'}));
     if(Array.isArray(d.favs))favs=d.favs.map(String);
+    if(Array.isArray(d.order))order=d.order.map(String);
     save();render();$('aMsg').textContent='✓';
   }catch(err){$('aMsg').textContent='✕ JSON'}});
 };
-$('aReset').onclick=()=>{local=[];favs=[];save();render();$('aMsg').textContent='✓'};
+$('aReset').onclick=()=>{local=[];favs=[];order=[];save();render();$('aMsg').textContent='✓'};
 applyLang();
 /* v16 silent wake: Kemet Economy demo sleeps on its free host (first open >25s).
    One quiet background request per session wakes it while the visitor browses,
