@@ -1,0 +1,15 @@
+{
+  "name": "egycloud-api-free",
+  "main": "free.mjs",
+  "compatibility_date": "2026-05-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "QUOTA_BYTES": "268435456",
+    "FRONTEND_ORIGIN": "https://svuru.github.io"
+  },
+  "durable_objects": {
+    "bindings": [{"name": "WORKSPACE", "class_name": "Workspace"}]
+  },
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["Workspace"]}]
+}
