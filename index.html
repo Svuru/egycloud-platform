@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egy Cloud — Amir Ali</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="egycloud-design" content="2026.12.31-v21-dragon-harmony">
+<meta name="egycloud-design" content="2026.12.31-v22-black-gold-pharaonic">
 <meta name="description" content="Egy Cloud unified platform by Amir Ali: all programs, sites, direct downloads, repositories and release history in one place.">
 <meta name="author" content="Amir Ali">
-<link rel="icon" href="assets/logo.svg?v=20261231v21">
+<link rel="icon" href="assets/logo.svg?v=20261231v22">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
 /* Egy Cloud v20 — white-dragon fantasy over v18; all 9 UI libraries, comprehensive polish (vanilla) on v16; silent wake for Kemet Economy + badge translations; legendary pharaonic background scene (assets/pharaonic-bg.svg, original): magical blue / magical white / pharaonic yellow. Original motifs only. No sticky, no fixed bars. */
@@ -38,7 +38,7 @@ body.light{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);line-height:1.75;min-height:100vh;background:var(--bg);transition:color .3s}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261231v21") center top/cover no-repeat;transform:translateZ(0)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261231v22") center top/cover no-repeat;transform:translateZ(0)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,22,51,.34),rgba(3,22,51,.62) 42%,rgba(3,22,51,.86) 100%)}
 body.light::after{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(219,234,254,.68) 45%,rgba(255,255,255,.9) 100%)}
 @media(max-width:760px){body::before{background-position:center top}}
@@ -631,15 +631,115 @@ dialog::backdrop{background:radial-gradient(circle at 50% 38%,rgba(168,216,248,.
 .marquee{border-color:var(--line-gold);box-shadow:inset 0 1px 0 rgba(244,250,255,.18),0 0 22px rgba(168,216,248,.16)}
 .brand .mark{background:radial-gradient(circle at 50% 32%,#ffffff,#a8d8f8 55%,#1463b8 88%)}
 @media(prefers-reduced-transparency:reduce){.card,#repos .panel,#admin .panel,.about-card,.toolbar,.hero{background:var(--panel-solid)}}
+
+/* ===== v22 — deep black + gold pharaonic fantasy background (Míró 2026-12-31) =====
+   "الخلفيه تكون باللون الاسود الغامق مع اللون الذهبي، وبالداخل علامات فرعونيه فانتازيا ساحره"
+   Background: warm deep black + gold, magical pharaonic signs woven inside
+   (original assets/pharaonic-black-gold-bg.svg: hieroglyph-inspired ankh,
+   Eye of Horus, sun discs, feathers, scarabs, Nile waves, winged sun,
+   pyramid silhouettes with gold edges, gold stars). White dragon stays the
+   star — white/ice-blue/gold pops on black-gold; ice blue only as sparing
+   magical glow. v21 UI shape + unity kept: soft cloud/scale curves, capsule
+   buttons/badges, one system everywhere, gold borders on black glass. */
+:root{
+  --bg:#050505;--bg2:#14100a;--ink:#fff8e7;--muted:#e8d9b8;
+  --panel:linear-gradient(160deg,rgba(255,243,196,.09),rgba(20,16,10,.72) 55%,rgba(242,193,78,.10));
+  --panel-solid:#100d08;--line:rgba(242,193,78,.30);--line-gold:rgba(242,193,78,.68);
+  --gold:#f2c14e;--gold-ink:#ffd98a;
+  --gold-grad:linear-gradient(135deg,#fff0c2,#f2c14e 45%,#e8a33d 80%,#ffe3a1);
+  --silver-grad:linear-gradient(135deg,#ffffff,#eaf6ff 48%,#a8d8f8 88%,#ffffff);
+  --black-grad:linear-gradient(160deg,#241b0e,#100d08 52%,#050505 82%,#3a2c12);
+  --chip:rgba(242,193,78,.09);--input:rgba(5,5,5,.72);
+  --shadow:0 18px 44px rgba(0,0,0,.72);
+  --frieze:repeating-linear-gradient(90deg,#f2c14e 0 14px,#fff8e7 14px 20px,#050505 20px 34px,#e8a33d 34px 40px);
+  --magic:#a8d8f8;--magic-glow:rgba(168,216,248,.42);--heart:#e8a33d;
+  --aurora1:rgba(242,193,78,.16);--aurora2:rgba(232,163,61,.12);--rune:rgba(242,193,78,.8);
+  --spot:rgba(242,193,78,.16);--sheen:rgba(255,240,194,.12);
+}
+body.light{
+  --bg:#fff8e7;--bg2:#f7ead0;--ink:#2a1e08;--muted:#6b5426;
+  --panel:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,248,231,.92) 55%,rgba(255,240,194,.78));
+  --panel-solid:#fffdf6;--line:rgba(122,90,0,.26);--line-gold:rgba(168,115,15,.62);
+  --gold:#a8730f;--gold-ink:#8a5c08;
+  --black-grad:linear-gradient(160deg,#fff3d6,#f2c14e 55%,#fff8e7);
+  --chip:rgba(168,115,15,.08);--input:rgba(255,255,255,.95);
+  --shadow:0 14px 34px rgba(90,64,8,.20);
+  --magic:#1463b8;--magic-glow:rgba(90,169,230,.34);
+  --aurora1:rgba(242,193,78,.24);--aurora2:rgba(232,163,61,.18);
+  --spot:rgba(232,163,61,.18);--sheen:rgba(255,255,255,.55);
+}
+/* the black-gold pharaonic signs background itself */
+body::before{background:url("assets/pharaonic-black-gold-bg.svg?v=20261231v22") center top/cover no-repeat}
+body.light::before{opacity:.16}
+body::after{background:
+  radial-gradient(2px 2px at 12% 18%,rgba(255,240,194,.95),transparent 60%),
+  radial-gradient(1.6px 1.6px at 28% 8%,rgba(242,193,78,.95),transparent 60%),
+  radial-gradient(2.2px 2.2px at 46% 22%,rgba(255,248,231,.9),transparent 60%),
+  radial-gradient(1.6px 1.6px at 63% 12%,rgba(168,216,248,.85),transparent 60%),
+  radial-gradient(2px 2px at 78% 26%,rgba(255,240,194,.9),transparent 60%),
+  radial-gradient(1.6px 1.6px at 90% 10%,rgba(242,193,78,.9),transparent 60%),
+  radial-gradient(1.4px 1.4px at 6% 42%,rgba(242,193,78,.75),transparent 60%),
+  radial-gradient(1.8px 1.8px at 94% 48%,rgba(255,248,231,.8),transparent 60%),
+  radial-gradient(680px 360px at 50% -90px,rgba(242,193,78,.22),transparent 70%),
+  radial-gradient(520px 280px at 8% 108%,rgba(232,163,61,.14),transparent 70%),
+  linear-gradient(180deg,rgba(5,5,5,.30),rgba(5,5,5,.58) 42%,rgba(5,5,5,.90) 100%)}
+body.light::after{background:
+  radial-gradient(680px 360px at 50% -90px,rgba(242,193,78,.30),transparent 70%),
+  linear-gradient(180deg,rgba(255,248,231,.72),rgba(247,234,208,.82) 45%,rgba(255,248,231,.96) 100%)}
+/* black glass + gold everywhere, one unity system */
+header{background:linear-gradient(180deg,rgba(242,193,78,.08),transparent)}
+body.light header{background:linear-gradient(180deg,rgba(255,255,255,.7),transparent)}
+.hero{background:radial-gradient(460px 240px at 88% 0%,rgba(242,193,78,.26),transparent 70%),
+  radial-gradient(380px 210px at 6% 100%,rgba(168,216,248,.16),transparent 70%),
+  linear-gradient(160deg,rgba(255,243,196,.10),rgba(16,13,8,.78) 55%,rgba(242,193,78,.12));
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,240,194,.22),0 0 46px rgba(242,193,78,.30)}
+body.light .hero{background:radial-gradient(460px 240px at 88% 0%,rgba(242,193,78,.34),transparent 70%),
+  linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,248,231,.92) 55%,rgba(255,240,194,.8))}
+.hero-art .frame{background:radial-gradient(circle at 50% 28%,#fff8e7,rgba(242,193,78,.55) 48%,rgba(20,16,10,.92) 88%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),var(--shadow),0 0 40px rgba(242,193,78,.42)}
+body.light .hero-art .frame{background:radial-gradient(circle at 50% 28%,#ffffff,rgba(255,240,194,.95) 52%,rgba(242,193,78,.55) 88%)}
+.card{background:radial-gradient(320px 180px at 50% -40px,rgba(242,193,78,.24),transparent 70%),
+  linear-gradient(165deg,var(--sheen),transparent 42%),var(--panel);
+  box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,240,194,.08),0 0 24px rgba(242,193,78,.16)}
+body.light .card{background:radial-gradient(320px 180px at 50% -40px,rgba(242,193,78,.30),transparent 70%),var(--panel)}
+.tile{background:radial-gradient(circle at 35% 28%,#fff8e7,#f2c14e 52%,#7a5a00 92%);
+  box-shadow:inset 0 2px 6px rgba(255,255,255,.65),0 0 20px rgba(242,193,78,.55)}
+body.light .tile{background:radial-gradient(circle at 35% 28%,#ffffff,#ffe3a1 52%,#e8a33d 95%)}
+.brand .mark{background:radial-gradient(circle at 50% 32%,#fff8e7,#f2c14e 58%,#241b0e 92%)}
+.toolbar{background:linear-gradient(160deg,rgba(255,243,196,.10),rgba(16,13,8,.80) 60%,rgba(242,193,78,.12));
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,240,194,.2),0 0 28px rgba(242,193,78,.20)}
+body.light .toolbar{background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,248,231,.94) 60%,rgba(255,240,194,.82))}
+#repos .panel{background:radial-gradient(520px 220px at 50% -60px,rgba(242,193,78,.30),transparent 70%),var(--panel);
+  box-shadow:var(--shadow),0 0 30px rgba(232,163,61,.24)}
+#admin .panel{background:radial-gradient(560px 260px at 50% -80px,rgba(242,193,78,.28),transparent 70%),
+  radial-gradient(420px 200px at 90% 110%,rgba(168,216,248,.14),transparent 70%),var(--panel);
+  box-shadow:var(--shadow),0 0 30px rgba(242,193,78,.22)}
+.about-card{background:radial-gradient(480px 220px at 85% 0%,rgba(242,193,78,.30),transparent 70%),
+  radial-gradient(420px 200px at 5% 100%,rgba(168,216,248,.14),transparent 70%),var(--panel);
+  box-shadow:var(--shadow),0 0 34px rgba(242,193,78,.30)}
+.stat{background:radial-gradient(circle at 50% 0%,rgba(242,193,78,.28),transparent 70%),var(--chip)}
+.feats li{background:rgba(242,193,78,.12)}
+.progress i{background:linear-gradient(90deg,#e8a33d,#f2c14e,#ffe3a1);box-shadow:0 0 14px rgba(232,163,61,.65)}
+.badge.soon{background:rgba(168,216,248,.14);color:#dcefff;border-color:rgba(168,216,248,.55)}
+body.light .badge.soon{color:#0d4a8f;background:rgba(168,216,248,.32)}
+.btn.silver{color:#241b0e}
+dialog::backdrop{background:radial-gradient(circle at 50% 38%,rgba(242,193,78,.28),rgba(5,5,5,.90) 68%)}
+.dragon-hero img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(242,193,78,.55)) drop-shadow(0 0 20px var(--magic-glow))}
+.dragon-shadow{background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 70%)}
+.sky-dragon{opacity:.26;filter:brightness(0) invert(1) drop-shadow(0 0 18px rgba(242,193,78,.65))}
+body.light .sky-dragon{opacity:.16}
+.sec-head::after{color:var(--gold);text-shadow:0 0 14px rgba(242,193,78,.95)}
+::selection{background:#f2c14e;color:#241b0e}
+@media(prefers-reduced-transparency:reduce){body::before{display:none}.card,#repos .panel,#admin .panel,.about-card,.toolbar,.hero{background:var(--panel-solid)}}
 </style>
 </head>
-<body data-design="2026.12.31-v21-dragon-harmony">
+<body data-design="2026.12.31-v22-black-gold-pharaonic">
 <a class="skip" href="#programs" data-i="skip">تخطي إلى البرامج</a>
 <header>
   <div class="wrap">
     <div class="topbar">
       <a class="brand" href="#top" aria-label="Egy Cloud">
-        <span class="mark" aria-hidden="true"><img src="assets/white-dragon.svg?v=20261231v21" alt="" width="46" height="46"></span>
+        <span class="mark" aria-hidden="true"><img src="assets/white-dragon.svg?v=20261231v22" alt="" width="46" height="46"></span>
         <span><b dir="ltr">Egy <i>Cloud</i></b><small data-i="tagline">منصة البرامج الموحدة</small></span>
       </a>
       <div class="controls">
@@ -657,7 +757,7 @@ dialog::backdrop{background:radial-gradient(circle at 50% 38%,rgba(168,216,248,.
     </nav>
   </div>
 </header>
-<div class="sky-dragon" aria-hidden="true"><img src="assets/white-dragon.svg?v=20261231v21" alt="" width="720" height="608" loading="lazy"></div>
+<div class="sky-dragon" aria-hidden="true"><img src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy"></div>
 <main class="wrap" id="top">
   <div class="banner" id="offlineBar" role="status"></div>
   <div class="hero reveal" data-reveal-key="hero">
@@ -674,7 +774,7 @@ dialog::backdrop{background:radial-gradient(circle at 50% 38%,rgba(168,216,248,.
       <div class="hero-art" aria-hidden="true"><div class="frame">
         <div class="dragon-hero">
           <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
-          <img src="assets/white-dragon.svg?v=20261231v21" alt="" width="720" height="608" fetchpriority="high">
+          <img src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" fetchpriority="high">
           <div class="dragon-shadow"></div>
         </div>
       </div></div>
@@ -694,18 +794,18 @@ dialog::backdrop{background:radial-gradient(circle at 50% 38%,rgba(168,216,248,.
       <button class="chip" id="viewBtn" aria-label="view" aria-pressed="false">☰</button>
     </div>
   </div>
-  <section id="programs" class="reveal fantasy-sec" data-reveal-key="sec-programs"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v21" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
+  <section id="programs" class="reveal fantasy-sec" data-reveal-key="sec-programs"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
     <div class="sec-head"><span class="no" dir="ltr">01</span><h2 data-i="programsH">البرامج</h2>
       <p data-i="programsSub">كل برنامج في بطاقة واحدة بنفس الشكل: معلوماته، موقعه، أحدث تحميل مباشر، مستودعه، وسجل إصداراته.</p></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty"></p>
   </section>
-  <section id="repos" class="reveal fantasy-sec" data-reveal-key="sec-repos"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v21" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
+  <section id="repos" class="reveal fantasy-sec" data-reveal-key="sec-repos"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
     <div class="sec-head"><span class="no" dir="ltr">02</span><h2 data-i="reposH">المستودعات</h2>
       <p data-i="reposSub">المستودع المركزي الرسمي Svuru/egycloud-platform، وكل برنامج له مستودعه الخاص على GitHub.</p></div>
     <div class="panel" id="repoList"></div>
   </section>
-  <section id="admin" class="reveal fantasy-sec" data-reveal-key="sec-admin"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v21" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
+  <section id="admin" class="reveal fantasy-sec" data-reveal-key="sec-admin"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
     <div class="sec-head"><span class="no" dir="ltr">03</span><h2 data-i="adminH">لوحة تحكم المالك</h2>
       <p data-i="adminSub">إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.</p></div>
     <div class="panel">
@@ -724,9 +824,9 @@ dialog::backdrop{background:radial-gradient(circle at 50% 38%,rgba(168,216,248,.
       <p class="note" id="aMsg" aria-live="polite"></p>
     </div>
   </section>
-  <section id="about" class="reveal fantasy-sec" data-reveal-key="sec-about"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v21" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
+  <section id="about" class="reveal fantasy-sec" data-reveal-key="sec-about"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
     <div class="sec-head"><span class="no" dir="ltr">04</span><h2 data-i="aboutH">عن Egy Cloud</h2></div>
-    <div class="about-card"><img class="about-dragon" src="assets/white-dragon.svg?v=20261231v21" alt="" width="720" height="608" loading="lazy"><p><b dir="ltr">Egy Cloud</b> — <span data-i="aboutP">منصة صاحبها ومؤسسها</span> <b dir="ltr">Amir Ali</b><span data-i="aboutP2">، وكل البرامج المعروضة هنا برامجه. عالم فانتازيا فرعوني كامل: أزرق ساحر وأبيض وأصفر فرعوني، أهرامات وقلعة سحرية ونيل من النجوم، وتنين أبيض صغير بيحرس كل قسم وينفخ نار على شكل قلب.</span>
+    <div class="about-card"><img class="about-dragon" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy"><p><b dir="ltr">Egy Cloud</b> — <span data-i="aboutP">منصة صاحبها ومؤسسها</span> <b dir="ltr">Amir Ali</b><span data-i="aboutP2">، وكل البرامج المعروضة هنا برامجه. عالم فانتازيا فرعوني كامل: خلفية سوداء غامقة مع الذهبي وعلامات فرعونية ساحرة — عنخ وعين حورس وقرص شمس مجنّح وأهرامات ونيل ذهبي — وتنين أبيض صغير بيحرس كل قسم وينفخ نار على شكل قلب.</span>
     <br><a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div>
   </section>
 </main>
@@ -736,8 +836,8 @@ dialog::backdrop{background:radial-gradient(circle at 50% 38%,rgba(168,216,248,.
       <a href="#programs" data-i="navPrograms">البرامج</a><a href="#repos" data-i="navRepos">المستودعات</a>
       <a href="#admin" data-i="navAdmin">لوحة المالك</a><a href="#about" data-i="navAbout">عن المنصة</a>
     </nav>
-    <img class="footer-dragon" src="assets/white-dragon.svg?v=20261231v21" alt="" width="720" height="608" loading="lazy">
-    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">عالم فانتازيا التنين الأبيض v21 — التنين الأبيض يحرس كل قسم: تعاويذ وكنوز وعرش وأسطورة — 2026-12-31</span></div>
+    <img class="footer-dragon" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy">
+    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">عالم فانتازيا فرعوني أسود وذهبي v22 — علامات فرعونية ساحرة والتنين الأبيض يحرس كل قسم — 2026-12-31</span></div>
   </div>
 </footer>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in">
@@ -800,8 +900,8 @@ programsH:'البرامج',programsSub:'كل برنامج في بطاقة واح
 reposH:'المستودعات',reposSub:'المستودع المركزي الرسمي Svuru/egycloud-platform، وكل برنامج له مستودعه الخاص على GitHub.',
 adminH:'لوحة تحكم المالك',adminSub:'إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.',
 aName:'اسم المشروع',aDesc:'الوصف',aVis:'الظهور',aPublic:'عام',aPrivate:'خاص (محلي فقط)',aAdd:'إضافة مشروع محلي',aExport:'تصدير نسخة احتياطية JSON',aImport:'استيراد JSON',aReset:'مسح البيانات المحلية',
-aboutH:'عن Egy Cloud',aboutP:'منصة صاحبها ومؤسسها',aboutP2:'، وكل البرامج المعروضة هنا برامجه. عالم فانتازيا فرعوني كامل: أزرق ساحر وأبيض وأصفر فرعوني، أهرامات وقلعة سحرية ونيل من النجوم، وتنين أبيض صغير بيحرس كل قسم وينفخ نار على شكل قلب.',
-footVer:'عالم فانتازيا التنين الأبيض v21 — التنين الأبيض يحرس كل قسم: تعاويذ وكنوز وعرش وأسطورة — 2026-12-31',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
+aboutH:'عن Egy Cloud',aboutP:'منصة صاحبها ومؤسسها',aboutP2:'، وكل البرامج المعروضة هنا برامجه. عالم فانتازيا فرعوني كامل: خلفية سوداء غامقة مع الذهبي وعلامات فرعونية ساحرة — عنخ وعين حورس وقرص شمس مجنّح وأهرامات ونيل ذهبي — وتنين أبيض صغير بيحرس كل قسم وينفخ نار على شكل قلب.',
+footVer:'عالم فانتازيا فرعوني أسود وذهبي v22 — علامات فرعونية ساحرة والتنين الأبيض يحرس كل قسم — 2026-12-31',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
 siteBtn:'🌐 موقع البرنامج ↗',noSite:'🌐 الموقع: قريباً',download:'⬇ تحميل APK مباشر',noApk:'⬇ التحميل: لا يوجد بعد',details:'ℹ التفاصيل',github:'GitHub ↗',noGithub:'GitHub: قريباً',
 history:'سجل الإصدارات',owner:'المالك',repo:'المستودع',updated:'آخر تحديث',version:'الإصدار',forWho:'لمن؟',progress:'الإنجاز',tasks:'مهمة',
 stats:['برامج','مواقع حية','تحميل مباشر','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة',greet:['صباح الخير ☀️','نهارك سعيد 🌤️','مساء الخير 🌙','ليلة هادية ✨'],orderReset:'↺ الترتيب الأصلي',dragCard:'اسحب لترتيب الكارت — أو استخدم الأسهم',tabInfo:'المعلومات',tabHistory:'سجل الإصدارات',aLocal:'مشاريعي المحلية — اسحب ⠿ أو استخدم الأسهم للترتيب',aEmpty:'لا مشاريع محلية بعد.',aUp:'نقل لأعلى',aDown:'نقل لأسفل'},
@@ -812,8 +912,8 @@ programsH:'Programs',programsSub:'One identical card per program: its info, site
 reposH:'Repositories',reposSub:'Official central repository Svuru/egycloud-platform — each program has its own GitHub repository.',
 adminH:'Owner control panel',adminSub:'Local management on this device only — no server, no secrets in the public page. Publishing goes through GitHub with owner approval; server file/task centres are pending.',
 aName:'Project name',aDesc:'Description',aVis:'Visibility',aPublic:'Public',aPrivate:'Private (local only)',aAdd:'Add local project',aExport:'Export JSON backup',aImport:'Import JSON',aReset:'Clear local data',
-aboutH:'About Egy Cloud',aboutP:'a platform owned and founded by',aboutP2:', and every program shown here is his. A full pharaonic fantasy world: magical blue, white and pharaonic yellow — pyramids, a magic castle, a river of stars, and a little white dragon guarding every section, breathing heart-shaped fire.',
-footVer:'White-dragon fantasy world v21 — the white dragon guards every section: spells, treasure, throne and legend — 2026-12-31',empty:'No program matches your search.',live:'Live now',soon:'Soon',
+aboutH:'About Egy Cloud',aboutP:'a platform owned and founded by',aboutP2:', and every program shown here is his. A full pharaonic fantasy world: a deep black background with gold and magical pharaonic signs — ankh, Eye of Horus, winged sun, pyramids and a golden Nile — and a little white dragon guarding every section, breathing heart-shaped fire.',
+footVer:'Black-and-gold pharaonic fantasy world v22 — magical pharaonic signs, the white dragon guards every section — 2026-12-31',empty:'No program matches your search.',live:'Live now',soon:'Soon',
 siteBtn:'🌐 Program site ↗',noSite:'🌐 Site: coming soon',download:'⬇ Download APK directly',noApk:'⬇ Download: not yet',details:'ℹ Details',github:'GitHub ↗',noGithub:'GitHub: soon',
 history:'Release history',owner:'Owner',repo:'Repository',updated:'Last update',version:'Version',forWho:'For whom?',progress:'Progress',tasks:'tasks',
 stats:['Programs','Live sites','Direct downloads','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite',greet:['Good morning ☀️','Good afternoon 🌤️','Good evening 🌙','Quiet night ✨'],orderReset:'↺ Original order',dragCard:'Drag to reorder card — or use arrow keys',tabInfo:'Info',tabHistory:'Release history',aLocal:'My local projects — drag ⠿ or use the arrows to reorder',aEmpty:'No local projects yet.',aUp:'Move up',aDown:'Move down'},
@@ -824,8 +924,8 @@ programsH:'Program',programsSub:'Ett likadant kort per program: info, webbplats,
 reposH:'Repon',reposSub:'Officiellt centralt repo Svuru/egycloud-platform — varje program har sitt eget GitHub-repo.',
 adminH:'Ägarens kontrollpanel',adminSub:'Lokal hantering på den här enheten endast — ingen server, inga hemligheter. Publicering sker via GitHub med ägarens godkännande; servercentra väntar.',
 aName:'Projektnamn',aDesc:'Beskrivning',aVis:'Synlighet',aPublic:'Offentligt',aPrivate:'Privat (endast lokalt)',aAdd:'Lägg till lokalt projekt',aExport:'Exportera JSON-kopia',aImport:'Importera JSON',aReset:'Rensa lokal data',
-aboutH:'Om Egy Cloud',aboutP:'en plattform som ägs och grundats av',aboutP2:', och alla program här är hans. En hel faraonisk fantasyvärld: magiskt blått, vitt och faraoniskt gult — pyramider, ett magiskt slott, en stjärnflod och en liten vit drake som vaktar varje avsnitt och andas hjärtformad eld.',
-footVer:'En vit drakfantasyvärld v21 — den vita draken vaktar varje avsnitt: besvärjelser, skatt, tron och legend — 2026-12-31',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
+aboutH:'Om Egy Cloud',aboutP:'en plattform som ägs och grundats av',aboutP2:', och alla program här är hans. En hel faraonisk fantasyvärld: djupsvart bakgrund med guld och magiska faraoniska tecken — ankh, Horus öga, bevingad sol, pyramider och en gyllene Nil — och en liten vit drake som vaktar varje avsnitt och andas hjärtformad eld.',
+footVer:'En svart-gyllene faraonisk fantasyvärld v22 — magiska faraoniska tecken, den vita draken vaktar varje avsnitt — 2026-12-31',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
 siteBtn:'🌐 Programwebbplats ↗',noSite:'🌐 Webbplats: snart',download:'⬇ Ladda ner APK direkt',noApk:'⬇ Nedladdning: inte ännu',details:'ℹ Detaljer',github:'GitHub ↗',noGithub:'GitHub: snart',
 history:'Versionshistorik',owner:'Ägare',repo:'Repo',updated:'Senast uppdaterad',version:'Version',forWho:'För vem?',progress:'Progress',tasks:'uppgifter',
 stats:['Program','Live-webbplatser','Direkta nedladdningar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit',greet:['God morgon ☀️','God eftermiddag 🌤️','God kväll 🌙','Lugn natt ✨'],orderReset:'↺ Ursprunglig ordning',dragCard:'Dra för att sortera kortet — eller använd pilarna',tabInfo:'Info',tabHistory:'Versionshistorik',aLocal:'Mina lokala projekt — dra ⠿ eller använd pilarna för att sortera',aEmpty:'Inga lokala projekt ännu.',aUp:'Flytta upp',aDown:'Flytta ner'}
