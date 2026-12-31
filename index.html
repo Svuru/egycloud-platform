@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egy Cloud — Amir Ali</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="egycloud-design" content="2026.12.27-v16">
+<meta name="egycloud-design" content="2026.12.31-v17-ui9">
 <meta name="description" content="Egy Cloud unified platform by Amir Ali: all programs, sites, direct downloads, repositories and release history in one place.">
 <meta name="author" content="Amir Ali">
-<link rel="icon" href="assets/logo.svg?v=20261227v16">
+<link rel="icon" href="assets/logo.svg?v=20261231v17">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
-/* Egy Cloud v16 — Silent wake for Kemet Economy + badge translations; legendary pharaonic background scene (assets/pharaonic-bg.svg, original): magical blue / magical white / pharaonic yellow. Original motifs only. No sticky, no fixed bars. */
+/* Egy Cloud v17 — UI libraries polish (vanilla) on v16; silent wake for Kemet Economy + badge translations; legendary pharaonic background scene (assets/pharaonic-bg.svg, original): magical blue / magical white / pharaonic yellow. Original motifs only. No sticky, no fixed bars. */
 :root{
   --bg:#031633; --bg2:#06306e; --ink:#ffffff; --muted:#c9dcff;
   --panel:linear-gradient(160deg,rgba(255,255,255,.14),rgba(37,99,235,.16) 55%,rgba(255,210,31,.10));
@@ -38,7 +38,7 @@ body.light{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);line-height:1.75;min-height:100vh;background:var(--bg);transition:color .3s}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261227v16") center top/cover no-repeat;transform:translateZ(0)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261231v17") center top/cover no-repeat;transform:translateZ(0)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,22,51,.34),rgba(3,22,51,.62) 42%,rgba(3,22,51,.86) 100%)}
 body.light::after{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(219,234,254,.68) 45%,rgba(255,255,255,.9) 100%)}
 @media(max-width:760px){body::before{background-position:center top}}
@@ -183,9 +183,76 @@ dialog::backdrop{background:rgba(3,22,51,.78)}
 @media(prefers-reduced-transparency:reduce){.card,.hero,.panel,.about-card{background:var(--panel-solid)}}
 @media(prefers-contrast:more){:root{--muted:#ffffff;--line:rgba(255,255,255,.55)}body.light{--muted:#06224d;--line:rgba(6,48,110,.55)}}
 body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"],body.light .star.on,body.light .versions span.now,body.light .btn.gold,body.light .skip{color:#06224d}
+/* ===== v17-ui9 — original vanilla equivalents
+   inspired by the 9-library study (2026-12-31). No library code copied, no React,
+   no npm. Identity/data/links unchanged from v16. ===== */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);          /* Bézier Easing principle: one shared curve */
+  --ease-spring:cubic-bezier(.34,1.4,.64,1);     /* Motion/Animate UI spring feel, CSS-only */
+  --dur-fast:160ms; --dur:320ms; --dur-slow:560ms;
+  --spot:rgba(255,210,31,.16); --sheen:rgba(255,255,255,.14);
+}
+body.light{--spot:rgba(255,184,0,.18);--sheen:rgba(255,255,255,.55)}
+html{scroll-behavior:smooth}
+.card,.stat,.btn,.chip,.seg button,nav.main a,footer .fnav a,.star,.iconbtn{
+  transition:border-color var(--dur-fast) var(--ease-out),transform var(--dur) var(--ease-spring),
+             background-color var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),
+             filter var(--dur-fast) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+.btn:active,.chip:active,.stat:active{transform:scale(.98)}
+/* Liquid-glass, budgeted: tiny blur on the hero only; cards get sheen+inset
+   highlight instead of backdrop-filter (no per-card blur = no mobile lag). */
+@supports(backdrop-filter:blur(1px)){
+  .hero{backdrop-filter:blur(5px) saturate(140%);-webkit-backdrop-filter:blur(5px) saturate(140%)}
+}
+.card,.panel,.about-card{box-shadow:var(--shadow),inset 0 1px 0 var(--sheen)}
+.hero{box-shadow:var(--shadow),inset 0 1px 0 var(--sheen)}
+/* Magic UI / React Bits spotlight: pointer-tracked glow, hover-capable devices only */
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),var(--spot),transparent 65%);
+  transition:opacity var(--dur) var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+  .card:hover::after{opacity:1}
+  .card:hover{box-shadow:var(--shadow),inset 0 1px 0 var(--sheen),0 0 0 1px var(--line-gold)}
+}
+/* Motion/Animate UI reveal: only when JS opts in (.motion-ok), so no-JS = fully visible */
+.motion-ok .reveal{opacity:0;transform:translateY(16px)}
+.motion-ok .reveal.in{opacity:1;transform:none;transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-spring)}
+/* NumberFlow-style stat digits: tabular so width never jitters while counting */
+.stat b{font-variant-numeric:tabular-nums}
+/* Progress fill grows with the shared curve (transform only, compositor-friendly) */
+.progress i{transform-origin:0 50%;animation:egyGrow var(--dur-slow) var(--ease-out)}
+[dir="rtl"] .progress i{transform-origin:100% 50%}
+@keyframes egyGrow{from{transform:scaleX(0)}}
+/* Animate UI dialog pop */
+dialog[open]{animation:egyPop var(--dur) var(--ease-spring)}
+dialog::backdrop{animation:egyFade var(--dur-fast) var(--ease-out)}
+@keyframes egyPop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes egyFade{from{opacity:0}}
+/* Owner local-projects reorder (dnd-kit principles, vanilla): drag handle +
+   keyboard up/down buttons; order persists in the existing local array. */
+.local-list{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.local-list li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--chip);padding:8px 12px;min-height:48px}
+.local-list li.dragging{opacity:.55;border-color:var(--line-gold)}
+.local-list .grip{cursor:grab;color:var(--muted);font-size:18px;touch-action:none;user-select:none}
+.local-list .lname{font-weight:800;overflow-wrap:anywhere}
+.local-list .lvis{color:var(--muted);font-size:13px;font-weight:700}
+.local-list .lbtns{margin-inline-start:auto;display:flex;gap:6px}
+.local-list .lbtns button{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);
+  background:var(--chip);color:var(--ink);cursor:pointer;font-size:15px}
+.local-list .lbtns button:disabled{opacity:.35;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){
+  .motion-ok .reveal{opacity:1;transform:none}
+  .progress i,dialog[open],dialog::backdrop{animation:none}
+  .card::after{display:none}
+}
+@media(prefers-reduced-transparency:reduce){
+  .hero{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .card::after{display:none}
+}
 </style>
 </head>
-<body data-design="2026.12.27-v16">
+<body data-design="2026.12.31-v17-ui9">
 <a class="skip" href="#programs" data-i="skip">تخطي إلى البرامج</a>
 <header>
   <div class="wrap">
@@ -211,7 +278,7 @@ body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"
 </header>
 <main class="wrap" id="top">
   <div class="banner" id="offlineBar" role="status"></div>
-  <div class="hero">
+  <div class="hero reveal" data-reveal-key="hero">
     <div class="hero-in">
       <div>
         <span class="eyebrow" data-i="eyebrow">منصة برامج Egy Cloud الموحدة</span>
@@ -254,18 +321,18 @@ body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"
       <button class="chip" id="viewBtn" aria-label="view" aria-pressed="false">☰</button>
     </div>
   </div>
-  <section id="programs">
+  <section id="programs" class="reveal" data-reveal-key="sec-programs">
     <div class="sec-head"><span class="no" dir="ltr">01</span><h2 data-i="programsH">البرامج</h2>
       <p data-i="programsSub">كل برنامج في بطاقة واحدة بنفس الشكل: معلوماته، موقعه، أحدث تحميل مباشر، مستودعه، وسجل إصداراته.</p></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty"></p>
   </section>
-  <section id="repos">
+  <section id="repos" class="reveal" data-reveal-key="sec-repos">
     <div class="sec-head"><span class="no" dir="ltr">02</span><h2 data-i="reposH">المستودعات</h2>
       <p data-i="reposSub">المستودع المركزي الرسمي Svuru/egycloud-platform، وكل برنامج له مستودعه الخاص على GitHub.</p></div>
     <div class="panel" id="repoList"></div>
   </section>
-  <section id="admin">
+  <section id="admin" class="reveal" data-reveal-key="sec-admin">
     <div class="sec-head"><span class="no" dir="ltr">03</span><h2 data-i="adminH">لوحة تحكم المالك</h2>
       <p data-i="adminSub">إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.</p></div>
     <div class="panel">
@@ -280,10 +347,11 @@ body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"
         <label class="btn" style="cursor:pointer"><span data-i="aImport">استيراد JSON</span><input id="aImport" type="file" accept="application/json" hidden></label>
         <button class="btn" id="aReset" data-i="aReset">مسح البيانات المحلية</button>
       </div>
+      <ul class="local-list" id="localList"></ul>
       <p class="note" id="aMsg" aria-live="polite"></p>
     </div>
   </section>
-  <section id="about">
+  <section id="about" class="reveal" data-reveal-key="sec-about">
     <div class="sec-head"><span class="no" dir="ltr">04</span><h2 data-i="aboutH">عن Egy Cloud</h2></div>
     <div class="about-card"><p><b dir="ltr">Egy Cloud</b> — <span data-i="aboutP">منصة صاحبها ومؤسسها</span> <b dir="ltr">Amir Ali</b><span data-i="aboutP2">، وكل البرامج المعروضة هنا برامجه. هوية فرعونية: أزرق ساحر وأبيض وأصفر فرعوني، هرم وشمس ونيل وزخارف مستوحاة من الهيروغليفية.</span>
     <br><a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div>
@@ -295,7 +363,7 @@ body.light .seg button[aria-pressed="true"],body.light .chip[aria-pressed="true"
       <a href="#programs" data-i="navPrograms">البرامج</a><a href="#repos" data-i="navRepos">المستودعات</a>
       <a href="#admin" data-i="navAdmin">لوحة المالك</a><a href="#about" data-i="navAbout">عن المنصة</a>
     </nav>
-    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">خلفية فرعونية خرافية v16 — إيقاظ صامت لاقتصاد كيميت وترجمة الشارات — 2026-12-27</span></div>
+    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">خلفية فرعونية خرافية v17 — حركة مصقولة وعدّادات متحركة — 2026-12-31</span></div>
   </div>
 </footer>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in">
@@ -359,10 +427,10 @@ reposH:'المستودعات',reposSub:'المستودع المركزي الرس
 adminH:'لوحة تحكم المالك',adminSub:'إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.',
 aName:'اسم المشروع',aDesc:'الوصف',aVis:'الظهور',aPublic:'عام',aPrivate:'خاص (محلي فقط)',aAdd:'إضافة مشروع محلي',aExport:'تصدير نسخة احتياطية JSON',aImport:'استيراد JSON',aReset:'مسح البيانات المحلية',
 aboutH:'عن Egy Cloud',aboutP:'منصة صاحبها ومؤسسها',aboutP2:'، وكل البرامج المعروضة هنا برامجه. هوية فرعونية: أزرق ساحر وأبيض وأصفر فرعوني، هرم وشمس ونيل وزخارف مستوحاة من الهيروغليفية.',
-footVer:'خلفية فرعونية خرافية v16 — إيقاظ صامت لاقتصاد كيميت وترجمة الشارات — 2026-12-27',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
+footVer:'خلفية فرعونية خرافية v17 — حركة مصقولة وعدّادات متحركة — 2026-12-31',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
 siteBtn:'🌐 موقع البرنامج ↗',noSite:'🌐 الموقع: قريباً',download:'⬇ تحميل APK مباشر',noApk:'⬇ التحميل: لا يوجد بعد',details:'ℹ التفاصيل',github:'GitHub ↗',noGithub:'GitHub: قريباً',
 history:'سجل الإصدارات',owner:'المالك',repo:'المستودع',updated:'آخر تحديث',version:'الإصدار',forWho:'لمن؟',progress:'الإنجاز',tasks:'مهمة',
-stats:['برامج','مواقع حية','تحميل مباشر','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة'},
+stats:['برامج','مواقع حية','تحميل مباشر','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة',aLocal:'مشاريعي المحلية — اسحب ⠿ أو استخدم الأسهم للترتيب',aEmpty:'لا مشاريع محلية بعد.',aUp:'نقل لأعلى',aDown:'نقل لأسفل'},
 en:{dir:'ltr',skip:'Skip to programs',tagline:'Unified programs platform',navPrograms:'Programs',navRepos:'Repositories',navAdmin:'Owner panel',navAbout:'About',
 eyebrow:'Egy Cloud unified platform',h1:'All our programs, <em>in one place</em>',heroP:'Open any program on its own site, always download the latest release directly here, and see its info, repository and release history.',
 ownerLabel:'Owner, founder, and owner of all programs',ctaPrograms:'Explore programs ↓',q:'Search programs…',fAll:'All',fLive:'Live now',fApk:'Has download',fFav:'Favourites ★',fSoon:'Soon',
@@ -371,10 +439,10 @@ reposH:'Repositories',reposSub:'Official central repository Svuru/egycloud-platf
 adminH:'Owner control panel',adminSub:'Local management on this device only — no server, no secrets in the public page. Publishing goes through GitHub with owner approval; server file/task centres are pending.',
 aName:'Project name',aDesc:'Description',aVis:'Visibility',aPublic:'Public',aPrivate:'Private (local only)',aAdd:'Add local project',aExport:'Export JSON backup',aImport:'Import JSON',aReset:'Clear local data',
 aboutH:'About Egy Cloud',aboutP:'a platform owned and founded by',aboutP2:', and every program shown here is his. Pharaonic identity: magical blue, white and pharaonic yellow — pyramid, sun, Nile and hieroglyph-inspired motifs.',
-footVer:'Legendary pharaonic background v16 — silent wake for Kemet Economy and translated badges — 2026-12-27',empty:'No program matches your search.',live:'Live now',soon:'Soon',
+footVer:'Legendary pharaonic background v17 — polished motion and animated counters — 2026-12-31',empty:'No program matches your search.',live:'Live now',soon:'Soon',
 siteBtn:'🌐 Program site ↗',noSite:'🌐 Site: coming soon',download:'⬇ Download APK directly',noApk:'⬇ Download: not yet',details:'ℹ Details',github:'GitHub ↗',noGithub:'GitHub: soon',
 history:'Release history',owner:'Owner',repo:'Repository',updated:'Last update',version:'Version',forWho:'For whom?',progress:'Progress',tasks:'tasks',
-stats:['Programs','Live sites','Direct downloads','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite'},
+stats:['Programs','Live sites','Direct downloads','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite',aLocal:'My local projects — drag ⠿ or use the arrows to reorder',aEmpty:'No local projects yet.',aUp:'Move up',aDown:'Move down'},
 sv:{dir:'ltr',skip:'Hoppa till program',tagline:'Enhetlig programplattform',navPrograms:'Program',navRepos:'Repon',navAdmin:'Ägarpanel',navAbout:'Om',
 eyebrow:'Egy Clouds enhetliga plattform',h1:'Alla våra program, <em>på ett ställe</em>',heroP:'Öppna varje program på dess egen webbplats, ladda alltid ner senaste versionen direkt här och se info, repo och versionshistorik.',
 ownerLabel:'Ägare, grundare och ägare till alla program',ctaPrograms:'Utforska program ↓',q:'Sök program…',fAll:'Alla',fLive:'Live nu',fApk:'Har nedladdning',fFav:'Favoriter ★',fSoon:'Snart',
@@ -383,10 +451,10 @@ reposH:'Repon',reposSub:'Officiellt centralt repo Svuru/egycloud-platform — va
 adminH:'Ägarens kontrollpanel',adminSub:'Lokal hantering på den här enheten endast — ingen server, inga hemligheter. Publicering sker via GitHub med ägarens godkännande; servercentra väntar.',
 aName:'Projektnamn',aDesc:'Beskrivning',aVis:'Synlighet',aPublic:'Offentligt',aPrivate:'Privat (endast lokalt)',aAdd:'Lägg till lokalt projekt',aExport:'Exportera JSON-kopia',aImport:'Importera JSON',aReset:'Rensa lokal data',
 aboutH:'Om Egy Cloud',aboutP:'en plattform som ägs och grundats av',aboutP2:', och alla program här är hans. Faraonisk identitet: magiskt blått, vitt och faraoniskt gult — pyramid, sol, Nilen och hieroglyfinspirerade motiv.',
-footVer:'Legendarisk faraonisk bakgrund v16 — tyst väckning av Kemet Economy och översatta märken — 2026-12-27',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
+footVer:'Legendarisk faraonisk bakgrund v17 — polerad rörelse och animerade räknare — 2026-12-31',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
 siteBtn:'🌐 Programwebbplats ↗',noSite:'🌐 Webbplats: snart',download:'⬇ Ladda ner APK direkt',noApk:'⬇ Nedladdning: inte ännu',details:'ℹ Detaljer',github:'GitHub ↗',noGithub:'GitHub: snart',
 history:'Versionshistorik',owner:'Ägare',repo:'Repo',updated:'Senast uppdaterad',version:'Version',forWho:'För vem?',progress:'Progress',tasks:'uppgifter',
-stats:['Program','Live-webbplatser','Direkta nedladdningar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit'}
+stats:['Program','Live-webbplatser','Direkta nedladdningar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit',aLocal:'Mina lokala projekt — dra ⠿ eller använd pilarna för att sortera',aEmpty:'Inga lokala projekt ännu.',aUp:'Flytta upp',aDown:'Flytta ner'}
 };
 const $=id=>document.getElementById(id);
 let lang=['ar','en','sv'].includes(localStorage.egyLang)?localStorage.egyLang:'ar';
@@ -400,6 +468,48 @@ const loc=v=>typeof v==='object'&&v!==null?(v[lang]||v.ar||''):(v||'');
 const all=()=>[...BASE,...local.map(p=>({icon:'🧩',status:'soon',version:{ar:'مسودة محلية',en:'Local draft',sv:'Lokalt utkast'},updated:'',repoName:'—',feats:[],site:'',repo:'',apk:'',history:[{ar:'مسودة',en:'Draft',sv:'Utkast'}],tasks:[0,1],...p,
   name:typeof p.name==='object'?p.name:{ar:p.name||''},desc:typeof p.desc==='object'?p.desc:{ar:p.desc||''},audience:p.audience||''}))];
 function save(){try{localStorage.egyFavs=JSON.stringify(favs);localStorage.egyLocalProjects=JSON.stringify(local);localStorage.egyLang=lang}catch(e){}}
+/* ===== v17-ui9 motion helpers (original vanilla; see CSS block note) ===== */
+const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reducedMotion())document.documentElement.classList.add('motion-ok');
+/* NumberFlow-style count: rAF + shared ease-out curve, tabular digits, instant if reduced */
+const prevStatVals={};
+function animateCount(el,to){
+  const from=prevStatVals[el.dataset.go]??0; prevStatVals[el.dataset.go]=to;
+  if(reducedMotion()||from===to){el.textContent=to;return}
+  const t0=performance.now(),dur=560;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);
+    el.textContent=Math.round(from+(to-from)*e);
+    if(p<1&&el.isConnected)requestAnimationFrame(step);else el.textContent=to};
+  requestAnimationFrame(step);
+}
+/* Reveal once per element; re-rendered cards already seen appear instantly */
+const seenReveal=new Set();
+const revealIO=('IntersectionObserver' in window&&!reducedMotion())?new IntersectionObserver(es=>{
+  es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target)}})
+},{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
+function observeReveals(scope){
+  (scope||document).querySelectorAll('.reveal:not(.in)').forEach((el,i)=>{
+    const key=el.dataset.revealKey;
+    if(key&&seenReveal.has(key)){el.classList.add('in');return}
+    if(key)seenReveal.add(key);
+    if(!revealIO){el.classList.add('in');return}
+    el.style.transitionDelay=Math.min(i,7)*45+'ms';
+    revealIO.observe(el);
+  });
+}
+/* Spotlight: one delegated pointermove, rAF-throttled, fine pointers only */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reducedMotion()){
+  let spotRaf=0,spotEv=null;
+  document.addEventListener('pointermove',e=>{
+    spotEv=e; if(spotRaf)return;
+    spotRaf=requestAnimationFrame(()=>{spotRaf=0;
+      const card=spotEv.target.closest&&spotEv.target.closest('.card'); if(!card)return;
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((spotEv.clientX-r.left)/r.width*100)+'%');
+      card.style.setProperty('--my',((spotEv.clientY-r.top)/r.height*100)+'%');
+    });
+  },{passive:true});
+}
 function actions(p){
   const site=safeUrl(p.site),apk=safeUrl(p.apk),repo=safeUrl(p.repo);
   return `<div class="actions">
@@ -412,7 +522,7 @@ function actions(p){
 function card(p){
   const pct=p.tasks?Math.round(p.tasks[0]/p.tasks[1]*100):null;
   const fav=favs.includes(p.id);
-  return `<article class="card">
+  return `<article class="card reveal" data-reveal-key="card-${esc(p.id)}">
   <div class="card-top"><span class="tile" aria-hidden="true">${esc(p.icon||'🧩')}</span>
     <div class="badges"><span class="badge ${p.status==='live'?'live':'soon'}">${p.status==='live'?t().live:t().soon}</span>
     <span class="badge">${esc(loc(p.version))}</span>
@@ -436,8 +546,9 @@ function card(p){
 function render(){
   const P=all();
   const vals=[['all',P.length],['live',P.filter(p=>safeUrl(p.site)).length],['apk',P.filter(p=>safeUrl(p.apk)).length],['soon',P.filter(p=>p.status==='soon').length]];
-  $('stats').innerHTML=vals.map((v,i)=>`<button class="stat" data-go="${v[0]}"><b>${v[1]}</b><span>${t().stats[i]}</span><small>${t().show}</small></button>`).join('');
-  document.querySelectorAll('[data-go]').forEach(s=>s.onclick=()=>{filter=s.dataset.go;render();$('programs').scrollIntoView({behavior:'smooth'})});
+  $('stats').innerHTML=vals.map((v,i)=>`<button class="stat" data-go="${v[0]}" aria-label="${v[1]} ${t().stats[i]}"><b data-go="${v[0]}" aria-hidden="true">${prevStatVals[v[0]]??0}</b><span>${t().stats[i]}</span><small>${t().show}</small></button>`).join('');
+  document.querySelectorAll('#stats b[data-go]').forEach((b,i)=>animateCount(b,vals[i][1]));
+  document.querySelectorAll('[data-go]').forEach(s=>{if(s.tagName==='BUTTON')s.onclick=()=>{filter=s.dataset.go;render();$('programs').scrollIntoView({behavior:reducedMotion()?'auto':'smooth'})}});
   const q=$('q').value.trim().toLowerCase();
   const list=P.filter(p=>{
     const okF=filter==='all'||(filter==='live'&&p.status==='live')||(filter==='soon'&&p.status==='soon')||(filter==='apk'&&safeUrl(p.apk))||(filter==='fav'&&favs.includes(p.id));
@@ -457,6 +568,37 @@ function render(){
   $('repoList').innerHTML=rows+`<div class="repo-row"><span class="tile" aria-hidden="true">☁️</span>
     <span><b>${t().central}</b><br><span class="path" dir="ltr">Svuru/egycloud-platform · v16</span></span>
     <a class="btn go" href="https://github.com/Svuru/egycloud-platform" target="_blank" rel="noopener">${t().open}</a></div>`;
+  renderLocalList();
+  observeReveals(document);
+}
+/* Owner local projects: reorder by drag (HTML5) or keyboard arrows; persists in `local` */
+function renderLocalList(){
+  const ul=$('localList'); if(!ul)return;
+  if(!local.length){ul.innerHTML=`<li><span class="lvis">${t().aEmpty}</span></li>`;return}
+  ul.innerHTML=`<li aria-hidden="true" style="border:0;background:transparent;min-height:0;padding:2px 4px"><span class="lvis">${t().aLocal}</span></li>`+
+  local.map((p,i)=>`<li draggable="true" data-idx="${i}">
+    <span class="grip" aria-hidden="true">⠿</span>
+    <span class="lname">${esc(typeof p.name==='object'?loc(p.name):p.name||'')}</span>
+    <span class="lvis">${p.vis==='private'?t().aPrivate:t().aPublic}</span>
+    <span class="lbtns">
+      <button data-move="-1" data-idx="${i}" ${i===0?'disabled':''} aria-label="${t().aUp}">↑</button>
+      <button data-move="1" data-idx="${i}" ${i===local.length-1?'disabled':''} aria-label="${t().aDown}">↓</button>
+    </span></li>`).join('');
+  ul.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.idx,j=i+ +b.dataset.move;
+    if(j<0||j>=local.length)return;
+    [local[i],local[j]]=[local[j],local[i]]; save(); render();
+  });
+  let dragIdx=null;
+  ul.querySelectorAll('li[draggable]').forEach(li=>{
+    li.addEventListener('dragstart',e=>{dragIdx=+li.dataset.idx;li.classList.add('dragging');
+      e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(dragIdx))}catch(err){}});
+    li.addEventListener('dragend',()=>{dragIdx=null;li.classList.remove('dragging')});
+    li.addEventListener('dragover',e=>{if(dragIdx!==null)e.preventDefault()});
+    li.addEventListener('drop',e=>{e.preventDefault();const j=+li.dataset.idx;
+      if(dragIdx===null||dragIdx===j)return;
+      const[moved]=local.splice(dragIdx,1);local.splice(j,0,moved);dragIdx=null;save();render();});
+  });
 }
 function showDetail(id){
   const p=all().find(x=>x.id===id); if(!p)return;
