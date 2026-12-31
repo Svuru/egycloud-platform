@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Egy Cloud — Amir Ali</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="egycloud-design" content="2026.12.31-v22-black-gold-pharaonic">
+<meta name="egycloud-design" content="2026.12.31-v23-otherworldly-pharaonic-realm">
 <meta name="description" content="Egy Cloud unified platform by Amir Ali: all programs, sites, direct downloads, repositories and release history in one place.">
 <meta name="author" content="Amir Ali">
-<link rel="icon" href="assets/logo.svg?v=20261231v22">
+<link rel="icon" href="assets/logo.svg?v=20261231v23">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
 /* Egy Cloud v20 — white-dragon fantasy over v18; all 9 UI libraries, comprehensive polish (vanilla) on v16; silent wake for Kemet Economy + badge translations; legendary pharaonic background scene (assets/pharaonic-bg.svg, original): magical blue / magical white / pharaonic yellow. Original motifs only. No sticky, no fixed bars. */
@@ -38,7 +38,7 @@ body.light{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Tajawal,system-ui,sans-serif;color:var(--ink);line-height:1.75;min-height:100vh;background:var(--bg);transition:color .3s}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261231v22") center top/cover no-repeat;transform:translateZ(0)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url("assets/pharaonic-bg.svg?v=20261231v23") center top/cover no-repeat;transform:translateZ(0)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(3,22,51,.34),rgba(3,22,51,.62) 42%,rgba(3,22,51,.86) 100%)}
 body.light::after{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(219,234,254,.68) 45%,rgba(255,255,255,.9) 100%)}
 @media(max-width:760px){body::before{background-position:center top}}
@@ -669,7 +669,7 @@ body.light{
   --spot:rgba(232,163,61,.18);--sheen:rgba(255,255,255,.55);
 }
 /* the black-gold pharaonic signs background itself */
-body::before{background:url("assets/pharaonic-black-gold-bg.svg?v=20261231v22") center top/cover no-repeat}
+body::before{background:url("assets/pharaonic-black-gold-bg.svg?v=20261231v23") center top/cover no-repeat}
 body.light::before{opacity:.16}
 body::after{background:
   radial-gradient(2px 2px at 12% 18%,rgba(255,240,194,.95),transparent 60%),
@@ -731,15 +731,47 @@ body.light .sky-dragon{opacity:.16}
 .sec-head::after{color:var(--gold);text-shadow:0 0 14px rgba(242,193,78,.95)}
 ::selection{background:#f2c14e;color:#241b0e}
 @media(prefers-reduced-transparency:reduce){body::before{display:none}.card,#repos .panel,#admin .panel,.about-card,.toolbar,.hero{background:var(--panel-solid)}}
+
+/* ===== v23 — OTHERWORLDLY pharaonic realm (Míró 2026-12-31) =====
+   "عايزه فيها شعارات فرعونيه كتيره وتكون ساحره وجميله. والتصميم تكون حاجه كده كأنها من عالم اخر"
+   Generated background artwork (original, assets/pharaonic-realm-bg.svg):
+   deep black cosmic realm, MANY large glowing golden emblems — winged sun
+   disc, Eye of Horus, ankh, scarab, feather of Maat, hieroglyph portals,
+   pyramids, obelisks, temple pylons, sphinx, Nile of stars, floating
+   islands. Sections = floating temple chambers, cards = golden relic
+   tablets, headings crowned with emblems, dialog = temple gate.
+   White dragon still the star. Black+gold dominant, ice-blue tiny accent. */
+body::before{background:url("assets/pharaonic-realm-bg.svg?v=20261231v23") center top/cover no-repeat}
+body.light::before{opacity:.22}
+body::after{background:
+  radial-gradient(900px 420px at 50% -120px,rgba(242,193,78,.20),transparent 70%),
+  linear-gradient(180deg,rgba(5,5,5,.34),rgba(5,5,5,.52) 38%,rgba(5,5,5,.78) 78%,rgba(5,5,5,.92) 100%)}
+body.light::after{background:linear-gradient(180deg,rgba(255,248,231,.78),rgba(247,234,208,.86) 45%,rgba(255,248,231,.97) 100%)}
+/* temple-chamber sections: deep black glass, double gold frame, emblem corners */
+.fantasy-sec{position:relative}
+.sec-head h2{letter-spacing:.2px}
+.sec-head h2::before{content:"☥ ";color:var(--gold);-webkit-text-fill-color:var(--gold);text-shadow:0 0 14px rgba(242,193,78,.95)}
+.sec-head h2::after{content:" 𓂀";color:var(--gold);-webkit-text-fill-color:var(--gold);text-shadow:0 0 14px rgba(242,193,78,.95)}
+.sec-head::after{content:"☀";font-size:20px}
+.hero{border:2px solid var(--line-gold);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,240,194,.14),inset 0 1px 0 rgba(255,240,194,.25),0 0 70px rgba(242,193,78,.42)}
+.card{border:1.5px solid var(--line-gold);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,240,194,.10),inset 0 1px 0 rgba(255,240,194,.18),0 0 34px rgba(242,193,78,.26)}
+.card::after{content:"☥";position:absolute;top:10px;inset-inline-end:14px;color:rgba(242,193,78,.55);font-size:17px;text-shadow:0 0 10px rgba(242,193,78,.8);pointer-events:none}
+.panel,.about-card,.toolbar{border:1.5px solid var(--line-gold);box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,240,194,.10),0 0 40px rgba(242,193,78,.28)}
+.btn.gold{box-shadow:0 10px 26px rgba(242,193,78,.45),0 0 26px rgba(232,163,61,.5)}
+dialog{border:2px solid var(--line-gold);box-shadow:var(--shadow),0 0 0 1px rgba(255,240,194,.16),0 0 70px rgba(242,193,78,.55)}
+.tile{box-shadow:inset 0 2px 6px rgba(255,255,255,.65),0 0 26px rgba(242,193,78,.7)}
+.dragon-hero img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.7)) drop-shadow(0 0 44px rgba(242,193,78,.65)) drop-shadow(0 0 24px var(--magic-glow))}
+footer{border-top:2px solid var(--line-gold)}
+@media(prefers-reduced-transparency:reduce){body::before{display:none}}
 </style>
 </head>
-<body data-design="2026.12.31-v22-black-gold-pharaonic">
+<body data-design="2026.12.31-v23-otherworldly-pharaonic-realm">
 <a class="skip" href="#programs" data-i="skip">تخطي إلى البرامج</a>
 <header>
   <div class="wrap">
     <div class="topbar">
       <a class="brand" href="#top" aria-label="Egy Cloud">
-        <span class="mark" aria-hidden="true"><img src="assets/white-dragon.svg?v=20261231v22" alt="" width="46" height="46"></span>
+        <span class="mark" aria-hidden="true"><img src="assets/white-dragon.svg?v=20261231v23" alt="" width="46" height="46"></span>
         <span><b dir="ltr">Egy <i>Cloud</i></b><small data-i="tagline">منصة البرامج الموحدة</small></span>
       </a>
       <div class="controls">
@@ -757,7 +789,7 @@ body.light .sky-dragon{opacity:.16}
     </nav>
   </div>
 </header>
-<div class="sky-dragon" aria-hidden="true"><img src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy"></div>
+<div class="sky-dragon" aria-hidden="true"><img src="assets/white-dragon.svg?v=20261231v23" alt="" width="720" height="608" loading="lazy"></div>
 <main class="wrap" id="top">
   <div class="banner" id="offlineBar" role="status"></div>
   <div class="hero reveal" data-reveal-key="hero">
@@ -774,7 +806,7 @@ body.light .sky-dragon{opacity:.16}
       <div class="hero-art" aria-hidden="true"><div class="frame">
         <div class="dragon-hero">
           <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
-          <img src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" fetchpriority="high">
+          <img src="assets/white-dragon.svg?v=20261231v23" alt="" width="720" height="608" fetchpriority="high">
           <div class="dragon-shadow"></div>
         </div>
       </div></div>
@@ -794,18 +826,18 @@ body.light .sky-dragon{opacity:.16}
       <button class="chip" id="viewBtn" aria-label="view" aria-pressed="false">☰</button>
     </div>
   </div>
-  <section id="programs" class="reveal fantasy-sec" data-reveal-key="sec-programs"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
+  <section id="programs" class="reveal fantasy-sec" data-reveal-key="sec-programs"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v23" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
     <div class="sec-head"><span class="no" dir="ltr">01</span><h2 data-i="programsH">البرامج</h2>
       <p data-i="programsSub">كل برنامج في بطاقة واحدة بنفس الشكل: معلوماته، موقعه، أحدث تحميل مباشر، مستودعه، وسجل إصداراته.</p></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty"></p>
   </section>
-  <section id="repos" class="reveal fantasy-sec" data-reveal-key="sec-repos"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
+  <section id="repos" class="reveal fantasy-sec" data-reveal-key="sec-repos"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v23" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
     <div class="sec-head"><span class="no" dir="ltr">02</span><h2 data-i="reposH">المستودعات</h2>
       <p data-i="reposSub">المستودع المركزي الرسمي Svuru/egycloud-platform، وكل برنامج له مستودعه الخاص على GitHub.</p></div>
     <div class="panel" id="repoList"></div>
   </section>
-  <section id="admin" class="reveal fantasy-sec" data-reveal-key="sec-admin"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
+  <section id="admin" class="reveal fantasy-sec" data-reveal-key="sec-admin"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v23" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
     <div class="sec-head"><span class="no" dir="ltr">03</span><h2 data-i="adminH">لوحة تحكم المالك</h2>
       <p data-i="adminSub">إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.</p></div>
     <div class="panel">
@@ -824,9 +856,9 @@ body.light .sky-dragon{opacity:.16}
       <p class="note" id="aMsg" aria-live="polite"></p>
     </div>
   </section>
-  <section id="about" class="reveal fantasy-sec" data-reveal-key="sec-about"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
+  <section id="about" class="reveal fantasy-sec" data-reveal-key="sec-about"><img class="dragon-mascot" src="assets/white-dragon.svg?v=20261231v23" alt="" width="720" height="608" loading="lazy" aria-hidden="true">
     <div class="sec-head"><span class="no" dir="ltr">04</span><h2 data-i="aboutH">عن Egy Cloud</h2></div>
-    <div class="about-card"><img class="about-dragon" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy"><p><b dir="ltr">Egy Cloud</b> — <span data-i="aboutP">منصة صاحبها ومؤسسها</span> <b dir="ltr">Amir Ali</b><span data-i="aboutP2">، وكل البرامج المعروضة هنا برامجه. عالم فانتازيا فرعوني كامل: خلفية سوداء غامقة مع الذهبي وعلامات فرعونية ساحرة — عنخ وعين حورس وقرص شمس مجنّح وأهرامات ونيل ذهبي — وتنين أبيض صغير بيحرس كل قسم وينفخ نار على شكل قلب.</span>
+    <div class="about-card"><img class="about-dragon" src="assets/white-dragon.svg?v=20261231v23" alt="" width="720" height="608" loading="lazy"><p><b dir="ltr">Egy Cloud</b> — <span data-i="aboutP">منصة صاحبها ومؤسسها</span> <b dir="ltr">Amir Ali</b><span data-i="aboutP2">، وكل البرامج المعروضة هنا برامجه. عالم فرعوني من عالم آخر: شعارات فرعونية ذهبية كتيرة متوهجة — قرص شمس مجنّح وعين حورس وعنخ وجعران وريشة ماعت وبوابات هيروغليفية وأهرامات ومسلات وأبو الهول ونيل من النجوم — وتنين أبيض صغير بيحرس كل قسم وينفخ نار على شكل قلب.</span>
     <br><a href="mailto:egycloud.tech@gmail.com">egycloud.tech@gmail.com</a></p></div>
   </section>
 </main>
@@ -836,8 +868,8 @@ body.light .sky-dragon{opacity:.16}
       <a href="#programs" data-i="navPrograms">البرامج</a><a href="#repos" data-i="navRepos">المستودعات</a>
       <a href="#admin" data-i="navAdmin">لوحة المالك</a><a href="#about" data-i="navAbout">عن المنصة</a>
     </nav>
-    <img class="footer-dragon" src="assets/white-dragon.svg?v=20261231v22" alt="" width="720" height="608" loading="lazy">
-    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">عالم فانتازيا فرعوني أسود وذهبي v22 — علامات فرعونية ساحرة والتنين الأبيض يحرس كل قسم — 2026-12-31</span></div>
+    <img class="footer-dragon" src="assets/white-dragon.svg?v=20261231v23" alt="" width="720" height="608" loading="lazy">
+    <div><b dir="ltr">Egy Cloud</b> © <b dir="ltr">Amir Ali</b> • <span data-i="footVer">عالم فرعوني من عالم آخر v23 — شعارات ذهبية متوهجة والتنين الأبيض يحرس كل قسم — 2026-12-31</span></div>
   </div>
 </footer>
 <dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg-in">
@@ -900,8 +932,8 @@ programsH:'البرامج',programsSub:'كل برنامج في بطاقة واح
 reposH:'المستودعات',reposSub:'المستودع المركزي الرسمي Svuru/egycloud-platform، وكل برنامج له مستودعه الخاص على GitHub.',
 adminH:'لوحة تحكم المالك',adminSub:'إدارة محلية على هذا الجهاز فقط — لا خادم ولا أسرار في الصفحة العامة. النشر الفعلي يتم عبر GitHub بموافقة المالك، ومراكز الملفات والمهام من الخادم قيد الانتظار.',
 aName:'اسم المشروع',aDesc:'الوصف',aVis:'الظهور',aPublic:'عام',aPrivate:'خاص (محلي فقط)',aAdd:'إضافة مشروع محلي',aExport:'تصدير نسخة احتياطية JSON',aImport:'استيراد JSON',aReset:'مسح البيانات المحلية',
-aboutH:'عن Egy Cloud',aboutP:'منصة صاحبها ومؤسسها',aboutP2:'، وكل البرامج المعروضة هنا برامجه. عالم فانتازيا فرعوني كامل: خلفية سوداء غامقة مع الذهبي وعلامات فرعونية ساحرة — عنخ وعين حورس وقرص شمس مجنّح وأهرامات ونيل ذهبي — وتنين أبيض صغير بيحرس كل قسم وينفخ نار على شكل قلب.',
-footVer:'عالم فانتازيا فرعوني أسود وذهبي v22 — علامات فرعونية ساحرة والتنين الأبيض يحرس كل قسم — 2026-12-31',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
+aboutH:'عن Egy Cloud',aboutP:'منصة صاحبها ومؤسسها',aboutP2:'، وكل البرامج المعروضة هنا برامجه. عالم فرعوني من عالم آخر: شعارات فرعونية ذهبية كتيرة متوهجة — قرص شمس مجنّح وعين حورس وعنخ وجعران وريشة ماعت وبوابات هيروغليفية وأهرامات ومسلات وأبو الهول ونيل من النجوم — وتنين أبيض صغير بيحرس كل قسم وينفخ نار على شكل قلب.',
+footVer:'عالم فرعوني من عالم آخر v23 — شعارات ذهبية متوهجة والتنين الأبيض يحرس كل قسم — 2026-12-31',empty:'مفيش برنامج مطابق لبحثك.',live:'حي دلوقتي',soon:'قريباً',
 siteBtn:'🌐 موقع البرنامج ↗',noSite:'🌐 الموقع: قريباً',download:'⬇ تحميل APK مباشر',noApk:'⬇ التحميل: لا يوجد بعد',details:'ℹ التفاصيل',github:'GitHub ↗',noGithub:'GitHub: قريباً',
 history:'سجل الإصدارات',owner:'المالك',repo:'المستودع',updated:'آخر تحديث',version:'الإصدار',forWho:'لمن؟',progress:'الإنجاز',tasks:'مهمة',
 stats:['برامج','مواقع حية','تحميل مباشر','قريباً'],show:'اعرض ↓',offline:'انقطع الاتصال — أنت أوفلاين، المحتوى المحلي متاح',central:'Egy Cloud — المركزي',open:'افتح ↗',fav:'المفضلة',greet:['صباح الخير ☀️','نهارك سعيد 🌤️','مساء الخير 🌙','ليلة هادية ✨'],orderReset:'↺ الترتيب الأصلي',dragCard:'اسحب لترتيب الكارت — أو استخدم الأسهم',tabInfo:'المعلومات',tabHistory:'سجل الإصدارات',aLocal:'مشاريعي المحلية — اسحب ⠿ أو استخدم الأسهم للترتيب',aEmpty:'لا مشاريع محلية بعد.',aUp:'نقل لأعلى',aDown:'نقل لأسفل'},
@@ -912,8 +944,8 @@ programsH:'Programs',programsSub:'One identical card per program: its info, site
 reposH:'Repositories',reposSub:'Official central repository Svuru/egycloud-platform — each program has its own GitHub repository.',
 adminH:'Owner control panel',adminSub:'Local management on this device only — no server, no secrets in the public page. Publishing goes through GitHub with owner approval; server file/task centres are pending.',
 aName:'Project name',aDesc:'Description',aVis:'Visibility',aPublic:'Public',aPrivate:'Private (local only)',aAdd:'Add local project',aExport:'Export JSON backup',aImport:'Import JSON',aReset:'Clear local data',
-aboutH:'About Egy Cloud',aboutP:'a platform owned and founded by',aboutP2:', and every program shown here is his. A full pharaonic fantasy world: a deep black background with gold and magical pharaonic signs — ankh, Eye of Horus, winged sun, pyramids and a golden Nile — and a little white dragon guarding every section, breathing heart-shaped fire.',
-footVer:'Black-and-gold pharaonic fantasy world v22 — magical pharaonic signs, the white dragon guards every section — 2026-12-31',empty:'No program matches your search.',live:'Live now',soon:'Soon',
+aboutH:'About Egy Cloud',aboutP:'a platform owned and founded by',aboutP2:', and every program shown here is his. An otherworldly pharaonic realm: many glowing golden emblems — winged sun disc, Eye of Horus, ankh, scarab, feather of Maat, hieroglyph portals, pyramids, obelisks, sphinx and a Nile of stars — and a little white dragon guarding every section, breathing heart-shaped fire.',
+footVer:'Otherworldly pharaonic realm v23 — glowing golden emblems, the white dragon guards every section — 2026-12-31',empty:'No program matches your search.',live:'Live now',soon:'Soon',
 siteBtn:'🌐 Program site ↗',noSite:'🌐 Site: coming soon',download:'⬇ Download APK directly',noApk:'⬇ Download: not yet',details:'ℹ Details',github:'GitHub ↗',noGithub:'GitHub: soon',
 history:'Release history',owner:'Owner',repo:'Repository',updated:'Last update',version:'Version',forWho:'For whom?',progress:'Progress',tasks:'tasks',
 stats:['Programs','Live sites','Direct downloads','Soon'],show:'Show ↓',offline:'Connection lost — you are offline, local content is available',central:'Egy Cloud — central',open:'Open ↗',fav:'Favourite',greet:['Good morning ☀️','Good afternoon 🌤️','Good evening 🌙','Quiet night ✨'],orderReset:'↺ Original order',dragCard:'Drag to reorder card — or use arrow keys',tabInfo:'Info',tabHistory:'Release history',aLocal:'My local projects — drag ⠿ or use the arrows to reorder',aEmpty:'No local projects yet.',aUp:'Move up',aDown:'Move down'},
@@ -924,8 +956,8 @@ programsH:'Program',programsSub:'Ett likadant kort per program: info, webbplats,
 reposH:'Repon',reposSub:'Officiellt centralt repo Svuru/egycloud-platform — varje program har sitt eget GitHub-repo.',
 adminH:'Ägarens kontrollpanel',adminSub:'Lokal hantering på den här enheten endast — ingen server, inga hemligheter. Publicering sker via GitHub med ägarens godkännande; servercentra väntar.',
 aName:'Projektnamn',aDesc:'Beskrivning',aVis:'Synlighet',aPublic:'Offentligt',aPrivate:'Privat (endast lokalt)',aAdd:'Lägg till lokalt projekt',aExport:'Exportera JSON-kopia',aImport:'Importera JSON',aReset:'Rensa lokal data',
-aboutH:'Om Egy Cloud',aboutP:'en plattform som ägs och grundats av',aboutP2:', och alla program här är hans. En hel faraonisk fantasyvärld: djupsvart bakgrund med guld och magiska faraoniska tecken — ankh, Horus öga, bevingad sol, pyramider och en gyllene Nil — och en liten vit drake som vaktar varje avsnitt och andas hjärtformad eld.',
-footVer:'En svart-gyllene faraonisk fantasyvärld v22 — magiska faraoniska tecken, den vita draken vaktar varje avsnitt — 2026-12-31',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
+aboutH:'Om Egy Cloud',aboutP:'en plattform som ägs och grundats av',aboutP2:', och alla program här är hans. Ett faraoniskt rike från en annan värld: många glödande gyllene emblem — bevingad solskiva, Horus öga, ankh, skarabé, Maats fjäder, hieroglyfportaler, pyramider, obelisker, sfinx och en Nil av stjärnor — och en liten vit drake som vaktar varje avsnitt och andas hjärtformad eld.',
+footVer:'Ett faraoniskt rike från en annan värld v23 — glödande gyllene emblem, den vita draken vaktar varje avsnitt — 2026-12-31',empty:'Inget program matchar din sökning.',live:'Live nu',soon:'Snart',
 siteBtn:'🌐 Programwebbplats ↗',noSite:'🌐 Webbplats: snart',download:'⬇ Ladda ner APK direkt',noApk:'⬇ Nedladdning: inte ännu',details:'ℹ Detaljer',github:'GitHub ↗',noGithub:'GitHub: snart',
 history:'Versionshistorik',owner:'Ägare',repo:'Repo',updated:'Senast uppdaterad',version:'Version',forWho:'För vem?',progress:'Progress',tasks:'uppgifter',
 stats:['Program','Live-webbplatser','Direkta nedladdningar','Snart'],show:'Visa ↓',offline:'Anslutningen bröts — du är offline, lokalt innehåll finns',central:'Egy Cloud — centralt',open:'Öppna ↗',fav:'Favorit',greet:['God morgon ☀️','God eftermiddag 🌤️','God kväll 🌙','Lugn natt ✨'],orderReset:'↺ Ursprunglig ordning',dragCard:'Dra för att sortera kortet — eller använd pilarna',tabInfo:'Info',tabHistory:'Versionshistorik',aLocal:'Mina lokala projekt — dra ⠿ eller använd pilarna för att sortera',aEmpty:'Inga lokala projekt ännu.',aUp:'Flytta upp',aDown:'Flytta ner'}
