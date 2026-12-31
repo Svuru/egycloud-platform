@@ -16,6 +16,13 @@ test('owner linking, revision race, device isolation, expiry and revoke',async()
  assert.equal((await call('approve','POST',{...approve,origin:'https://other.example'})).status,403)
  assert.equal((await call('approve','POST',{'x-bobo-device':hash})).status,400)
  assert.equal((await call('approve','POST',approve)).status,200)
+ const grant=()=>db.prepare('SELECT expires FROM phones58 WHERE digest=?').get(hash).expires
+ const expiry=grant()
+ const extra=i=>{const digest=createHash('sha256').update('extra-'+i).digest('hex');return {'x-bobo-device':digest,'x-bobo-confirm':digest.slice(-8)}}
+ for(let i=1;i<=7;i++)assert.equal((await call('approve','POST',extra(i))).status,200)
+ assert.equal((await call('approve','POST',extra(8))).status,409)
+ assert.equal((await call('approve','POST',approve,'owner',500)).status,200)
+ assert.equal(grant(),expiry)
  assert.equal((await call()).status,404)
  const saved=await call('progress','PUT',{'if-none-match':'*'})
  assert.equal(saved.status,200)

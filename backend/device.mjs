@@ -15,8 +15,10 @@ export async function device(req,env,storage,identity,now=Date.now()){
   const digest=req.headers.get('x-bobo-device')||''
   if(!/^[a-f0-9]{64}$/.test(digest)||req.headers.get('x-bobo-confirm')!==digest.slice(-8))return reply(400)
   sql('DELETE FROM phones58 WHERE expires<=?',now)
+  // A repeated confirmation must neither consume a slot nor extend a grant.
+  if(sql('SELECT expires FROM phones58 WHERE owner=? AND digest=?',owner,digest).toArray().length)return reply(200,{approved:true})
   if(sql('SELECT count(*) AS n FROM phones58 WHERE owner=?',owner).toArray()[0].n>=8)return reply(409)
-  sql('INSERT OR REPLACE INTO phones58 VALUES(?,?,?)',owner,digest,now+30*86400000)
+  sql('INSERT INTO phones58 VALUES(?,?,?)',owner,digest,now+30*86400000)
   return reply(200,{approved:true})
  }
  if(op!=='progress'||req.headers.get('origin')!==origin)return reply(403)
